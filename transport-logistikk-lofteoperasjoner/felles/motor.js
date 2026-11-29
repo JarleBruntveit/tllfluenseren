@@ -567,6 +567,18 @@ function runSim(st, a, done){
    slik at læreren kan lenke til én oppgave fra Teams. Lenken #/tema/del/nr virker for alle oppgavelister.
    Status per oppgave lagres i store.bank; resultatet (andel klart) registreres på aktiviteten. */
 const bankFilter = { tema: '', apne: false };
+/* Oppgavetekst i lister: første linje i STORE BOKSTAVER blir tittel, «Ord:» og «1.» først på en linje blir fete. */
+function bankTekst(q, nr){
+  const linjer = String(q).split('\n');
+  const erTittel = linjer.length > 1 && /[A-ZÆØÅ]/.test(linjer[0]) && linjer[0] === linjer[0].toUpperCase();
+  const fet = l => { const e = esc(l);
+    const m = e.match(/^(\d+\.|[A-ZÆØÅ][a-zæøå]+(?: [a-zæøå]+)?:)(\s.*)?$/);
+    return m ? `<b>${m[1]}</b>${m[2] || ''}` : e; };
+  const nrHtml = `<b class="bank-nr">${nr}.</b> `;
+  const tittel = erTittel ? `<span class="bank-qtittel">${nrHtml}${esc(linjer.shift())}</span>` : '';
+  const kropp = linjer.map(fet).join('<br>');
+  return tittel + (erTittel ? `<span class="bank-qkropp">${kropp}</span>` : `<span class="bank-qkropp">${nrHtml}${kropp}</span>`);
+}
 const tall = v => Number(String(v).replace(/\s/g,'').replace(',','.'));
 const bankKlart = (a, st) => a.oppg.filter((o,i) => { const x = st[a.id + '#' + i]; return x && (x.ok || (o.k === 'open' && x.self === 'ja')); }).length;
 function stokkFast(n, seed){ const ix = [...Array(n).keys()]; let h = seed * 9301 + 49297; for (let i = n - 1; i > 0; i--){ h = (h * 9301 + 49297) % 233280; const j = Math.floor(h / 233280 * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; }
@@ -605,7 +617,7 @@ function runBank(st, a, done, opt){
     if (o.k === 'mc') kropp += `<div class="row" style="margin-top:10px"><button class="btn ghost" data-hint>Hint</button></div>`;
     return `<article class="panel bank-q${klart ? ' klart' : ''}" data-i="${i}">
       <div class="bank-meta">${o.tema ? `<span class="tag">${esc(o.tema)}</span>` : ''}${side(o)}${klart ? '<span class="tag bank-ok">✓ Klart</span>' : ''}</div>
-      <div class="q"><span><b class="bank-nr">${i+1}.</b> ${esc(o.q).replace(/\n/g,'<br>')}</span>${sayBtn(o.q)}</div>
+      <div class="q"><span class="bank-qtekst">${bankTekst(o.q, i + 1)}</span>${sayBtn(o.q)}</div>
       ${filmKnapp(o)}${kropp}<div class="bank-fb"></div>${visLenker ? `<div class="bank-lenker">${enkelt === null ? `<a href="${lenkeHash(i)}">Åpne som egen side →</a>` : ''}<button type="button" class="btn ghost" data-copy aria-label="Kopier lenke til oppgave ${i+1}">Kopier lenke</button></div>` : ''}</article>`;
   };
   const tegn = () => {
