@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studieverktøy – TLLfluenseren</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/global-footer.css">
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<link rel="stylesheet" href="/assets/elevflyt.css?v=logo-forside-1">
+<meta name="description" content="Fem enkle verktøy som hjelper deg å komme i gang, holde fokus, planlegge til prøven og stoppe opp før du handler.">
+<meta property="og:title" content="Studieverktøy – TLLfluenseren">
+<meta property="og:description" content="Kom i gang, hold fokus, planlegg prøven og bruk bremsen.">
+<meta property="og:url" content="https://tllfluenseren.no/studieverktoy/">
+<meta property="og:type" content="website">
+<style>
+  .sv{max-width:880px;margin:0 auto;padding:28px 18px 64px;min-height:70vh}
+  .sv h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:6px 0 10px;letter-spacing:-.03em}
+  .sv h2{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:4px 0 10px}
+  .sv h3{font-size:20px;margin:0 0 8px}
+  .sv .lead{color:var(--muted);font-size:18px;line-height:1.55;margin:0 0 22px;max-width:62ch}
+  .sv p{line-height:1.55}
+  .sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 26px}
+  a.sv-kort{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+  a.sv-kort:hover{border-color:var(--accent);transform:translateY(-2px)}
+  a.sv-kort:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .sv-ikon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--panel2);
+    border:1px solid var(--line);font-size:22px;margin-bottom:10px}
+  .sv-kort p{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .sv-kort span.gaa{color:var(--accent);font-weight:800}
+  .sv-boks{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
+  .sv-boks.stille{box-shadow:none;background:var(--panel2)}
+  .sv-tilbake{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:700;text-underline-offset:4px;margin-bottom:6px}
+  .sv-tilbake:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .sv label{display:block;font-weight:800;margin:12px 0 6px}
+  .sv input[type=text],.sv input[type=number],.sv input[type=date],.sv select,.sv textarea{font:inherit;font-size:17px;width:100%;
+    min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text)}
+  .sv textarea{min-height:90px;resize:vertical}
+  .sv input:focus-visible,.sv select:focus-visible,.sv textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .sv-rad{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .sv-knapp{font:inherit;font-weight:800;font-size:17px;min-height:50px;padding:10px 18px;border-radius:14px;border:0;
+    background:var(--accent);color:#10161c;cursor:pointer}
+  .sv-knapp.sek{background:var(--panel2);color:var(--text);border:2px solid var(--line)}
+  .sv-knapp.liten{min-height:44px;font-size:15px;padding:8px 14px}
+  .sv-knapp:focus-visible,.sv-valg:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .sv-knapp:disabled{opacity:.5;cursor:default}
+  .sv-klokke{font-variant-numeric:tabular-nums;font-size:clamp(56px,16vw,96px);font-weight:900;text-align:center;margin:10px 0;color:var(--accent);letter-spacing:-.02em}
+  .sv-status{text-align:center;font-weight:800;font-size:18px;margin:0}
+  .sv-tabell{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+  .sv-tabell th,.sv-tabell td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .sv-tabell th{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+  .sv-tall{font-size:34px;font-weight:900;color:var(--accent)}
+  .sv-liste{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+  .sv-liste li{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .sv-liste input[type=checkbox]{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--accent)}
+  .sv-liste .ferdig{text-decoration:line-through;color:var(--muted)}
+  .sv-liste .dato{font-weight:800;min-width:92px}
+  .sv-liste .slett{margin-left:auto}
+  .sv-valg{font:inherit;font-size:17px;text-align:left;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;
+    border:2px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;margin-top:10px}
+  .sv-valg:hover:not(:disabled){border-color:var(--accent)}
+  .sv-valg:disabled{cursor:default}
+  .sv-valg.god{border-color:#3fb27f;background:#123526}
+  .sv-valg.svak{border-color:#e0605a;background:#3a1716}
+  .sv-tilbakemelding{margin-top:14px;font-size:17px}
+  .sv-regel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .sv-regel div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+  .sv-regel b{display:block;font-size:20px;color:var(--accent)}
+  .sv-regel small{color:var(--muted);font-size:13px;line-height:1.35;display:block;margin-top:4px}
+  .sv-merk{color:var(--muted);font-size:15px}
+  .sv-hjelp{border-left:4px solid var(--accent)}
+  .sv-hjelp p{margin:6px 0}
+  .sv-skjult{display:none}
+  @media (max-width:560px){.sv-regel{grid-template-columns:repeat(2,1fr)}.sv-liste .dato{min-width:auto}}
+  @media (prefers-reduced-motion:reduce){a.sv-kort{transition:none}a.sv-kort:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<nav class="tll-site-nav tll-standalone-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a></nav>
+<main id="tll-main" tabindex="-1" class="sv">
+  <div id="sv-innhold" aria-live="polite"></div>
+
+  <section class="sv-boks stille sv-hjelp" aria-labelledby="sv-hjelp-tittel">
+    <h3 id="sv-hjelp-tittel">Trenger du noen å snakke med?</h3>
+    <p>Verktøyene er for skolearbeid. Er det noe som er tungt, kan du snakke med kontaktlæreren, rådgiveren eller helsesykepleieren på skolen.</p>
+    <p class="sv-merk">Alarmtelefonen for barn og unge: 116 111. Ved akutt fare: 113.</p>
+  </section>
+  <p class="sv-merk">Det du skriver her, lagres bare i nettleseren på denne PC-en. Ingenting sendes noe sted.
+    <button type="button" class="sv-knapp sek liten" id="sv-slett-alt">Slett alt jeg har lagret her</button></p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var NOKKEL = 'tll-studieverktoy-v1';
+  var data = les();
+
+  function les(){
+    try { return JSON.parse(localStorage.getItem(NOKKEL)) || {}; } catch(e){ return {}; }
+  }
+  function lagre(){
+    try { localStorage.setItem(NOKKEL, JSON.stringify(data)); } catch(e){}
+  }
+  function el(tag, attrs, barn){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){
+      if (k === 'tekst') e.textContent = attrs[k];
+      else if (k === 'klasse') e.className = attrs[k];
+      else if (k.slice(0,2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (barn || []).forEach(function(b){ if (b) e.appendChild(typeof b === 'string' ? document.createTextNode(b) : b); });
+    return e;
+  }
+  function mmss(sek){
+    sek = Math.max(0, Math.round(sek));
+    var m = Math.floor(sek/60), s = sek % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function idag(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+  function iso(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+  function datoTekst(d){
+    return d.toLocaleDateString('nb-NO', {weekday:'short', day:'numeric', month:'short'});
+  }
+
+  var rot = document.getElementById('sv-innhold');
+  var aktivTimer = null;
+  function stoppTimer(){ if (aktivTimer){ clearInterval(aktivTimer); aktivTimer = null; } document.title = 'Studieverktøy – TLLfluenseren'; }
+
+  var VERKTOY = [
+    {id:'tid',     ikon:'⏱', tittel:'Hvor lang tid tar det?', tekst:'Gjett hvor lang tid en oppgave tar, og ta tiden. Etter hvert ser du om du pleier å bomme.', vis:visTid},
+    {id:'steg',    ikon:'👣', tittel:'Det første lille steget', tekst:'Del en stor oppgave i små biter. Det første steget skal ta under fem minutter.', vis:visSteg},
+    {id:'fokus',   ikon:'🎯', tittel:'Fokusøkt', tekst:'Jobb en kort, fast tid, og ta en pause med bevegelse. Så en runde til.', vis:visFokus},
+    {id:'prove',   ikon:'🗓', tittel:'Plan mot prøven', tekst:'Skriv inn prøvedatoen og få en plan med litt arbeid hver dag i stedet for alt kvelden før.', vis:visProve},
+    {id:'bremsen', ikon:'✋', tittel:'Bremsen', tekst:'Stopp før du handler. Øv på situasjoner fra lageret, verkstedet og skolen.', vis:visBremsen}
+  ];
+
+  function rute(){
+    stoppTimer();
+    var id = (location.hash.replace(/^#\/?/, '') || '').split('/')[0];
+    var v = VERKTOY.filter(function(x){ return x.id === id; })[0];
+    rot.innerHTML = '';
+    if (!v){ visOversikt(); }
+    else {
+      rot.appendChild(el('a', {klasse:'sv-tilbake', href:'#/', tekst:'← Alle studieverktøy'}));
+      rot.appendChild(el('p', {klasse:'kicker', tekst:'Voks · Studieverktøy'}));
+      v.vis();
+      document.title = v.tittel + ' – Studieverktøy – TLLfluenseren';
+    }
+    if (location.hash) { var h = rot.querySelector('h1,h2'); if (h){ h.setAttribute('tabindex','-1'); h.focus(); } }
+  }
+
+  /* ---------- Oversikt ---------- */
+  function visOversikt(){
+    rot.appendChild(el('p', {klasse:'kicker', tekst:'Voks · Studieverktøy'}));
+    rot.appendChild(el('h1', {tekst:'Studieverktøy'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Mange synes det er vanskelig å komme i gang, holde fokus eller planlegge. Det handler sjelden om at du er lat. Hodet trenger bare noen gode verktøy. Prøv dem, og behold det som virker for deg.'}));
+    var g = el('div', {klasse:'sv-grid'});
+    VERKTOY.forEach(function(v){
+      g.appendChild(el('a', {klasse:'sv-kort', href:'#/' + v.id}, [
+        el('span', {klasse:'sv-ikon', 'aria-hidden':'true', tekst:v.ikon}),
+        el('h3', {tekst:v.tittel}),
+        el('p', {tekst:v.tekst}),
+        el('span', {klasse:'gaa', tekst:'Åpne verktøyet →'})
+      ]));
+    });
+    rot.appendChild(g);
+    rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
+      el('h3', {tekst:'Tips: Det samme gjelder på jobb'}),
+      el('p', {tekst:'En lagermedarbeider som vet hvor lang tid plukken tar, planlegger skiftet bedre. En truckfører som stopper opp før han løfter, unngår skader. Verktøyene her er de samme vanene, bare brukt på skolearbeid.'})
+    ]));
+  }
+
+  /* ---------- 1. Hvor lang tid tar det? ---------- */
+  function visTid(){
+    data.tid = data.tid || [];
+    rot.appendChild(el('h1', {tekst:'Hvor lang tid tar det?'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Mange tror en oppgave tar 10 minutter når den egentlig tar 30, eller omvendt. Gjett først, ta tiden, og se hvor nær du var. Gjør det noen ganger, så blir du bedre til å planlegge.'}));
+
+    var oppg = el('input', {type:'text', id:'tid-oppg', placeholder:'For eksempel: arbeidsbok kap 5, oppgave 1–4'});
+    var gjett = el('input', {type:'number', id:'tid-gjett', min:'1', max:'240', inputmode:'numeric', placeholder:'Minutter'});
+    var klokke = el('div', {klasse:'sv-klokke', 'aria-hidden':'true', tekst:'00:00'});
+    var status = el('p', {klasse:'sv-status', role:'status', tekst:''});
+    var start = el('button', {type:'button', klasse:'sv-knapp', tekst:'Start klokka'});
+    var ferdig = el('button', {type:'button', klasse:'sv-knapp sek', tekst:'Jeg er ferdig', disabled:'disabled'});
+    var startTid = 0;
+
+    start.addEventListener('click', function(){
+      var g = parseInt(gjett.value, 10);
+      if (!oppg.value.trim() || !g){ status.textContent = 'Skriv hva du skal gjøre og hvor mange minutter du tror det tar.'; return; }
+      startTid = Date.now();
+      start.disabled = true; ferdig.disabled = false; oppg.disabled = true; gjett.disabled = true;
+      status.textContent = 'Klokka går. Jobb med oppgaven.';
+      aktivTimer = setInterval(function(){ var s = (Date.now()-startTid)/1000; klokke.textContent = mmss(s); document.title = mmss(s) + ' – tar tiden'; }, 500);
+      ferdig.focus();
+    });
+    ferdig.addEventListener('click', function(){
+      var faktisk = Math.max(1, Math.round((Date.now()-startTid)/60000));
+      stoppTimer();
+      var g = parseInt(gjett.value, 10);
+      data.tid.unshift({o:oppg.value.trim(), g:g, f:faktisk, d:Date.now()});
+      data.tid = data.tid.slice(0, 30);
+      lagre();
+      var forskjell = faktisk - g;
+      status.textContent = 'Du gjettet ' + g + ' min og brukte ' + faktisk + ' min. ' +
+        (Math.abs(forskjell) <= Math.max(2, g*0.15) ? 'Godt gjettet!' : forskjell > 0 ? 'Det tok lengre tid enn du trodde.' : 'Du var raskere enn du trodde.');
+      start.disabled = false; ferdig.disabled = true; oppg.disabled = false; gjett.disabled = false;
+      oppg.value = ''; gjett.value = '';
+      tegnLogg();
+    });
+
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('label', {'for':'tid-oppg', tekst:'Hva skal du gjøre?'}), oppg,
+      el('label', {'for':'tid-gjett', tekst:'Hvor mange minutter tror du det tar?'}), gjett,
+      klokke, status,
+      el('div', {klasse:'sv-rad'}, [start, ferdig])
+    ]));
+
+    var logg = el('div', {klasse:'sv-boks stille'});
+    rot.appendChild(logg);
+    function tegnLogg(){
+      logg.innerHTML = '';
+      logg.appendChild(el('h2', {tekst:'Det du har målt'}));
+      if (!data.tid.length){ logg.appendChild(el('p', {klasse:'sv-merk', tekst:'Ingen målinger ennå. Ta tiden på 3–5 oppgaver, så ser du et mønster.'})); return; }
+      var sumG = 0, sumF = 0;
+      data.tid.forEach(function(r){ sumG += r.g; sumF += r.f; });
+      var faktor = sumF / sumG;
+      var tekst;
+      if (data.tid.length < 3) tekst = 'Ta tiden på et par oppgaver til før du ser på mønsteret.';
+      else if (faktor > 1.25) tekst = 'Oppgavene tar i snitt ' + faktor.toFixed(1).replace('.', ',') + ' ganger så lang tid som du tror. Gang gjetningen din med ' + faktor.toFixed(1).replace('.', ',') + ' neste gang du planlegger.';
+      else if (faktor < 0.8) tekst = 'Du er i snitt raskere enn du tror. Du kan planlegge med litt kortere tid, men sjekk at du ikke hopper over noe.';
+      else tekst = 'Du gjetter ganske treffsikkert. Det er en god ferdighet når du skal planlegge.';
+      logg.appendChild(el('p', {}, [el('span', {klasse:'sv-tall', tekst: data.tid.length < 3 ? '–' : '×' + faktor.toFixed(1).replace('.', ',')}), el('br'), tekst]));
+      var t = el('table', {klasse:'sv-tabell'});
+      t.appendChild(el('thead', {}, [el('tr', {}, [el('th', {tekst:'Oppgave'}), el('th', {tekst:'Gjettet'}), el('th', {tekst:'Brukte'})])]));
+      var tb = el('tbody');
+      data.tid.slice(0, 10).forEach(function(r){
+        tb.appendChild(el('tr', {}, [el('td', {tekst:r.o}), el('td', {tekst:r.g + ' min'}), el('td', {tekst:r.f + ' min'})]));
+      });
+      t.appendChild(tb);
+      logg.appendChild(t);
+    }
+    tegnLogg();
+  }
+
+  /* ---------- 2. Det første lille steget ---------- */
+  function visSteg(){
+    data.steg = data.steg || {oppgave:'', liste:[]};
+    rot.appendChild(el('h1', {tekst:'Det første lille steget'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'En stor oppgave kan føles som et fjell. Del den opp til hvert steg er så lite at det nesten er for enkelt. Det første steget skal ta under fem minutter, for eksempel «åpne dokumentet og skriv overskriften».'}));
+
+    var stor = el('input', {type:'text', id:'steg-stor', placeholder:'For eksempel: lage arbeidstegning til lastsikringen', value:data.steg.oppgave});
+    stor.addEventListener('input', function(){ data.steg.oppgave = stor.value; lagre(); });
+    var nytt = el('input', {type:'text', id:'steg-nytt', placeholder:'Ett lite steg'});
+    var leggTil = el('button', {type:'button', klasse:'sv-knapp', tekst:'Legg til steg'});
+    var liste = el('ul', {klasse:'sv-liste'});
+    var melding = el('p', {klasse:'sv-status', role:'status'});
+
+    function tegn(){
+      liste.innerHTML = '';
+      data.steg.liste.forEach(function(s, i){
+        var cb = el('input', {type:'checkbox', id:'steg-' + i, 'aria-label':'Ferdig: ' + s.t});
+        cb.checked = !!s.ok;
+        cb.addEventListener('change', function(){ s.ok = cb.checked; lagre(); tegn(); oppsummer(); });
+        var lbl = el('label', {'for':'steg-' + i, klasse: s.ok ? 'ferdig' : '', tekst:(i+1) + '. ' + s.t});
+        lbl.style.margin = '0'; lbl.style.fontWeight = '600';
+        var slett = el('button', {type:'button', klasse:'sv-knapp sek liten slett', 'aria-label':'Fjern steg ' + (i+1), tekst:'Fjern'});
+        slett.addEventListener('click', function(){ data.steg.liste.splice(i,1); lagre(); tegn(); oppsummer(); });
+        liste.appendChild(el('li', {}, [cb, lbl, slett]));
+      });
+    }
+    function oppsummer(){
+      var n = data.steg.liste.length, ok = data.steg.liste.filter(function(s){ return s.ok; }).length;
+      if (!n) melding.textContent = 'Skriv det første steget. Hva kan du gjøre de neste fem minuttene?';
+      else if (ok === n) melding.textContent = 'Alle stegene er ferdige. Bra jobba!';
+      else melding.textContent = ok + ' av ' + n + ' steg ferdig. Neste: ' + data.steg.liste.filter(function(s){ return !s.ok; })[0].t;
+    }
+    function leggTilSteg(){
+      var t = nytt.value.trim(); if (!t) return;
+      data.steg.liste.push({t:t, ok:false}); lagre(); nytt.value = ''; tegn(); oppsummer(); nytt.focus();
+    }
+    leggTil.addEventListener('click', leggTilSteg);
+    nytt.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); leggTilSteg(); } });
+
+    var klokke = el('div', {klasse:'sv-klokke', 'aria-hidden':'true', tekst:'05:00'});
+    var fem = el('button', {type:'button', klasse:'sv-knapp', tekst:'Start fem minutter nå'});
+    var femStatus = el('p', {klasse:'sv-status', role:'status'});
+    fem.addEventListener('click', function(){
+      stoppTimer();
+      var slutt = Date.now() + 5*60000;
+      femStatus.textContent = 'Gjør bare det første steget. Du kan stoppe etter fem minutter.';
+      aktivTimer = setInterval(function(){
+        var igjen = (slutt - Date.now())/1000;
+        klokke.textContent = mmss(igjen); document.title = mmss(igjen) + ' – første steg';
+        if (igjen <= 0){ stoppTimer(); klokke.textContent = '00:00'; femStatus.textContent = 'Fem minutter er gått. Du er i gang! Vil du fortsette, eller ta neste steg?'; }
+      }, 500);
+    });
+
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('label', {'for':'steg-stor', tekst:'Den store oppgaven'}), stor,
+      el('label', {'for':'steg-nytt', tekst:'Små steg, i rekkefølge'}), nytt,
+      el('div', {klasse:'sv-rad'}, [leggTil]),
+      liste, melding
+    ]));
+    rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
+      el('h2', {tekst:'Kom i gang'}),
+      el('p', {tekst:'Det vanskeligste er ofte å starte. Sett på fem minutter og gjør bare det første steget. Mange oppdager at det er lettere å fortsette når de først har begynt.'}),
+      klokke, femStatus, el('div', {klasse:'sv-rad'}, [fem])
+    ]));
+    rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
+      el('h3', {tekst:'Eksempel: «Skriv rapport fra praksis»'}),
+      el('p', {tekst:'1. Åpne malen og skriv navn og dato. 2. Skriv tre stikkord om hva du gjorde. 3. Finn to bilder fra mobilen. 4. Skriv én setning per stikkord. 5. Les gjennom og lever.'})
+    ]));
+    tegn(); oppsummer();
+  }
+
+  /* ---------- 3. Fokusøkt ---------- */
+  var PAUSER = [
+    'Reis deg og gå en runde. Hent vann.',
+    'Strekk armene over hodet og rull skuldrene ti ganger.',
+    'Se ut av vinduet og finn tre ting langt borte.',
+    'Gå ned i verkstedet eller på lageret og tilbake.',
+    'Gjør ti knebøy eller ti tåhev.',
+    'Pust rolig inn på fire, hold på fire, ut på fire. Gjør det tre ganger.'
+  ];
+  function visFokus(){
+    rot.appendChild(el('h1', {tekst:'Fokusøkt'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Det er lettere å holde fokus når du vet at det snart kommer en pause. Velg en kort arbeidsøkt, legg mobilen et annet sted, og jobb til klokka ringer. I pausen skal kroppen bevege seg.'}));
+    var arb = el('select', {id:'fokus-arb'}, [10,15,20,25].map(function(m){ var o = el('option', {value:m, tekst:m + ' minutter arbeid'}); if (m === 15) o.selected = true; return o; }));
+    var pau = el('select', {id:'fokus-pau'}, [3,5,10].map(function(m){ var o = el('option', {value:m, tekst:m + ' minutter pause'}); if (m === 5) o.selected = true; return o; }));
+    var klokke = el('div', {klasse:'sv-klokke', 'aria-hidden':'true', tekst:'15:00'});
+    var status = el('p', {klasse:'sv-status', role:'status', tekst:'Klar når du er klar.'});
+    var start = el('button', {type:'button', klasse:'sv-knapp', tekst:'Start arbeidsøkt'});
+    var stopp = el('button', {type:'button', klasse:'sv-knapp sek', tekst:'Stopp', disabled:'disabled'});
+    var runder = 0;
+    var tellerTekst = el('p', {klasse:'sv-merk', tekst:''});
+    arb.addEventListener('change', function(){ if (!aktivTimer) klokke.textContent = mmss(arb.value*60); });
+
+    function kjor(min, fase){
+      stoppTimer();
+      var slutt = Date.now() + min*60000;
+      status.textContent = fase === 'arbeid' ? 'Arbeidsøkt. Én oppgave om gangen.' : 'Pause: ' + PAUSER[Math.floor(Math.random()*PAUSER.length)];
+      start.disabled = true; stopp.disabled = false;
+      aktivTimer = setInterval(function(){
+        var igjen = (slutt - Date.now())/1000;
+        klokke.textContent = mmss(igjen);
+        document.title = mmss(igjen) + (fase === 'arbeid' ? ' – fokus' : ' – pause');
+        if (igjen <= 0){
+          stoppTimer();
+          if (fase === 'arbeid'){ runder++; tellerTekst.textContent = 'Fullførte arbeidsøkter nå: ' + runder; kjor(parseInt(pau.value,10), 'pause'); }
+          else { klokke.textContent = mmss(arb.value*60); status.textContent = 'Pausen er over. Klar for en runde til?'; start.disabled = false; stopp.disabled = true; start.textContent = 'Start neste arbeidsøkt'; start.focus(); }
+        }
+      }, 500);
+    }
+    start.addEventListener('click', function(){ kjor(parseInt(arb.value,10), 'arbeid'); });
+    stopp.addEventListener('click', function(){ stoppTimer(); klokke.textContent = mmss(arb.value*60); status.textContent = 'Stoppet. Du kan starte igjen når du vil.'; start.disabled = false; stopp.disabled = true; });
+
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('div', {klasse:'sv-grid', style:'margin:0'}, [
+        el('div', {}, [el('label', {'for':'fokus-arb', tekst:'Arbeid'}), arb]),
+        el('div', {}, [el('label', {'for':'fokus-pau', tekst:'Pause'}), pau])
+      ]),
+      klokke, status, el('div', {klasse:'sv-rad'}, [start, stopp]), tellerTekst
+    ]));
+    rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
+      el('h2', {tekst:'Før du starter'}),
+      el('ul', {}, [
+        el('li', {tekst:'Bestem én ting du skal gjøre i økta. Skriv den ned.'}),
+        el('li', {tekst:'Mobilen i sekken eller med skjermen ned, helst utenfor rekkevidde.'}),
+        el('li', {tekst:'Lukk faner du ikke trenger.'}),
+        el('li', {tekst:'Kommer du på noe annet? Skriv det på en lapp og ta det i pausen.'})
+      ]),
+      el('p', {klasse:'sv-merk', tekst:'Klokka står i fanen øverst, så du ser den selv om du jobber i et annet vindu.'})
+    ]));
+  }
+
+  /* ---------- 4. Plan mot prøven ---------- */
+  var PROVER = [
+    {v:'tll-kap1', t:'TLL kap 1: Lager- og terminalarbeid', lenke:'/transport-logistikk-lofteoperasjoner/kap1/', prove:'/transport-logistikk-lofteoperasjoner/prove/'},
+    {v:'tll-kap5', t:'TLL kap 5: Sikring av last', lenke:'/transport-logistikk-lofteoperasjoner/kap5/', prove:'/transport-logistikk-lofteoperasjoner/prove/'},
+    {v:'bl-kap1', t:'Bransjelære kap 1: Etablering, ledelse og økonomi', lenke:'/bransjelaere/kap1/', prove:'/bransjelaere/prove/'},
+    {v:'truck', t:'Truckteori', lenke:'/truck/', prove:'/truck/prove/'},
+    {v:'annet', t:'Annen prøve', lenke:'', prove:''}
+  ];
+  function lagPlan(dager){
+    // dager = antall arbeidsdager før prøven (dagen før prøven er siste dag)
+    var plan = [];
+    for (var i = 0; i < dager; i++){
+      var igjen = dager - i; // 1 = dagen før prøven
+      var t;
+      if (igjen === 1) t = 'Lett repetisjon: les gjennom notatene og nøkkelbegrepene. Pakk sekken og legg deg i god tid.';
+      else if (igjen <= 3) t = 'Test deg selv: ta en prøve på nivå 2 eller 3. Skriv ned det du bommet på, og øv på akkurat det.';
+      else if (i < Math.ceil(dager*0.4)) t = i === 0 ? 'Oversikt: les «Kort fortalt» og se lysarket. Skriv ned 5 nøkkelbegreper.' : 'Lær: ta ett tema. Les, og forklar det med egne ord til deg selv eller en makker.';
+      else t = 'Øv: gjør oppgaver på nivå 1–2 i ett tema. Sjekk svarene og rett det som ble feil.';
+      plan.push({t:t, ok:false});
+    }
+    return plan;
+  }
+  function visProve(){
+    rot.appendChild(el('h1', {tekst:'Plan mot prøven'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Litt hver dag fester seg bedre enn alt på én kveld. Skriv inn når prøven er, så lager verktøyet en plan med én kort økt per dag.'}));
+    var p = data.prove;
+
+    var hvilken = el('select', {id:'prove-hva'}, PROVER.map(function(x){ return el('option', {value:x.v, tekst:x.t}); }));
+    var dato = el('input', {type:'date', id:'prove-dato'});
+    var min = el('select', {id:'prove-min'}, [15,20,30,45].map(function(m){ var o = el('option', {value:m, tekst:m + ' minutter per dag'}); if (m === 20) o.selected = true; return o; }));
+    var helg = el('input', {type:'checkbox', id:'prove-helg'});
+    var lag = el('button', {type:'button', klasse:'sv-knapp', tekst:'Lag planen'});
+    var melding = el('p', {klasse:'sv-status', role:'status'});
+    var planBoks = el('div');
+    if (p){ hvilken.value = p.hva; dato.value = p.dato; min.value = p.min; helg.checked = !!p.helg; }
+
+    lag.addEventListener('click', function(){
+      if (!dato.value){ melding.textContent = 'Velg datoen for prøven.'; return; }
+      var provedag = new Date(dato.value + 'T00:00:00');
+      var start = idag();
+      if (provedag <= start){ melding.textContent = 'Prøvedatoen må være fram i tid.'; return; }
+      var dagListe = [];
+      for (var d = new Date(start); d < provedag; d.setDate(d.getDate()+1)){
+        var uk = d.getDay();
+        if (!helg.checked && (uk === 0 || uk === 6)) continue;
+        dagListe.push(new Date(d));
+      }
+      if (!dagListe.length){ melding.textContent = 'Det er ingen dager igjen før prøven. Ta med helg, eller gjør en kort repetisjon i dag.'; return; }
+      dagListe = dagListe.slice(-21);
+      var plan = lagPlan(dagListe.length);
+      plan.forEach(function(x, i){ x.d = iso(dagListe[i]); });
+      data.prove = {hva:hvilken.value, dato:dato.value, min:min.value, helg:helg.checked, plan:plan};
+      lagre(); melding.textContent = 'Planen er laget: ' + plan.length + ' økter.'; tegnPlan();
+    });
+
+    function tegnPlan(){
+      planBoks.innerHTML = '';
+      var pp = data.prove; if (!pp || !pp.plan) return;
+      var info = PROVER.filter(function(x){ return x.v === pp.hva; })[0] || PROVER[PROVER.length-1];
+      var boks = el('div', {klasse:'sv-boks stille'});
+      boks.appendChild(el('h2', {tekst:'Planen din'}));
+      boks.appendChild(el('p', {tekst:info.t + ' · ' + pp.min + ' minutter per dag · prøven ' + datoTekst(new Date(pp.dato + 'T00:00:00'))}));
+      var ul = el('ul', {klasse:'sv-liste'});
+      var iDag = iso(idag());
+      pp.plan.forEach(function(x, i){
+        var cb = el('input', {type:'checkbox', id:'plan-' + i, 'aria-label':'Ferdig ' + datoTekst(new Date(x.d + 'T00:00:00'))});
+        cb.checked = !!x.ok;
+        cb.addEventListener('change', function(){ x.ok = cb.checked; lagre(); tegnPlan(); });
+        var lbl = el('label', {'for':'plan-' + i, klasse:x.ok ? 'ferdig' : ''}, [
+          el('span', {klasse:'dato', tekst:(x.d === iDag ? 'I dag' : datoTekst(new Date(x.d + 'T00:00:00')))}), ' ', x.t
+        ]);
+        lbl.style.margin = '0'; lbl.style.fontWeight = '500';
+        ul.appendChild(el('li', {}, [cb, lbl]));
+      });
+      boks.appendChild(ul);
+      if (info.lenke){
+        boks.appendChild(el('div', {klasse:'sv-rad'}, [
+          el('a', {klasse:'sv-knapp', href:info.lenke, style:'text-decoration:none;display:inline-flex;align-items:center', tekst:'Gå til stoffet'}),
+          el('a', {klasse:'sv-knapp sek', href:info.prove, style:'text-decoration:none;display:inline-flex;align-items:center', tekst:'Test deg selv'})
+        ]));
+      }
+      var slett = el('button', {type:'button', klasse:'sv-knapp sek liten', style:'margin-top:14px', tekst:'Slett planen'});
+      slett.addEventListener('click', function(){ delete data.prove; lagre(); planBoks.innerHTML = ''; melding.textContent = 'Planen er slettet.'; });
+      boks.appendChild(slett);
+      planBoks.appendChild(boks);
+    }
+
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('label', {'for':'prove-hva', tekst:'Hvilken prøve?'}), hvilken,
+      el('label', {'for':'prove-dato', tekst:'Når er prøven?'}), dato,
+      el('label', {'for':'prove-min', tekst:'Hvor lang tid kan du bruke hver dag?'}), min,
+      el('label', {'for':'prove-helg', style:'display:flex;gap:10px;align-items:center;font-weight:600'}, [helg, 'Ta med lørdag og søndag']),
+      el('div', {klasse:'sv-rad'}, [lag]), melding
+    ]));
+    rot.appendChild(planBoks);
+    rot.appendChild(el('p', {klasse:'sv-merk', tekst:'Tips: Bruk «Hvor lang tid tar det?» for å sjekke om tiden per dag holder, og «Fokusøkt» når du skal gjennomføre økta.'}));
+    tegnPlan();
+  }
+
+  /* ---------- 5. Bremsen ---------- */
+  var SITUASJONER = [
+    {s:'Du står ved trucken. En kollega roper: «Bare ta den pallen opp på øverste hylle, den er ikke så tung!» Pallen har ingen merking av vekt.',
+     a:[{t:'Løfter den. Kollegaen har jobbet her lenge.', g:false, f:'Det kan gå bra mange ganger, men du vet ikke vekten. Er den over trucken sin kapasitet i den løftehøyden, kan trucken tippe.'},
+        {t:'Stopper og sjekker vekten på følgeseddelen eller spør, før jeg løfter.', g:true, f:'Riktig. Du tar deg tid til å tenke før du handler. Noen sekunder å sjekke vekten koster lite, mens en truck som tipper, kan koste mye.'}]},
+    {s:'Du kjører truck på lageret. Mobilen vibrerer i lomma, og du tror det er en melding du har ventet på.',
+     a:[{t:'Stopper trucken, setter ned gaflene og sjekker mobilen etterpå.', g:true, f:'Bra. Meldingen kan vente noen minutter. Oppmerksomheten din trengs til kjøringen.'},
+        {t:'Tar et raskt blikk mens jeg kjører sakte.', g:false, f:'Selv et kort blikk betyr at du ikke ser hvor du kjører. Fotgjengere på lageret regner med at du følger med.'}]},
+    {s:'Sjåføren har dårlig tid og ber deg «bare stramme litt ekstra». En av stroppene har et kutt i kanten.',
+     a:[{t:'Bytter stroppen og sier fra om at den er skadet.', g:true, f:'Riktig. En skadet stropp skal tas ut av bruk. Det er du som er ansvarlig for at lasten er sikret, uansett hvor travelt sjåføren har det.'},
+        {t:'Strammer ekstra hardt så det holder.', g:false, f:'En skadet stropp kan ryke, og da hjelper det ikke å stramme hardere. Å følge reglene er viktigere enn å være raskest.'}]},
+    {s:'En medelev kommenterer arbeidet ditt foran hele klassen, og du kjenner at du blir sint.',
+     a:[{t:'Svarer med en gang og sier det jeg tenker.', g:false, f:'Det er forståelig at du blir sint, men det du sier i sinne, er vanskelig å ta tilbake. Det kan også gjøre situasjonen større.'},
+        {t:'Puster, venter noen sekunder, og tar det med medeleven eller læreren etterpå.', g:true, f:'Godt valg. Noen sekunder gir hodet tid til å tenke. Du kan fortsatt si fra, bare på en måte som virker.'}]},
+    {s:'Du er ferdig med prøven etter ti minutter og vil bare levere og gå.',
+     a:[{t:'Leverer med en gang. Jeg er sikker på svarene.', g:false, f:'Kanskje, men mange mister poeng på slurvefeil eller spørsmål de har hoppet over.'},
+        {t:'Leser gjennom spørsmålene én gang til før jeg leverer.', g:true, f:'Riktig. Ett minutt med kontroll kan gi flere poeng. Gjør det som en fast vane.'}]},
+    {s:'Klokka er halv ett om natta. Du har oppmøte på praksisplassen klokka sju. Spillet spør: «Neste runde?»',
+     a:[{t:'Én runde til, så slutter jeg.', g:false, f:'Den neste runden blir ofte til mange flere. Uten søvn blir du trøtt, og da øker risikoen for feil på jobb, særlig med truck og løfteutstyr.'},
+        {t:'Slår av og legger mobilen utenfor rekkevidde.', g:true, f:'Godt jobbet. Bestem tiden før du begynner å spille, og legg mobilen bort når tiden er ute.'}]}
+  ];
+  function visBremsen(){
+    rot.appendChild(el('h1', {tekst:'Bremsen'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Noen ganger handler vi før vi rekker å tenke. På lageret og ved løft kan det gi skader. Bremsen er en enkel regel du kan øve på, så den sitter når det gjelder.'}));
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('h2', {tekst:'Regelen: Stopp · Pust · Tenk · Gjør'}),
+      el('div', {klasse:'sv-regel'}, [
+        el('div', {}, [el('b', {tekst:'Stopp'}), el('small', {tekst:'Hendene i ro. Ikke svar, ikke løft, ikke trykk.'})]),
+        el('div', {}, [el('b', {tekst:'Pust'}), el('small', {tekst:'Ett rolig pust. Tell til tre.'})]),
+        el('div', {}, [el('b', {tekst:'Tenk'}), el('small', {tekst:'Hva skjer om jeg gjør det? Er det trygt?'})]),
+        el('div', {}, [el('b', {tekst:'Gjør'}), el('small', {tekst:'Velg det du står for etterpå.'})])
+      ])
+    ]));
+    var i = 0, poeng = 0;
+    var kort = el('div', {klasse:'sv-boks', 'aria-live':'polite'});
+    rot.appendChild(kort);
+    function vis(){
+      kort.innerHTML = '';
+      var sit = SITUASJONER[i];
+      kort.appendChild(el('p', {klasse:'kicker', tekst:'Situasjon ' + (i+1) + ' av ' + SITUASJONER.length}));
+      kort.appendChild(el('h2', {tekst:sit.s}));
+      var knapper = [];
+      sit.a.forEach(function(a){
+        var b = el('button', {type:'button', klasse:'sv-valg', tekst:a.t});
+        b.addEventListener('click', function(){
+          knapper.forEach(function(k){ k.disabled = true; });
+          b.classList.add(a.g ? 'god' : 'svak');
+          if (a.g) poeng++;
+          kort.appendChild(el('p', {klasse:'sv-tilbakemelding'}, [el('strong', {tekst: a.g ? 'Bremsen virket. ' : 'Her hadde bremsen hjulpet. '}), a.f]));
+          var n = el('button', {type:'button', klasse:'sv-knapp', style:'margin-top:12px', tekst: i < SITUASJONER.length-1 ? 'Neste situasjon' : 'Se resultatet'});
+          n.addEventListener('click', function(){ i++; if (i < SITUASJONER.length) vis(); else slutt(); });
+          kort.appendChild(n); n.focus();
+        });
+        knapper.push(b); kort.appendChild(b);
+      });
+    }
+    function slutt(){
+      kort.innerHTML = '';
+      kort.appendChild(el('h2', {tekst:'Du brukte bremsen i ' + poeng + ' av ' + SITUASJONER.length + ' situasjoner'}));
+      kort.appendChild(el('p', {tekst:'Tenk på én situasjon fra din egen hverdag der du ofte handler før du tenker. Hva kan være ditt «stopp»-signal der? Skriv det ned, eller snakk med en makker om det.'}));
+      var ta = el('textarea', {id:'bremsen-egen', 'aria-label':'Min egen situasjon og mitt stopp-signal', placeholder:'Når … skal jeg …'});
+      ta.value = data.bremsen || '';
+      ta.addEventListener('input', function(){ data.bremsen = ta.value; lagre(); });
+      kort.appendChild(ta);
+      var igjen = el('button', {type:'button', klasse:'sv-knapp sek', style:'margin-top:12px', tekst:'Ta situasjonene på nytt'});
+      igjen.addEventListener('click', function(){ i = 0; poeng = 0; vis(); });
+      kort.appendChild(igjen);
+    }
+    vis();
+  }
+
+  document.getElementById('sv-slett-alt').addEventListener('click', function(){
+    data = {}; try { localStorage.removeItem(NOKKEL); } catch(e){}
+    rute();
+  });
+  window.addEventListener('hashchange', rute);
+  rute();
+})();
+</script>
+</body>
+</html>
