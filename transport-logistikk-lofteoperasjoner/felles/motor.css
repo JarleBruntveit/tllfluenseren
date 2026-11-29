@@ -377,6 +377,10 @@ input.sel{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radi
 .bank-num input{font:inherit;font-size:20px;width:140px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .bank-hint{border-left-color:var(--yellow);background:color-mix(in srgb,var(--yellow) 14%,var(--panel))}
 .bank-q textarea{width:100%}
+.bank-q .q{font-size:18px;font-weight:400;line-height:1.55}
+.bank-qtittel{display:block;font-weight:800;font-size:18px;letter-spacing:.02em;margin-bottom:6px}
+.bank-qkropp{display:block}
+.bank-qkropp b{font-weight:700}
 .bank-film{margin:0 0 12px}
 .bank-lenker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .bank-lenker .btn{padding:6px 12px;font-size:14px}
