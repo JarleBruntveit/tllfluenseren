@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elevhelse og relasjon | TLLfluenseren</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=logo-forside-1">
+<link rel="stylesheet" href="/assets/laererrom.css?v=2">
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<meta name="robots" content="noindex">
+<style>
+.eh{max-width:960px;margin:0 auto}
+.eh h2{margin:0 0 10px}
+.eh p,.eh li{line-height:1.6}
+.eh-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
+.eh-toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--teacher-line);border-radius:999px;color:var(--teacher-accent);font-weight:800;text-decoration:none;background:var(--teacher-panel)}
+.eh-toc a:hover{background:var(--teacher-panel-2)}
+.eh-toc a:focus-visible,.eh summary:focus-visible,.eh-knapp:focus-visible{outline:3px solid var(--teacher-accent);outline-offset:3px}
+.eh-seksjon{border:1px solid var(--teacher-line);border-radius:18px;background:#1c3c48;padding:22px;margin:18px 0;scroll-margin-top:16px}
+.eh-tabell{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+.eh-tabell th,.eh-tabell td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--teacher-line)}
+.eh-tabell th{color:var(--teacher-accent);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.eh-trapp{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px;counter-reset:t}
+.eh-trapp li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;background:var(--teacher-panel-2);border-radius:12px;padding:12px}
+.eh-trapp li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teacher-accent);color:#102b35;font-weight:900}
+.eh details{background:var(--teacher-panel-2);border:1px solid var(--teacher-line);border-radius:12px;margin:10px 0}
+.eh summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px;min-height:44px;list-style-position:inside}
+.eh details>div{padding:0 16px 14px}
+.eh-si{border-left:3px solid #f2b84b;padding:8px 12px;margin:8px 0;background:rgba(0,0,0,.15);border-radius:6px;font-style:italic}
+.eh-merk{color:#d1dfe2;font-size:15px}
+.eh-varsel{border-left:4px solid #f2b84b;background:var(--teacher-panel);padding:14px 18px;border-radius:8px}
+.eh-to{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eh-kort{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.3;text-align:center;padding:30px 20px;border-radius:16px;background:var(--teacher-panel-2);border:2px solid var(--teacher-accent);min-height:150px;display:grid;place-items:center;margin:12px 0}
+.eh-knapp{font:inherit;font-weight:800;background:#a5f0df;color:#102b35;border:0;border-radius:10px;padding:12px 16px;min-height:48px;cursor:pointer}
+.eh-knapp.sek{background:transparent;color:var(--teacher-accent);border:2px solid var(--teacher-accent)}
+.eh-rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.eh select{font:inherit;min-height:48px;padding:8px 12px;border-radius:10px;background:#102b35;color:#fff;border:1px solid #7ba5ad}
+@media(max-width:720px){.eh-to{grid-template-columns:1fr}.eh-tabell{font-size:15px}}
+@media print{.eh-toc,#startere{display:none}.eh details{border:0}.eh-seksjon{break-inside:avoid;background:#fff;color:#111;border-color:#999}}
+</style></head>
+<body class="teacher-area"><a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="teacher-shell"><header class="teacher-header">
+<a class="teacher-brand" href="/" aria-label="TLLfluenseren – gå til forsiden"><span class="brandmark">TLL</span><span>TLLfluenseren<small>Lærerrommet</small></span></a>
+<a class="teacher-back" href="/laererrom/">← Til Lærerrommet</a>
+</header>
+<nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/laererrom/" aria-current="page">Lærerrom</a></nav>
+<main id="tll-main" tabindex="-1" class="eh">
+
+<div class="teacher-intro"><div class="teacher-eyebrow">Elevoppfølging · For lærere</div>
+<h1>Elevhelse og relasjon</h1>
+<p>Praktisk støtte for kontaktlærere og faglærere: hva som er din oppgave, hvem du henter inn, hvordan du gjennomfører en god elevsamtale, og hvilke tiltak som passer i en praktisk yrkesfagklasse.</p></div>
+
+<p class="teacher-note"><strong>Personvern:</strong> Siden er åpen og lagrer ingenting. Ikke skriv elevnavn eller opplysninger om elever her. Notater fra samtaler hører hjemme i skolens egne systemer, etter skolens rutiner.</p>
+
+<ul class="eh-toc" aria-label="Innhold på siden">
+<li><a href="#rolle">Din rolle</a></li>
+<li><a href="#bekymring">Ved bekymring</a></li>
+<li><a href="#samtale">Elevsamtalen</a></li>
+<li><a href="#tiltak">Tiltaksbank</a></li>
+<li><a href="#fravaer">Tilbake etter fravær</a></li>
+<li><a href="#foreldre">Foreldresamarbeid</a></li>
+<li><a href="#startere">Samtalestartere</a></li>
+</ul>
+
+<!-- 1. Rolle -->
+<section class="eh-seksjon" id="rolle" aria-labelledby="rolle-h">
+<h2 id="rolle-h">1. Hvem gjør hva?</h2>
+<p>Læreren er ofte den første som ser at noe er galt, men ikke den som skal utrede eller behandle. Jobben din er å se eleven, tilrettelegge i undervisningen, si fra og samarbeide.</p>
+<table class="eh-tabell">
+<thead><tr><th>Hvem</th><th>Typisk oppgave</th><th>Når du henter dem inn</th></tr></thead>
+<tbody>
+<tr><td><strong>Faglærer / kontaktlærer</strong></td><td>Relasjon, observasjon, tilpasset opplæring, fraværsoppfølging, kontakt med hjemmet</td><td>Alltid først. Du kjenner eleven i hverdagen.</td></tr>
+<tr><td><strong>Rådgiver / sosialpedagogisk rådgiver</strong></td><td>Skolemotivasjon, programvalg, personlige utfordringer, koordinering</td><td>Når det handler om mer enn ett fag, eller eleven vurderer å slutte</td></tr>
+<tr><td><strong>Helsesykepleier</strong></td><td>Helse, psykisk helse, søvn, rus, seksualitet, lav terskel for samtale</td><td>Ved tegn på at eleven ikke har det bra, eller ved helsespørsmål</td></tr>
+<tr><td><strong>PPT</strong></td><td>Sakkyndig vurdering, råd om tilrettelegging, systemrettet arbeid</td><td>Når vanlig tilpasset opplæring ikke er nok. Følg skolens rutine for henvisning.</td></tr>
+<tr><td><strong>Fastlege / BUP</strong></td><td>Utredning, diagnose, behandling</td><td>Gjennom eleven og foresatte, helsesykepleier eller fastlege, ikke direkte fra deg</td></tr>
+<tr><td><strong>Barnevernet</strong></td><td>Omsorgssituasjonen hjemme</td><td>Ved mistanke om alvorlig omsorgssvikt eller vold. Ansatte i skolen har opplysningsplikt. Ta det med ledelsen samme dag.</td></tr>
+</tbody></table>
+<p class="eh-merk">Dette er ikke din oppgave: å stille diagnose, å «behandle» angst, depresjon eller tilbaketrekning, eller å kartlegge selvskading og selvmordstanker på egen hånd. Ved slike tegn henter du helsesykepleier samme dag.</p>
+</section>
+
+<!-- 2. Bekymring -->
+<section class="eh-seksjon" id="bekymring" aria-labelledby="bek-h">
+<h2 id="bek-h">2. Når du er bekymret</h2>
+<ol class="eh-trapp">
+<li><div><strong>Legg merke til og skriv ned fakta.</strong> Hva har du sett og hørt, og når? Bruk elevens egne ord. Skriv i skolens system, ikke i private notater.</div></li>
+<li><div><strong>Snakk med eleven.</strong> «Jeg har lagt merke til at … Hvordan har du det?» Lytt mer enn du snakker. Lov aldri å holde noe hemmelig. Si at du må hente hjelp hvis noen er i fare.</div></li>
+<li><div><strong>Drøft med noen.</strong> Rådgiver, helsesykepleier eller ledelsen. Du kan drøfte anonymt hvis du er usikker.</div></li>
+<li><div><strong>Avtal hvem som gjør hva.</strong> Hvem tar kontakt med hjemmet? Hvem følger opp eleven? Når snakkes dere igjen?</div></li>
+<li><div><strong>Følg opp.</strong> Sjekk inn med eleven etter et par dager. At du husker, betyr mye.</div></li>
+</ol>
+<div class="eh-varsel">
+<p><strong>Akutt fare: ring 113.</strong> Ikke la eleven være alene.</p>
+<p>Legevakt: 116 117 · Mental Helse Hjelpetelefonen: 116 123 (døgnåpen) · Alarmtelefonen for barn og unge: 116 111 · Kors på halsen: 800 33 321</p>
+</div>
+</section>
+
+<!-- 3. Elevsamtalen -->
+<section class="eh-seksjon" id="samtale" aria-labelledby="sam-h">
+<h2 id="sam-h">3. Elevsamtalen i åtte steg</h2>
+<p>Passer til utviklingssamtaler og samtaler når noe har endret seg. Første samtale avgjør ofte om eleven vil snakke med deg igjen.</p>
+
+<details><summary>1. Før eleven kommer</summary><div>
+<ul><li>Hvem har bedt om samtalen, og hva vet eleven om den?</li><li>Rom der ingen kommer inn. To stoler litt på skrå, ingen pult imellom. Mobilen på lydløs.</li><li>Ha papir og penn klart, og gjerne noe å gjøre med hendene.</li><li>Gå inn uten et ferdig bilde. Det du har hørt fra andre, er én versjon.</li></ul>
+</div></details>
+
+<details><summary>2. De første minuttene</summary><div>
+<p>Start med noe lett og konkret, gjerne fra verkstedet eller praksis.</p>
+<p class="eh-si">«Hvordan gikk det med truckkjøringen i går?»</p>
+<p class="eh-si">«Vi har rundt tjue minutter. Du bestemmer mye av hva vi snakker om.»</p>
+</div></details>
+
+<details><summary>3. Hvorfor er vi her (uten at det høres ut som en dom)</summary><div>
+<p>Si det rett ut og nøytralt. Beskriv det du har sett, ikke hva du tror om eleven.</p>
+<p class="eh-si">«Jeg har lagt merke til at du har vært borte en del mandager. Jeg er ikke ute etter å kjefte. Jeg vil finne ut hva som kan gjøre det lettere.»</p>
+</div></details>
+
+<details><summary>4. Taushetsplikt og grensene for den</summary><div>
+<p>Vær ærlig fra starten. Eleven skal vite hva som blir hos deg, og hva du må ta videre.</p>
+<p class="eh-si">«Det du forteller meg, holder jeg for meg selv, men med ett unntak: Hvis jeg blir redd for at du eller noen andre er i fare, må jeg hente hjelp. Da sier jeg det til deg først.»</p>
+<p class="eh-merk">Lov aldri å holde noe helt hemmelig.</p>
+</div></details>
+
+<details><summary>5. Når eleven ikke sier noe</summary><div>
+<ul><li>Tål stillheten litt lenger enn det føles naturlig.</li><li>Gi valg i stedet for åpne spørsmål: «Er det mest skolen, hjemme eller noe med venner?»</li><li>Bruk en skala: «Fra 1 til 10, hvordan har uka vært?» Følg opp med «hva gjør at det ikke er en 3?».</li><li>Gjør noe sammen: gå en tur til lageret, tegn, eller bruk samtalestarterne nederst på siden.</li><li>Det er greit å avslutte tidlig og prøve igjen en annen dag.</li></ul>
+</div></details>
+
+<details><summary>6. Lytt uten å forhøre</summary><div>
+<ul><li>Gjenta med egne ord: «Så det er mest morgenen som er tung?»</li><li>Unngå «hvorfor»-spørsmål. De føles som anklager. Spør heller «hva skjer når …?».</li><li>Ikke gi råd for tidlig. Spør først: «Hva har du prøvd?»</li></ul>
+</div></details>
+
+<details><summary>7. Et lite, felles tiltak</summary><div>
+<p>Avslutt med én konkret ting som er så liten at den nesten ikke kan mislykkes. Skriv den ned sammen.</p>
+<p class="eh-si">«Hva er én ting som kan gjøre neste uke litt bedre? Hva kan jeg gjøre, og hva kan du gjøre?»</p>
+<p>Studieverktøyene kan brukes rett i samtalen: <a href="/studieverktoy/#/steg">Det første lille steget</a>, <a href="/studieverktoy/#/tid">Hvor lang tid tar det?</a>, <a href="/studieverktoy/#/prove">Plan mot prøven</a>.</p>
+</div></details>
+
+<details><summary>8. Avslutt og følg opp</summary><div>
+<ul><li>Oppsummer kort, og avtal når dere snakkes igjen.</li><li>Spør: «Er det noe du vil at jeg skal si, eller ikke si, til hjemmet eller de andre lærerne?»</li><li>Følg opp innen en uke, selv om det bare er et blikk og et «hvordan går det med det vi avtalte?».</li></ul>
+</div></details>
+</section>
+
+<!-- 4. Tiltaksbank -->
+<section class="eh-seksjon" id="tiltak" aria-labelledby="tiltak-h">
+<h2 id="tiltak-h">4. Tiltaksbank for TLL-klassen</h2>
+<p>Tiltak du kan sette inn i vanlig undervisning, uten diagnose og uten vedtak. De fleste hjelper hele klassen.</p>
+
+<details><summary>Kommer ikke i gang</summary><div>
+<p><strong>Du ser:</strong> Eleven sitter med åpen PC uten å skrive, eller begynner først når timen nesten er slutt.</p>
+<ul><li>Gi første steg muntlig og konkret: «Åpne kap 5, tema 2, gjør de tre første flashkortene.»</li><li>Start med en praktisk oppgave på lageret før teorien.</li><li>Bruk <a href="/studieverktoy/#/steg">Det første lille steget</a> og fem minutter på klokka.</li><li>Gå bort til eleven tidlig i økta, ikke bare når det har gått galt.</li></ul>
+</div></details>
+
+<details><summary>Organisering og planlegging</summary><div>
+<p><strong>Du ser:</strong> Glemte innleveringer, rot i mapper, overrasket over prøver.</p>
+<ul><li>Faste plasser for alt: samme mappe i Teams, samme tidspunkt for frister.</li><li>Én oversikt over uka på tavla eller i Teams, også for praktiske økter.</li><li>La eleven lage <a href="/studieverktoy/#/prove">Plan mot prøven</a> i timen to uker før prøven.</li><li>Sjekkliste ved oppstart og avslutning av økter på lageret: utstyr, verneutstyr, rydding.</li></ul>
+</div></details>
+
+<details><summary>Konsentrasjon og uro</summary><div>
+<p><strong>Du ser:</strong> Mister tråden, forstyrrer andre, går mye ut og inn.</p>
+<ul><li>Korte teoriøkter (10–15 min) med praktisk avbrekk. Se <a href="/studieverktoy/#/fokus">Fokusøkt</a>.</li><li>Gi eleven en bevegelsesoppgave med mening: hente utstyr, telle varer, kontrollere stropper.</li><li>Plassering nær tavla, unna dør og vindu.</li><li>Ros konkret når fokuset er godt: «Du jobbet ti minutter i strekk, det var bra.»</li></ul>
+</div></details>
+
+<details><summary>Impulser og sinne</summary><div>
+<p><strong>Du ser:</strong> Svarer før han eller hun har tenkt, krangler, handler raskt i praktiske situasjoner.</p>
+<ul><li>Knytt impulskontroll til HMS: på lageret og ved løft er det en sikkerhetsferdighet. Bruk <a href="/studieverktoy/#/bremsen">Bremsen</a>.</li><li>Avtal et stille tegn med eleven når det er på tide å ta en pause.</li><li>Ta konflikter i etterkant, ikke foran klassen.</li><li>Gi tydelige rammer før praktiske økter: hvem kjører, hvem er signalgiver, hva er stoppsignalet.</li></ul>
+</div></details>
+
+<details><summary>Stille, tilbaketrukket eller usikker</summary><div>
+<p><strong>Du ser:</strong> Sier lite, sitter alene i pausene, unngår å vise fram arbeid.</p>
+<ul><li>Faste makkerpar med tydelige roller (sjåfør og kontrollør), og bytt roller underveis.</li><li>La eleven vise kompetanse praktisk i stedet for muntlig foran klassen.</li><li>Kort, daglig kontakt: et «hei» med navn i døra betyr mye.</li><li>Vær oppmerksom på endring. Blir eleven stillere enn før, eller borte mer? Snakk med helsesykepleier.</li></ul>
+</div></details>
+
+<details><summary>Lesing og skriving</summary><div>
+<ul><li>Bruk opplesning: teoriprøvene på siden kan leses høyt.</li><li>Godta muntlige og praktiske svar (video, bilde med forklaring) der det er mulig.</li><li>Gi nøkkelbegreper før teksten, ikke etter.</li></ul>
+</div></details>
+</section>
+
+<!-- 5. Fravær -->
+<section class="eh-seksjon" id="fravaer" aria-labelledby="frav-h">
+<h2 id="frav-h">5. Tilbake etter fravær, litt etter litt</h2>
+<p>Ved mye fravær eller tilbaketrekning planlegger du sammen med rådgiver eller helsesykepleier, eleven og foresatte, aldri alene. Målet er små steg som eleven klarer, ikke full timeplan fra første dag.</p>
+<div class="eh-to">
+<div>
+<h3>Trappen tilbake (eksempel)</h3>
+<ol class="eh-trapp">
+<li><div>Kort møte med kontaktlærer på et tidspunkt med få elever, eller på video.</div></li>
+<li><div>Én fast økt i uka, helst en praktisk økt eleven mestrer.</div></li>
+<li><div>Flere økter. Eleven vet på forhånd hvor han eller hun skal sitte og hvem som er makker.</div></li>
+<li><div>Teoriøkter inn igjen, med en plan for hva som må tas igjen. Ikke alt på en gang.</div></li>
+</ol>
+</div>
+<div>
+<h3>Ankre i TLL</h3>
+<p>En fast rolle gir eleven en konkret grunn til å komme, og noen som venter på ham eller henne.</p>
+<ul><li>Ansvar for daglig kontroll av trucken</li><li>Varemottak eller lagertelling i én fast økt</li><li>Ansvar for utstyret til lastsikringsøkta</li><li>Makker for en medelev i en praktisk oppgave</li></ul>
+<p><strong>Forbered svaret på «Hvor har du vært?»</strong> Avtal med eleven en kort setning å si til medelever, for eksempel «Jeg har vært syk en stund». Eleven trenger ikke å forklare mer.</p>
+</div>
+</div>
+</section>
+
+<!-- 6. Foreldre -->
+<section class="eh-seksjon" id="foreldre" aria-labelledby="for-h">
+<h2 id="for-h">6. Samarbeid med hjemmet</h2>
+<div class="eh-to">
+<div>
+<h3>I samtalen</h3>
+<ul><li>Eleven skal vite at du snakker med foresatte, og hvorfor. Ved 16–17 år er det lurt at eleven er med, i alle fall i starten eller på slutten.</li><li>Start med noe som fungerer: «På lageret er han en av de mest nøyaktige.»</li><li>Spør om deres versjon: «Hvordan ser dere det hjemme?»</li><li>Avslutt med én ting skolen gjør og én ting hjemmet gjør.</li></ul>
+</div>
+<div>
+<h3>Råd du kan gi hjemmet</h3>
+<ul><li>Spør om noe konkret: «Hva gjorde dere med trucken i dag?» i stedet for «Hvordan var det på skolen?».</li><li>Ta samtaler side om side, i bilen eller på kjøkkenet.</li><li>Faste tider for leggetid og mobil, særlig før praksisdager.</li><li>Ta kontakt med skolen tidlig ved endring, ikke vent til det har gått lang tid.</li></ul>
+</div>
+</div>
+<p class="eh-merk">Har foreldrene gått fra hverandre, informerer du begge, etter skolens rutiner, med mindre noe annet er avklart. Ikke ta parti.</p>
+</section>
+
+<!-- 7. Samtalestartere -->
+<section class="eh-seksjon" id="startere" aria-labelledby="start-h">
+<h2 id="start-h">7. Samtalestartere for TLL</h2>
+<p>Til elevsamtaler, morgenmøter eller sosial læring i små grupper. Trekk et kort og svar selv også. Det er alltid lov å si «pass». Begynn med lette kort, og gå bare dypere hvis eleven vil.</p>
+<div class="eh-rad">
+<label for="sett" class="eh-merk" style="font-weight:800">Sett</label>
+<select id="sett"><option value="0">1. Bryte isen</option><option value="1">2. Jobb og framtid</option><option value="2">3. Meg og de andre</option></select>
+<button type="button" class="eh-knapp" id="trekk">Trekk et kort</button>
+</div>
+<div class="eh-kort" id="kort" aria-live="polite">Trykk på «Trekk et kort»</div>
+<p class="eh-merk">Hvis et svar viser at eleven ikke har det bra, stopper du kortene og følger rådene under «Når du er bekymret».</p>
+</section>
+
+</main></div>
+<script>
+(function(){
+  var SETT = [
+    ['Truck, kran eller lastebil: hva ville du helst kjørt en hel dag?','Hva er det rareste du har sett noen frakte?','Kaffe, energidrikk eller ingenting: hva får deg i gang om morgenen?','Hvilken jobb på lageret er den kjedeligste, og hvorfor?','Hvis du kunne frakte hva som helst hvor som helst i verden, hva og hvor?','Hva er det beste med praksisdager?','Hvilken app bruker du mest, og hva bruker du den til?','Hva har du lært den siste måneden som ikke har noe med skolen å gjøre?','Hvilken ferdighet har du som ingen i klassen vet om?','Hva er den beste maten etter en lang arbeidsdag?'],
+    ['Hvor ser du deg selv om fem år: på lageret, bak rattet, i kranen eller noe helt annet?','Hvem har du møtt i bransjen som du har lyst til å bli lik?','Hva gjør en arbeidsplass god å komme til?','Hva er du best på når det gjelder praktisk arbeid?','Hvilken del av faget synes du er vanskeligst akkurat nå?','Hva skal til for at du får lærlingplass der du vil?','Hvis du startet din egen bedrift i bransjen, hva skulle den gjøre?','Hva har du blitt bedre på siden du startet på Vg1?','Hva tror du en sjef ser etter hos en lærling?','Hva ville gjort neste uke på skolen litt bedre?'],
+    ['Hvem i klassen ville du valgt som makker til et tungt løft, og hvorfor?','Hva gjør en god kollega?','Når fikk du sist ros som betydde noe?','Hva gjør du når noen i klassen blir holdt utenfor?','Hva gjør deg irritert på skolen, og hva hjelper da?','Hvem snakker du med når noe er vanskelig?','Hva er det vanskeligste med å be om hjelp?','Fra 1 til 10: hvordan har denne uka vært? Hva hadde gjort den ett tall bedre?','Hva vil du at lærerne skulle visst om deg?','Hva er du stolt av, som få vet om?']
+  ];
+  var brukt = [[],[],[]];
+  var kort = document.getElementById('kort'), sett = document.getElementById('sett');
+  document.getElementById('trekk').addEventListener('click', function(){
+    var s = +sett.value, liste = SETT[s];
+    if (brukt[s].length === liste.length) brukt[s] = [];
+    var ledige = liste.map(function(_, i){ return i; }).filter(function(i){ return brukt[s].indexOf(i) < 0; });
+    var i = ledige[Math.floor(Math.random()*ledige.length)];
+    brukt[s].push(i);
+    kort.textContent = liste[i];
+  });
+  sett.addEventListener('change', function(){ kort.textContent = 'Trykk på «Trekk et kort»'; });
+})();
+</script>
+</body></html>
