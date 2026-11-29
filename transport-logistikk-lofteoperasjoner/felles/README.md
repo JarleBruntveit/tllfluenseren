@@ -88,3 +88,9 @@ Bransjelære bruker den samme motoren, men har egen kapittelliste og egen prøve
 - Kapittel-id er `bl-kapN` (ikke `kapN`), slik at fremdriften ikke blandes med TLL-kapitlene i elevens nettleser.
 - `fastePoster.begreper` settes til `/transport-logistikk-lofteoperasjoner/ordbok/?kap=bl:N`, og `ressursomrade: 'bransjelaere'`.
 - Kontroll: `node _verktoy/sjekk-kapitler.js --fag bransjelaere`.
+
+## Oppgavelister (`type: 'bank'`) – lenke til én oppgave
+Hver oppgave i en oppgaveliste kan åpnes alene med `#/<tema-id>/<del-id>/<nr>` (nr starter på 1), f.eks.
+`kap5/#/t9/t9-del3/2`. Siden viser bare den oppgaven, med Forrige/Neste og «Alle oppgavene i delen».
+Sett `lenker: true` på en `bank`-aktivitet for å vise «Åpne som egen side» og «Kopier lenke» under hver oppgave
+(brukes i kap 5, praktisk lastsikring, slik at oppgavene kan lenkes fra Teams).

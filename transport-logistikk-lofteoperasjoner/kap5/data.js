@@ -1442,7 +1442,7 @@ TLL.registrer({
       <p class="small muted" style="margin-bottom:0">Egne filmer fra TLLfluenseren kommer etter hvert.</p>`,
     ndla: [N.tre, N.forsp, N.kolli, N.demo, N.viktig],
     aktiviteter: [
-      {type:'bank', id:'t9-del1', nivaa:1, kilde:'Kilde', rundOpp:false, tittel:'Del 1 – Grunnferdigheter med stroppen',
+      {type:'bank', id:'t9-del1', lenker:true, nivaa:1, kilde:'Kilde', rundOpp:false, tittel:'Del 1 – Grunnferdigheter med stroppen',
        intro:'Se filmen, gjør det selv og dokumenter det. Når du kan dette, er du klar til å sikre ekte last.',
        oppg:[
         {k:'open', tema:'Se – gjør – dokumenter', s:'NDLA-film: Hvordan tre en lastestropp', film:{tittel:N.tre[0], url:NDLA_R + N.tre[1]},
@@ -1539,7 +1539,7 @@ TLL.registrer({
          h:'Truckføreren må se deg, og du må ikke kunne bli klemt.',
          f:'Stå utenfor kjøreveien og der truckføreren ser deg. Gå aldri under eller ved siden av en hevet last.'}
        ]},
-      {type:'bank', id:'t9-del2', nivaa:1, kilde:'Kilde', rundOpp:false, tittel:'Del 2 – Mål, vei og finn friksjonen',
+      {type:'bank', id:'t9-del2', lenker:true, nivaa:1, kilde:'Kilde', rundOpp:false, tittel:'Del 2 – Mål, vei og finn friksjonen',
        intro:'Før du kan sikre lasten, må du vite hvor mye den veier og hvor glatt underlaget er. Mål selv, og regn ut.',
        oppg:[
         {k:'open', tema:'Friksjon', s:'NDLA-film: Friksjon og stenging av last', film:{tittel:N.demo[0], url:NDLA_R + N.demo[1]},
@@ -1607,7 +1607,7 @@ TLL.registrer({
          h:'Det står i oppgavene om betonglodd.',
          f:'Betong veier ca. 2,4 tonn per m³. Stål veier ca. 7,8 tonn per m³, og vann 1,0 tonn per m³.'}
        ]},
-      {type:'bank', id:'t9-del3', nivaa:2, kilde:'Kilde', tittel:'Del 3 – Sikre ekte last',
+      {type:'bank', id:'t9-del3', lenker:true, nivaa:2, kilde:'Kilde', tittel:'Del 3 – Sikre ekte last',
        intro:'Planlegg – gjør – dokumenter – vurder. Bruk sikringsplanen i hjelpedokumentet. Målet er trygg last med færrest mulig stropper.',
        oppg:[
         {k:'open', tema:'Betonglodd', s:'Lastsikringsheftet s. 4, 10–11, 14',
@@ -1678,7 +1678,7 @@ TLL.registrer({
          h:'Hva er den beste sikringsmetoden?',
          f:'Blokkering mot framveggen tar kreftene fremover. Da trenger du bare sikre sideveis og bakover.'}
        ]},
-      {type:'bank', id:'t9-del4', nivaa:3, kilde:'Kilde', tittel:'Del 4 – Ekspert: oppdrag og feilsøking',
+      {type:'bank', id:'t9-del4', lenker:true, nivaa:3, kilde:'Kilde', tittel:'Del 4 – Ekspert: oppdrag og feilsøking',
        intro:'Større oppdrag med flere kolli, begrenset plass og feilsøking. Begrunn valgene med heftet, og vis utregningene.',
        oppg:[
         {k:'open', tema:'Oppdrag', s:'Lastsikringsheftet s. 6–7, 14, 18–19',

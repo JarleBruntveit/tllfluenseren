@@ -563,12 +563,18 @@ function runSim(st, a, done){
    a.oppg: [{ k:'mc'|'num'|'open', q, o, r, ans, tol, u, s (side i heftet), h (hint), f (forklaring), tema, film ({ tittel, url }, valgfri) }]
    Valgfritt: a.kilde (f.eks. 'Boka') erstatter ordet «Heftet» i sidehenvisningene, og a.rundOpp:false fjerner
    påminnelsen om å runde opp antall stropper (den gjelder lastsikring). 
+   Valgfritt: a.lenker:true gir hver oppgave «Åpne som egen side» og «Kopier lenke» (#/tema/del/nr),
+   slik at læreren kan lenke til én oppgave fra Teams. Lenken #/tema/del/nr virker for alle oppgavelister.
    Status per oppgave lagres i store.bank; resultatet (andel klart) registreres på aktiviteten. */
 const bankFilter = { tema: '', apne: false };
 const tall = v => Number(String(v).replace(/\s/g,'').replace(',','.'));
 const bankKlart = (a, st) => a.oppg.filter((o,i) => { const x = st[a.id + '#' + i]; return x && (x.ok || (o.k === 'open' && x.self === 'ja')); }).length;
 function stokkFast(n, seed){ const ix = [...Array(n).keys()]; let h = seed * 9301 + 49297; for (let i = n - 1; i > 0; i--){ h = (h * 9301 + 49297) % 233280; const j = Math.floor(h / 233280 * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; }
-function runBank(st, a, done){
+function runBank(st, a, done, opt){
+  opt = opt || {};
+  const enkelt = Number.isInteger(opt.enkelt) ? opt.enkelt : null;
+  const lenkeHash = i => `#/${opt.temaId}/${a.id}/${i + 1}`;
+  const visLenker = !!(a.lenker && opt.temaId);
   const store = ctx.store; store.bank = store.bank || {};
   const B = store.bank, key = i => a.id + '#' + i, total = a.oppg.length;
   const lagre = () => TLL.skrivLager(ctx.kapId, store);
@@ -600,9 +606,14 @@ function runBank(st, a, done){
     return `<article class="panel bank-q${klart ? ' klart' : ''}" data-i="${i}">
       <div class="bank-meta">${o.tema ? `<span class="tag">${esc(o.tema)}</span>` : ''}${side(o)}${klart ? '<span class="tag bank-ok">✓ Klart</span>' : ''}</div>
       <div class="q"><span><b class="bank-nr">${i+1}.</b> ${esc(o.q).replace(/\n/g,'<br>')}</span>${sayBtn(o.q)}</div>
-      ${filmKnapp(o)}${kropp}<div class="bank-fb"></div></article>`;
+      ${filmKnapp(o)}${kropp}<div class="bank-fb"></div>${visLenker ? `<div class="bank-lenker">${enkelt === null ? `<a href="${lenkeHash(i)}">Åpne som egen side →</a>` : ''}<button type="button" class="btn ghost" data-copy aria-label="Kopier lenke til oppgave ${i+1}">Kopier lenke</button></div>` : ''}</article>`;
   };
   const tegn = () => {
+    if (enkelt !== null){
+      st.innerHTML = `${a.oppg[enkelt].k === 'open' ? textNote() : ''}<div class="bank-list">${kort(a.oppg[enkelt], enkelt)}</div>`;
+      st.querySelectorAll('.bank-q').forEach(koble);
+      return;
+    }
     const vis = a.oppg.map((o,i) => i).filter(i => {
       const o = a.oppg[i], x = B[key(i)] || {};
       if (bankFilter.tema && o.tema !== bankFilter.tema) return false;
@@ -627,6 +638,13 @@ function runBank(st, a, done){
     const x = () => (B[key(i)] = B[key(i)] || { forsok: 0 });
     const vis = (cls, html) => { fb.innerHTML = `<div class="fb ${cls}">${html}</div>`; };
     const merk = () => { el.classList.add('klart'); const m = el.querySelector('.bank-meta'); if (!m.querySelector('.bank-ok')) m.insertAdjacentHTML('beforeend', '<span class="tag bank-ok">✓ Klart</span>'); };
+    const cb = el.querySelector('[data-copy]');
+    if (cb) cb.onclick = async () => {
+      const url = location.origin + location.pathname + lenkeHash(i);
+      try { await navigator.clipboard.writeText(url); cb.textContent = 'Lenken er kopiert ✓'; }
+      catch (e){ cb.textContent = url; }
+      setTimeout(() => { cb.textContent = 'Kopier lenke'; }, 2500);
+    };
     const hb = el.querySelector('[data-hint]');
     if (hb) hb.onclick = () => { if (!el.querySelector('.bank-hint')) fb.insertAdjacentHTML('beforebegin', `<div class="fb bank-hint">💡 ${esc(o.h || ('Se ' + kildeLite + ': ' + o.s))}</div>`); };
     const fasit = () => o.k === 'mc' ? esc(o.o[o.r]) : `${String(o.ans).replace('.', ',')} ${esc(o.u || '')}`;
@@ -955,6 +973,23 @@ function bootKapittel(){
   }
 
   const erListeBank = t => t.ovelsesbank && t.aktiviteter.length && t.aktiviteter.every(a => a.type === 'bank');
+  /* Én oppgave på egen side: #/tema/del/nr (nr starter på 1). Nivåvalget overstyres, så lenken alltid virker. */
+  function pageBankOppgave(t, a, i){
+    const N = a.oppg.length, alle = t.aktiviteter;
+    const forr = i > 0 ? [a, i - 1] : (alle[alle.indexOf(a) - 1] ? [alle[alle.indexOf(a) - 1], alle[alle.indexOf(a) - 1].oppg.length - 1] : null);
+    const nest = i < N - 1 ? [a, i + 1] : (alle[alle.indexOf(a) + 1] ? [alle[alle.indexOf(a) + 1], 0] : null);
+    const h = ([d, j]) => `#/${t.id}/${d.id}/${j + 1}`;
+    header(`<a href="#/">${KN}</a> <span>›</span> <a href="#/${t.id}/${a.id}">${esc(t.lok)}</a> <span>›</span> <span>Oppgave ${i + 1}</span>`, esc(a.tittel), `${temaNavn(t)} · Oppgave ${i + 1} av ${N}`, false);
+    app.innerHTML = `
+      <section class="bank-del bank-enkelt" id="bankdel"><div id="stage"></div></section>
+      <nav class="step-nav bank-enkelt-nav" aria-label="Andre oppgaver">
+        ${forr ? `<a class="btn ghost" href="${h(forr)}">← Forrige oppgave</a>` : ''}
+        <a class="btn ghost" href="#/${t.id}/${a.id}">Alle oppgavene i ${esc(a.tittel.split(' – ')[0])}</a>
+        ${nest ? `<a class="btn ghost" href="${h(nest)}">Neste oppgave →</a>` : ''}
+      </nav>
+      ${t.ekstra ? `<div class="panel" style="margin-top:14px">${t.ekstra}</div>` : ''}`;
+    runBank($('#stage'), a, pct => { TLL.registrerResultat(K.id, store, a.id, pct); }, { temaId: t.id, enkelt: i });
+  }
   function pageBank(t, valgt){
     const deler = t.aktiviteter.filter(visible);
     const a = (valgt && deler.includes(valgt)) ? valgt : deler[0];
@@ -973,7 +1008,7 @@ function bootKapittel(){
           : `<p class="muted">Ingen deler på nivået du har valgt. ${FOKUS ? 'Velg et annet nivå over.' : 'Velg «Alle» øverst.'}</p>`}
       <nav class="step-nav" aria-label="Naviger"><a class="btn ghost step-overview" href="#/">Tilbake til alle tema</a></nav>`;
     koblNivaValg();
-    if (a) runBank($('#stage'), a, pct => { TLL.registrerResultat(K.id, store, a.id, pct); });
+    if (a) runBank($('#stage'), a, pct => { TLL.registrerResultat(K.id, store, a.id, pct); }, { temaId: t.id });
     return !!valgt;
   }
   /* Valgfritt: tema.figur = { svg, tekst } eller en liste med slike. Egne forklaringstegninger under «Kort fortalt». */
@@ -1128,7 +1163,9 @@ function bootKapittel(){
     else {
       const t = K.temaer.find(x => x.id === parts[0]);
       const a = t && t.aktiviteter.find(x => x.id === parts[1]);
-      if (t && a && erListeBank(t)){ pageBank(t, a); const d = $('#bankdel'); if (d){ d.scrollIntoView(); return; } }
+      const nr = parseInt(parts[2], 10);
+      if (t && a && erListeBank(t) && nr >= 1 && nr <= a.oppg.length) pageBankOppgave(t, a, nr - 1);
+      else if (t && a && erListeBank(t)){ pageBank(t, a); const d = $('#bankdel'); if (d){ d.scrollIntoView(); return; } }
       else if (t && a) pageAct(t,a); else if (t) pageTema(t); else pageHome();
     }
     window.scrollTo(0,0);
