@@ -73,6 +73,21 @@
   .sv-hjelp{border-left:4px solid var(--accent)}
   .sv-hjelp p{margin:6px 0}
   .sv-skjult{display:none}
+  a.sv-oppdragkort{border:2px solid var(--accent);margin:18px 0 0}
+  .sv-steg{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;counter-reset:st}
+  .sv-steg li{counter-increment:st;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .sv-steg li::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#10161c;font-weight:900}
+  .sv-steg p{margin:0 0 6px}
+  .sv-steg a{color:var(--accent);font-weight:800}
+  .sv-pall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+  .sv-pall div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .sv-pall b{display:block;font-size:18px;color:var(--accent);margin-bottom:4px}
+  .sv-regn{display:grid;grid-template-columns:1fr 150px 70px;gap:8px 10px;align-items:center;margin:8px 0}
+  .sv-regn label{margin:0;font-weight:600}
+  .sv-regn .res{font-weight:900;font-size:20px}
+  .sv-regn .res.ok{color:#3fb27f}.sv-regn .res.feil{color:#e0605a}
+  .sv-fasit{background:var(--panel2);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:12px}
+  @media (max-width:560px){.sv-pall{grid-template-columns:1fr}.sv-regn{grid-template-columns:1fr 110px 40px}}
   @media (max-width:560px){.sv-regel{grid-template-columns:repeat(2,1fr)}.sv-liste .dato{min-width:auto}}
   @media (prefers-reduced-motion:reduce){a.sv-kort{transition:none}a.sv-kort:hover{transform:none}}
 </style>
@@ -142,6 +157,7 @@
     stoppTimer();
     var id = (location.hash.replace(/^#\/?/, '') || '').split('/')[0];
     var v = VERKTOY.filter(function(x){ return x.id === id; })[0];
+    if (id === 'oppdrag') v = {tittel:'Øvingsoppdrag: Tre paller på lasteplanet', vis:visOppdrag};
     rot.innerHTML = '';
     if (!v){ visOversikt(); }
     else {
@@ -167,6 +183,13 @@
         el('span', {klasse:'gaa', tekst:'Åpne verktøyet →'})
       ]));
     });
+    rot.appendChild(el('a', {klasse:'sv-kort sv-oppdragkort', href:'#/oppdrag'}, [
+      el('span', {klasse:'sv-ikon', 'aria-hidden':'true', tekst:'🚚'}),
+      el('p', {klasse:'kicker', tekst:'Øvingsoppdrag · Kap 5 Sikring av last'}),
+      el('h3', {tekst:'Test verktøyene på en ekte oppgave'}),
+      el('p', {tekst:'Tre paller skal på lastebilen. Regn ut hva som må sikres, velg metode og bruk alle fem verktøyene underveis. Ca. 45–60 minutter.'}),
+      el('span', {klasse:'gaa', tekst:'Start oppdraget →'})
+    ]));
     rot.appendChild(g);
     rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
       el('h3', {tekst:'Tips: Det samme gjelder på jobb'}),
@@ -545,6 +568,159 @@
       kort.appendChild(igjen);
     }
     vis();
+  }
+
+
+  /* ---------- Øvingsoppdrag ---------- */
+  var REGN = [
+    {id:'a1', pall:'A', sp:'Tyngde (N)', svar:6000},
+    {id:'a2', pall:'A', sp:'Friksjonen holder igjen (N)', svar:1800},
+    {id:'a3', pall:'A', sp:'Må sikres framover (N)', svar:3000},
+    {id:'b1', pall:'B', sp:'Tyngde (N)', svar:8000},
+    {id:'b2', pall:'B', sp:'Friksjonen holder igjen (N)', svar:1200},
+    {id:'b3', pall:'B', sp:'Må sikres framover (N)', svar:5200},
+    {id:'c1', pall:'C', sp:'Må sikres framover (N)', svar:1600},
+    {id:'c2', pall:'C', sp:'Må sikres sidevegs (N)', svar:0}
+  ];
+  function tallFra(t){ return parseFloat(String(t).replace(/\s/g,'').replace(',', '.')); }
+  function visOppdrag(){
+    data.oppdrag = data.oppdrag || {svar:{}, tekst:{}};
+    var o = data.oppdrag;
+    rot.appendChild(el('h1', {tekst:'Øvingsoppdrag: Tre paller på lasteplanet'}));
+    rot.appendChild(el('p', {klasse:'lead', tekst:'Du skal løse en ekte lastsikringsoppgave fra kap 5 og samtidig teste studieverktøyene. Følg stegene i rekkefølge. Det du skriver, lagres på PC-en din, så du kan hoppe mellom verktøyene og komme tilbake hit.'}));
+
+    rot.appendChild(el('div', {klasse:'sv-boks'}, [
+      el('h2', {tekst:'Slik gjør du'}),
+      el('ol', {klasse:'sv-steg'}, [
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Varm opp med Bremsen (5 min). '}), 'Ta situasjonene, særlig den om stroppen.']), el('a', {href:'#/bremsen', tekst:'Åpne Bremsen →'})])]),
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Gjett tiden. '}), 'Les oppdraget under. Skriv «Del 1 Tre paller» i Hvor lang tid tar det?, gjett minutter og start klokka. Stopp den når del 1 er ferdig.']), el('a', {href:'#/tid', tekst:'Åpne Hvor lang tid tar det? →'})])]),
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Del opp oppgaven. '}), 'Skriv «Tre paller på lasteplanet» som den store oppgaven i Det første lille steget, og del den i minst fem små steg.']), el('a', {href:'#/steg', tekst:'Åpne Det første lille steget →'})])]),
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Jobb i en fokusøkt. '}), 'Start en økt på 15 minutter og jobb med del 1–2. Ta pausen med bevegelse, og ta en runde til med del 3–4.']), el('a', {href:'#/fokus', tekst:'Åpne Fokusøkt →'})])]),
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Planlegg prøven. '}), 'Lag en plan mot prøven i kap 5 med datoen læreren har gitt.']), el('a', {href:'#/prove', tekst:'Åpne Plan mot prøven →'})])]),
+        el('li', {}, [el('div', {}, [el('p', {}, [el('strong', {tekst:'Svar på del 5 nederst. '}), 'Hvilke verktøy hjalp deg?'])])])
+      ])
+    ]));
+
+    // Oppdraget
+    rot.appendChild(el('div', {klasse:'sv-boks stille'}, [
+      el('p', {klasse:'kicker', tekst:'Oppdraget'}),
+      el('h2', {tekst:'Tre paller til byggevarehuset'}),
+      el('p', {tekst:'Du jobber på lageret og skal laste en lastebil (N3) med tre paller. Lasteplanet har stålgolv. Sjåføren skal kjøre om ti minutter og vil gjerne at du «bare setter pallene inn».'}),
+      el('div', {klasse:'sv-pall'}, [
+        el('div', {}, [el('b', {tekst:'Pall A'}), 'Sementsekker, 600 kg. Trepall rett på stålgolvet. Friksjon μ = 0,3.']),
+        el('div', {}, [el('b', {tekst:'Pall B'}), 'Malingsspann, 800 kg. Plastpall rett på stålgolvet. Friksjon μ = 0,15.']),
+        el('div', {}, [el('b', {tekst:'Pall C'}), 'Samme type pall som B, 800 kg, men står på friksjonsmatte. Friksjon μ = 0,6.'])
+      ]),
+      el('p', {klasse:'sv-merk', tekst:'Regn med g = 10 m/s², altså 1 kg = 10 N. Krav: sikringen skal tåle 0,8 × tyngden framover og 0,5 × tyngden sidevegs og bakover. Friksjonen holder igjen μ × tyngden.'})
+    ]));
+
+    // Del 1
+    var del1 = el('div', {klasse:'sv-boks'});
+    del1.appendChild(el('h2', {tekst:'Del 1: Regn ut'}));
+    del1.appendChild(el('p', {tekst:'Skriv svarene i newton (N). Trykk «Sjekk svarene» når du er ferdig.'}));
+    var res = {};
+    var sistePall = '';
+    REGN.forEach(function(r){
+      if (r.pall !== sistePall){ del1.appendChild(el('h3', {style:'margin-top:16px', tekst:'Pall ' + r.pall})); sistePall = r.pall; }
+      var inp = el('input', {type:'text', inputmode:'decimal', id:'r-' + r.id, autocomplete:'off'});
+      inp.value = o.svar[r.id] || '';
+      inp.addEventListener('input', function(){ o.svar[r.id] = inp.value; lagre(); res[r.id].textContent = ''; res[r.id].className = 'res'; });
+      res[r.id] = el('span', {klasse:'res', 'aria-live':'polite'});
+      del1.appendChild(el('div', {klasse:'sv-regn'}, [el('label', {'for':'r-' + r.id, tekst:r.sp}), inp, res[r.id]]));
+    });
+    var sjekk = el('button', {type:'button', klasse:'sv-knapp', tekst:'Sjekk svarene'});
+    var hint = el('p', {klasse:'sv-status', role:'status'});
+    var visFram = el('button', {type:'button', klasse:'sv-knapp sek liten', tekst:'Vis framgangsmåten'});
+    var fram = el('div', {klasse:'sv-fasit sv-skjult'}, [
+      el('p', {}, [el('strong', {tekst:'Framgangsmåte: '}), 'tyngde → det friksjonen holder → kravet → differansen må sikres.']),
+      el('p', {tekst:'Pall A: 600 kg × 10 = 6 000 N. Friksjonen holder 0,3 × 6 000 = 1 800 N. Kravet framover er 0,8 × 6 000 = 4 800 N. Må sikres: 4 800 − 1 800 = 3 000 N.'}),
+      el('p', {tekst:'Pall B: 8 000 N. Friksjonen holder 0,15 × 8 000 = 1 200 N. Kravet er 6 400 N. Må sikres: 5 200 N.'}),
+      el('p', {tekst:'Pall C: Friksjonen holder 0,6 × 8 000 = 4 800 N. Framover: 6 400 − 4 800 = 1 600 N. Sidevegs er kravet 0,5 × 8 000 = 4 000 N, og friksjonen klarer det alene, så det som må sikres er 0 N. Pallen må likevel ikke kunne velte eller vandre.'})
+    ]);
+    visFram.addEventListener('click', function(){ fram.classList.toggle('sv-skjult'); visFram.textContent = fram.classList.contains('sv-skjult') ? 'Vis framgangsmåten' : 'Skjul framgangsmåten'; });
+    sjekk.addEventListener('click', function(){
+      var riktig = 0, tomme = 0;
+      REGN.forEach(function(r){
+        var v = tallFra(o.svar[r.id] || '');
+        if (isNaN(v)){ tomme++; res[r.id].textContent = ''; res[r.id].className = 'res'; return; }
+        var ok = Math.abs(v - r.svar) < 0.5;
+        if (ok) riktig++;
+        res[r.id].textContent = ok ? '✓' : '✗';
+        res[r.id].className = 'res ' + (ok ? 'ok' : 'feil');
+        res[r.id].setAttribute('aria-label', ok ? 'Riktig' : 'Ikke riktig');
+      });
+      o.del1 = riktig; lagre();
+      if (tomme === REGN.length){ hint.textContent = 'Fyll inn svarene først.'; return; }
+      hint.textContent = riktig + ' av ' + REGN.length + ' riktige' + (tomme ? ' (' + tomme + ' tomme)' : '') + '. ' +
+        (riktig === REGN.length ? 'Alt stemmer. Bra jobba!' : 'Rett det som er feil, eller se framgangsmåten. Husk: newton, ikke kilo.');
+    });
+    del1.appendChild(el('div', {klasse:'sv-rad'}, [sjekk, visFram]));
+    del1.appendChild(hint);
+    del1.appendChild(fram);
+    rot.appendChild(del1);
+
+    // Del 2
+    var del2 = el('div', {klasse:'sv-boks'});
+    del2.appendChild(el('h2', {tekst:'Del 2: Velg metode for pall B'}));
+    del2.appendChild(el('p', {tekst:'Pall B trenger mest sikring framover. Hva er den beste løsningen?'}));
+    var VALG = [
+      {t:'Sett den helt inntil frontveggen (blokkering), og legg den på friksjonsmatte.', g:true, f:'Riktig. Blokkering mot frontveggen tar opp kreftene framover, og matta øker friksjonen i alle retninger. Da trengs det langt mindre surring.'},
+      {t:'La den stå der den står, og stram én stropp ekstra hardt over toppen.', g:false, f:'Én overfallssurring på glatt plastpall holder sjelden igjen 5 200 N. Å stramme hardere løser ikke problemet med lav friksjon.'},
+      {t:'Plasser den bakerst, så den har god plass til å skli.', g:false, f:'Plass til å skli er det motsatte av det du vil. Lasten skal ikke kunne flytte seg. Bruk blokkering og fyll tomrom.'}
+    ];
+    var valgKnapper = [];
+    var fb2 = el('p', {klasse:'sv-tilbakemelding', 'aria-live':'polite'});
+    VALG.forEach(function(v, i){
+      var b = el('button', {type:'button', klasse:'sv-valg', tekst:v.t});
+      b.addEventListener('click', function(){
+        valgKnapper.forEach(function(k){ k.disabled = true; });
+        b.classList.add(v.g ? 'god' : 'svak');
+        fb2.textContent = v.f; o.del2 = i; lagre();
+      });
+      valgKnapper.push(b); del2.appendChild(b);
+    });
+    del2.appendChild(fb2);
+    var prov2 = el('button', {type:'button', klasse:'sv-knapp sek liten', style:'margin-top:10px', tekst:'Prøv igjen'});
+    prov2.addEventListener('click', function(){ valgKnapper.forEach(function(k){ k.disabled = false; k.classList.remove('god','svak'); }); fb2.textContent = ''; });
+    del2.appendChild(prov2);
+    rot.appendChild(del2);
+
+    // Del 3 og 4 og 5: fritekst
+    function fritekst(id, tittel, sporsmal, plass, sjekkliste){
+      var b = el('div', {klasse:'sv-boks'});
+      b.appendChild(el('h2', {tekst:tittel}));
+      b.appendChild(el('p', {tekst:sporsmal}));
+      var ta = el('textarea', {id:'t-' + id, 'aria-label':tittel, placeholder:plass});
+      ta.value = o.tekst[id] || '';
+      ta.addEventListener('input', function(){ o.tekst[id] = ta.value; lagre(); });
+      b.appendChild(ta);
+      if (sjekkliste){
+        var vis = el('button', {type:'button', klasse:'sv-knapp sek liten', style:'margin-top:10px', tekst:'Sjekk deg selv'});
+        var liste = el('div', {klasse:'sv-fasit sv-skjult'}, [el('p', {}, [el('strong', {tekst:'Har du med noe av dette?'})]), el('ul', {}, sjekkliste.map(function(x){ return el('li', {tekst:x}); }))]);
+        vis.addEventListener('click', function(){ liste.classList.toggle('sv-skjult'); });
+        b.appendChild(vis); b.appendChild(liste);
+      }
+      rot.appendChild(b);
+    }
+    fritekst('d3', 'Del 3: Sjekk før bilen kjører', 'Skriv minst fire ting du sjekker før sjåføren kjører.', '1. …', [
+      'Lasteplanet er rent og tørt (ikke is, olje eller grus)',
+      'Pallene står inntil frontveggen eller hverandre, og tomrom er fylt',
+      'Stropper, matter og annet utstyr er uskadd og merket',
+      'Pallene er hele, og lasten er festet til pallen (krympeplast, bånd)',
+      'Riktig antall stropper er strammet og sjekket',
+      'Totalvekt og akseltrykk er innenfor grensene'
+    ]);
+    fritekst('d4', 'Del 4: Sjåføren har dårlig tid', 'Sjåføren sier: «Det går fint, jeg kjører forsiktig.» Hva sier og gjør du? Bruk Stopp · Pust · Tenk · Gjør.', 'Jeg stopper og …', [
+      'Du stopper opp og lar deg ikke stresse',
+      'Du forklarer kort at kravet gjelder uansett hvor forsiktig man kjører (bråbremsing skjer uventet)',
+      'Du foreslår den raskeste trygge løsningen, for eksempel blokkering og matte',
+      'Du vet hvem du kan spørre (arbeidsleder) hvis dere er uenige'
+    ]);
+    fritekst('d5', 'Del 5: Hvilke verktøy hjalp deg?', 'Hvor nær var tidsgjetningen din? Hvilket verktøy vil du bruke igjen, og til hva?', 'Jeg gjettet … og brukte … Jeg vil bruke … fordi …', null);
+
+    var nullstill = el('button', {type:'button', klasse:'sv-knapp sek liten', tekst:'Start oppdraget på nytt'});
+    nullstill.addEventListener('click', function(){ delete data.oppdrag; lagre(); rute(); });
+    rot.appendChild(el('p', {}, [nullstill]));
   }
 
   document.getElementById('sv-slett-alt').addEventListener('click', function(){
