@@ -18,7 +18,9 @@
     last: { kode: 'TOL02-01 · KV427', tekst: 'sikre last etter gjeldende forskrifter' },
     truck: { kode: 'TOL02-01 · KV427', tekst: 'håndtere og transportere varer med truck etter gjeldende forskrifter' },
     utstyr: { kode: 'TOL02-01 · KV427', tekst: 'bruke og vedlikeholde manuelt, teknisk og digitalt arbeidsutstyr' },
-    lager: { kode: 'TOL02-01 · KV427', tekst: 'gjøre rede for grunnleggende prinsipper for effektiv drift av lager og terminal' }
+    lager: { kode: 'TOL02-01 · KV427', tekst: 'gjøre rede for grunnleggende prinsipper for effektiv drift av lager og terminal' },
+    etikk: { kode: 'TOL02-01 · bransjelære', tekst: 'reflektere over og følge yrkesetiske normer' },
+    lover: { kode: 'TOL02-01 · bransjelære', tekst: 'gjøre rede for sentrale lover og regler innenfor person- og godstransport, logistikk og løfteoperasjoner og beskrive forsikringsordninger i faget' }
   };
   const kr = n => Math.round(n).toLocaleString('nb-NO') + ' kr';
   const t2 = n => n.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -591,6 +593,148 @@
             { t: 'Varer som plukkes ofte, står nær utgangen, så plukkerne sparer mange meter. Jeg kan vise deg hvordan systemet finner plassen.', s: 3, fb: 'Kort forklaring og et tilbud om hjelp. Godt.' },
             { t: 'Fordi sjefen sier det.', s: 1, fb: 'En begrunnelse gjør at kollegaen forstår og husker det.' },
             { t: 'Det skjønner du når du har jobbet her lenge nok.', s: 0, fb: 'Nedlatende, og kollegaen lærer ingenting.' }] }
+        ]
+      }
+    ]
+  };
+
+  /* =============== 7. Etisk dilemma (Bransjelære kap. 2) =============== */
+  S['etikk'] = {
+    id: 'etikk', tittel: 'Etisk dilemma på jobben', fag: 'Bransjelære', fase: 'Tenk', niva: 'Trygg', minutter: 12,
+    kort: 'Kollegaer, kunder og sjefen setter deg på prøve. Velg hva du gjør, hvordan du sier det – og hva som skjer etterpå.',
+    rolle: 'Du har nettopp begynt i Ryfylke Nærfrakt AS. Du jobber både på terminalen og som sjåførhjelp. I løpet av noen uker møter du situasjoner der det ikke finnes et enkelt svar.',
+    kompetansemal: [KM.etikk, KM.lover],
+    laeringsmal: ['Etter spillet kan jeg kjenne igjen et etisk dilemma i transport og logistikk.', 'Etter spillet kan jeg velge en løsning som følger loven, avtalene og de yrkesetiske normene.', 'Etter spillet kan jeg si fra på en måte som tar vare på både saken og relasjonen.'],
+    bok: 'Bransjelære kap. 2.5 (etiske normer og etiske dilemmaer)',
+    omrader: { handling: 'Hva du gjør', samtale: 'Hvordan du sier det', ansvar: 'Ansvar og oppfølging' },
+    delNavn: 'Dilemma', antall: 4,
+    refleksjon: 'Velg ett av dilemmaene i spillet. Hva gjorde det vanskelig, og hvilken yrkesetisk norm hjalp deg mest å velge?',
+    videre: { tekst: 'Vil du lese mer om normene og jobbe med flere dilemmaer? Gå til kapittel 2 i Bransjelære.', url: '/bransjelaere/kap2/#/t5', knapp: 'Til kapittel 2 →' },
+    pool: [
+      {
+        tittel: 'Brusen fra lasten', etikett: 'Terminalen',
+        funn: 'En pall med brus har en revnet plastfolie. Kollegaen din Tor tar to flasker og sier: «Den pallen blir uansett avskrevet. Ta en du også.»',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du?', omrade: 'handling', alternativer: [
+            { t: 'Lar være å ta noe, og sier at pallen tilhører kunden til noe annet er bestemt.', s: 3, fb: 'Riktig. Godset tilhører kunden, også når emballasjen er skadet. Bare kunden eller leder kan avgjøre at noe skal kastes.' },
+            { t: 'Tar en flaske – den blir jo kastet uansett.', s: 0, fb: 'Det vet du ikke. Å ta fra lasten er tyveri fra kunden, uansett hvor lite det er.' },
+            { t: 'Lar være selv, men sier ingenting.', s: 1, fb: 'Du gjør ikke noe galt selv, men problemet fortsetter.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Tor', sier: '«Slapp av, alle gjør det. Du er vel ikke en sånn som sladrer?»', omrade: 'samtale', alternativer: [
+            { t: '«Jeg er ikke ute etter å ta deg. Men det er kundens brus, og jeg vil ikke at noen av oss skal få trøbbel. Kan vi heller si fra om pallen?»', s: 3, fb: 'Du er tydelig uten å angripe, og foreslår en løsning.' },
+            { t: '«Du er en tyv, og jeg skal si det til sjefen.»', s: 1, fb: 'Saken er riktig, men måten skaper konflikt og gjør det vanskelig for Tor å endre seg.' },
+            { t: '«Nei da, jeg sier ingenting.»', s: 0, fb: 'Du lover å skjule noe galt. Da blir du en del av problemet.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Hva skjer med den skadde pallen?', omrade: 'ansvar', alternativer: [
+            { t: 'Avviket meldes til skiftleder, pallen merkes, og kunden avgjør hva som skal skje med den.', s: 3, fb: 'Riktig. Skaden er dokumentert, og kunden får bestemme over sitt eget gods.' },
+            { t: 'Pallen sendes videre som om ingenting har skjedd.', s: 0, fb: 'Mottakeren får en skadet og ufullstendig leveranse uten forklaring.' },
+            { t: 'Pallen settes til side uten at noen får beskjed.', s: 1, fb: 'Uten beskjed vet ingen hva som har skjedd, og kunden mangler varer.' }] }
+        ]
+      },
+      {
+        tittel: 'Kassen som gled av gaffelen', etikett: 'Terminalen',
+        funn: 'Du kjører truck. En kasse med glassvarer glir av gaffelen. Den ser hel ut, men du hører at noe knuser. Bilen skal gå om fem minutter.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du først?', omrade: 'handling', alternativer: [
+            { t: 'Stopper og sier fra til skiftleder med en gang, selv om det haster.', s: 3, fb: 'Riktig. Tidspress er ingen grunn til å skjule en skade.' },
+            { t: 'Setter kassen på bilen og håper det går bra.', s: 0, fb: 'Da kan sjåføren eller mottakeren få skylda for en skade du gjorde.' },
+            { t: 'Åpner kassen selv og prøver å bytte ut det som er knust.', s: 1, fb: 'Godt ment, men du skal ikke åpne kundens gods uten avklaring.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Skiftleder', sier: '«Hva skjedde?»', omrade: 'samtale', alternativer: [
+            { t: '«Jeg svingte for fort, og kassen gled av. Jeg tror noe er knust inni.»', s: 3, fb: 'Ærlig og konkret. Da kan dere finne årsaken.' },
+            { t: '«Kassen var sikkert dårlig pakket fra før.»', s: 0, fb: 'Uredelig. Du skylder på leverandøren for noe du gjorde.' },
+            { t: '«Vet ikke, den bare falt.»', s: 1, fb: 'Uklart. Uten årsak kan ingen lære av feilen.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Hva gjør terminalen med sendingen?', omrade: 'ansvar', alternativer: [
+            { t: 'Merker kassen med skadelapp, varsler mottakeren og melder skaden til reklamasjon.', s: 3, fb: 'Riktig. Alle vet hva som har skjedd, og saken kan gjøres opp.' },
+            { t: 'Sender den uten merking – forsikringen tar det uansett.', s: 0, fb: 'Å skjule skaden er uetisk, og det kan gjøre at kunden mister erstatningen.' },
+            { t: 'Holder den tilbake i en uke uten å si fra.', s: 1, fb: 'Kunden venter på varer uten å vite hvorfor.' }] }
+        ]
+      },
+      {
+        tittel: 'Konsertbillettene', etikett: 'Innkjøp',
+        funn: 'Du hjelper til med innkjøp av emballasje. En leverandør gir deg to konsertbilletter «som takk for samarbeidet». Neste uke skal bedriften velge leverandør for neste år.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du med billettene?', omrade: 'handling', alternativer: [
+            { t: 'Takker nei, og sjekker hva bedriftens etiske retningslinjer sier om gaver.', s: 3, fb: 'Riktig. Gaver rett før et valg kan påvirke deg, og du skal være lojal mot arbeidsgiveren.' },
+            { t: 'Tar imot – det er jo bare to billetter.', s: 0, fb: 'Gaven kan påvirke valget ditt, og det kan se ut som bestikkelse.' },
+            { t: 'Tar imot, men forteller det til leder etterpå.', s: 1, fb: 'Åpenhet er bra, men det er bedre å avklare før du tar imot.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Leverandøren', sier: '«Kom igjen, alle tar imot sånt. Det betyr ingenting.»', omrade: 'samtale', alternativer: [
+            { t: '«Takk, det er hyggelig ment. Men vi har regler om gaver, så jeg må takke nei.»', s: 3, fb: 'Vennlig, tydelig og med en begrunnelse leverandøren forstår.' },
+            { t: '«Prøver du å bestikke meg?»', s: 1, fb: 'Du har kanskje rett i at det er uheldig, men anklagen ødelegger samarbeidet.' },
+            { t: '«Greit, da tar jeg dem.»', s: 0, fb: 'Du lar deg presse til å bryte normen om lojalitet.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Bør du gjøre noe mer?', omrade: 'ansvar', alternativer: [
+            { t: 'Fortelle leder om tilbudet, slik at det er åpent når leverandøren skal velges.', s: 3, fb: 'Riktig. Åpenhet beskytter både deg og bedriften.' },
+            { t: 'Velge en annen leverandør for å straffe dem.', s: 0, fb: 'Valget skal gjøres på saklig grunnlag – ikke som straff.' },
+            { t: 'Ikke noe mer.', s: 1, fb: 'Greit, men leder bør vite det før anbudsrunden.' }] }
+        ]
+      },
+      {
+        tittel: 'Kunden vil at du skal kjøre videre', etikett: 'Sjåførhjelp',
+        funn: 'Du er med sjåføren Lise. Hun har kjørt nesten maksimal tid i dag. Kunden ringer og tilbyr 2 000 kr ekstra hvis dere rekker en levering til, 90 minutter unna.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva er riktig å gjøre?', omrade: 'handling', alternativer: [
+            { t: 'Si nei til å kjøre nå. Reglene om kjøre- og hviletid gjelder uansett hva kunden betaler.', s: 3, fb: 'Riktig. Lovkrav kan ikke kjøpes bort, og hvile handler om sikkerheten til alle på veien.' },
+            { t: 'Kjøre – det er bare 90 minutter, og kunden betaler.', s: 0, fb: 'Brudd på kjøre- og hviletid gir bøter, og en trøtt sjåfør er en fare i trafikken.' },
+            { t: 'Kjøre, men ikke registrere tida.', s: 0, fb: 'Å jukse med fartsskriveren er alvorlig lovbrudd og uredelig.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Kunden', sier: '«Andre transportører fikser sånt. Skal jeg bytte firma?»', omrade: 'samtale', alternativer: [
+            { t: '«Jeg forstår at det haster. Vi kan ikke kjøre mer i dag etter reglene, men vi kan levere først i morgen tidlig – eller jeg kan sjekke om en uthvilt sjåfør er ledig.»', s: 3, fb: 'Ærlig om regelverket og løsningsorientert.' },
+            { t: '«Da får du bytte.»', s: 0, fb: 'Du mister kunden uten å prøve å finne en løsning.' },
+            { t: '«Ok, vi prøver likevel.»', s: 0, fb: 'Du lover noe dere ikke kan gjøre lovlig.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Hva gjør dere når dere er tilbake?', omrade: 'ansvar', alternativer: [
+            { t: 'Sier fra til trafikkleder, slik at kunden får tilbud om en ny levering og ruteplanen blir bedre neste gang.', s: 3, fb: 'Riktig. Da blir det mindre press på sjåførene framover.' },
+            { t: 'Glemmer saken.', s: 1, fb: 'Kunden har fortsatt et behov, og samme situasjon kan skje igjen.' },
+            { t: 'Klager på kunden til andre sjåfører.', s: 0, fb: 'Det løser ingenting og er ikke profesjonelt.' }] }
+        ]
+      },
+      {
+        tittel: 'Allergi på bussen', etikett: 'Buss',
+        funn: 'Du er sjåfør på en langrute. En passasjer med billett har sagt fra at hun er sterkt allergisk mot hunder. På neste holdeplass står en mann med hund som vil kjøpe billett. Det går ingen flere busser i dag.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du?', omrade: 'handling', alternativer: [
+            { t: 'Følger transportvilkårene: Passasjeren som allerede har billett, har rett til reisen. Du forklarer mannen hvorfor og ringer trafikkleder for å høre om det finnes et annet tilbud.', s: 3, fb: 'Riktig. En inngått avtale går foran, og du prøver likevel å hjelpe den andre.' },
+            { t: 'Tar med mannen og hunden – han har hastverk.', s: 0, fb: 'Da bryter dere avtalen med passasjeren som har billett, og selskapet kan bli erstatningspliktig.' },
+            { t: 'Ber den allergiske passasjeren gå av.', s: 0, fb: 'Hun har betalt for reisen. Det er brudd på avtalen.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Mannen med hund', sier: '«Dette er diskriminering! Jeg skal klage!»', omrade: 'samtale', alternativer: [
+            { t: '«Jeg forstår at dette er kjedelig for deg. En passasjer om bord har alvorlig allergi. Jeg har ringt trafikkleder, og du kan klage til selskapet – her er kontaktinformasjonen.»', s: 3, fb: 'Rolig, respektfull og du gir ham en vei videre.' },
+            { t: '«Det er ikke mitt problem.»', s: 0, fb: 'Uhøflig. Det skader omdømmet til selskapet.' },
+            { t: '«Klag du, jeg bryr meg ikke.»', s: 0, fb: 'Respektløst og uprofesjonelt.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Hva gjør du etter turen?', omrade: 'ansvar', alternativer: [
+            { t: 'Skriver en kort rapport om hendelsen til trafikkleder.', s: 3, fb: 'Riktig. Selskapet kan svare på en eventuell klage og vurdere vilkårene.' },
+            { t: 'Ingenting.', s: 1, fb: 'Kommer det en klage, vet ikke selskapet hva som skjedde.' },
+            { t: 'Legger ut historien på sosiale medier.', s: 0, fb: 'Du bryter taushet og respekt for passasjerene.' }] }
+        ]
+      },
+      {
+        tittel: 'Den nye lærlingen', etikett: 'Pauserommet',
+        funn: 'En ny lærling, Amina, snakker litt gebrokkent norsk. På pauserommet hermer et par kolleger etter henne og ler. Amina blir stille og går ut.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du?', omrade: 'handling', alternativer: [
+            { t: 'Sier fra der og da, rolig: «Kom igjen, det der er ikke greit.» Og går ut og snakker med Amina etterpå.', s: 3, fb: 'Riktig. Latterliggjøring er en hersketeknikk, og du viser at det ikke godtas.' },
+            { t: 'Ler litt med for å ikke skille deg ut.', s: 0, fb: 'Da blir du en del av latterliggjøringen.' },
+            { t: 'Sier ingenting, men er hyggelig mot Amina senere.', s: 1, fb: 'Bra at du støtter henne, men kollegaene tror at oppførselen er greit.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Kollega', sier: '«Det var jo bare tull. Hun tåler vel litt humor?»', omrade: 'samtale', alternativer: [
+            { t: '«Det er bare morsomt hvis alle ler. Hun gikk ut. Jeg tror vi skal la være.»', s: 3, fb: 'Kort, saklig og uten å angripe personen.' },
+            { t: '«Dere er noen idioter.»', s: 1, fb: 'Saken er riktig, men skjellsord gjør kollegaene mer defensive.' },
+            { t: '«Ja, ja, det var vel bare tull.»', s: 0, fb: 'Du godtar latterliggjøringen.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Det skjer igjen neste uke. Hva gjør du?', omrade: 'ansvar', alternativer: [
+            { t: 'Sier fra til leder eller verneombud, fordi trakassering skal meldes.', s: 3, fb: 'Riktig. Arbeidstakere skal si fra om trakassering, og arbeidsgiveren har ansvaret for et godt arbeidsmiljø.' },
+            { t: 'Lar det være – du har allerede sagt fra én gang.', s: 1, fb: 'Når det fortsetter, må noen med ansvar få vite det.' },
+            { t: 'Begynner å spise lunsj et annet sted.', s: 0, fb: 'Problemet fortsetter for Amina.' }] }
+        ]
+      },
+      {
+        tittel: 'Sjefen ber deg endre tida', etikett: 'Kontoret',
+        funn: 'Du fører timelister for sjåførene. Daglig leder ber deg «runde ned» timene til en sjåfør som har jobbet mye overtid, så bedriften slipper å betale overtidstillegg.',
+        steg: [
+          { type: 'valg', kort: 'Valget', sporsmal: 'Hva gjør du?', omrade: 'handling', alternativer: [
+            { t: 'Fører de riktige timene og forklarer leder at du ikke kan føre feil tid.', s: 3, fb: 'Riktig. Å føre feil tid er uredelig og bryter arbeidsmiljøloven.' },
+            { t: 'Gjør som sjefen sier – det er hans ansvar.', s: 0, fb: 'Du blir med på å lure en kollega og bryte loven.' },
+            { t: 'Fører feil tid, men sier det til sjåføren i hemmelighet.', s: 1, fb: 'Du prøver å hjelpe, men timelista er fortsatt feil.' }] },
+          { type: 'dialog', kort: 'Samtalen', hvem: 'Daglig leder', sier: '«Vi har dårlig råd. Du vil vel at bedriften skal overleve?»', omrade: 'samtale', alternativer: [
+            { t: '«Ja, absolutt. Men overtid må betales etter loven. Kan vi heller se på om turene kan planlegges så det blir mindre overtid?»', s: 3, fb: 'Lojal mot bedriften og redelig – og du kommer med et forslag.' },
+            { t: '«Det er ditt problem.»', s: 1, fb: 'Du holder på riktig sak, men tonen skaper konflikt.' },
+            { t: '«Ok, bare denne ene gangen.»', s: 0, fb: 'Én gang blir lett flere. Det er fortsatt lovbrudd.' }] },
+          { type: 'valg', kort: 'Etterpå', sporsmal: 'Lederen fortsetter å presse deg. Hva gjør du?', omrade: 'ansvar', alternativer: [
+            { t: 'Snakker med tillitsvalgt eller verneombud om hvordan du kan si fra på en forsvarlig måte.', s: 3, fb: 'Riktig. Arbeidsmiljøloven beskytter den som varsler på en forsvarlig måte.' },
+            { t: 'Gir etter for å slippe bråk.', s: 0, fb: 'Da blir du med på et lovbrudd.' },
+            { t: 'Sier opp med en gang.', s: 1, fb: 'Det kan bli aktuelt, men først bør du få hjelp til å si fra.' }] }
         ]
       }
     ]
