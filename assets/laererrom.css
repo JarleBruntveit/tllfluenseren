@@ -16,7 +16,8 @@ body.teacher-area{--teacher-bg:#0c1921;--teacher-panel:#142a34;--teacher-panel-2
 .teacher-category>p{color:#c3d2d7;margin:0 0 18px}
 .teacher-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
 .teacher-card{border:1px solid var(--teacher-line);border-radius:18px;background:#1c3c48;padding:24px;min-width:0}
-.teacher-card h3{font-size:22px;margin:10px 0 12px}
+.teacher-card h3{font-size:22px;margin:10px 0 12px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.teacher-card p,.teacher-card a{overflow-wrap:break-word}
 .teacher-card p{color:#c3d2d7;line-height:1.55}
 .teacher-card a{color:var(--teacher-accent);font-weight:800}
 .teacher-card .teacher-link{display:inline-block;margin-top:10px}
