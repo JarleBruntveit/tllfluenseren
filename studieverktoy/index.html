@@ -573,18 +573,19 @@
 
   /* ---------- Øvingsoppdrag ---------- */
   var REGN = [
-    {id:'a1', pall:'A', sp:'Tyngde (N)', svar:6000},
-    {id:'a2', pall:'A', sp:'Friksjonen holder igjen (N)', svar:1800},
-    {id:'a3', pall:'A', sp:'Må sikres framover (N)', svar:3000},
-    {id:'b1', pall:'B', sp:'Tyngde (N)', svar:8000},
-    {id:'b2', pall:'B', sp:'Friksjonen holder igjen (N)', svar:1200},
-    {id:'b3', pall:'B', sp:'Må sikres framover (N)', svar:5200},
-    {id:'c1', pall:'C', sp:'Må sikres framover (N)', svar:1600},
-    {id:'c2', pall:'C', sp:'Må sikres sidevegs (N)', svar:0}
+    {id:'a1', pall:'A', sp:'Kravet framover (kg)', svar:480},
+    {id:'a2', pall:'A', sp:'Friksjonen holder igjen (kg)', svar:180},
+    {id:'a3', pall:'A', sp:'Må sikres framover (kg)', svar:300},
+    {id:'b1', pall:'B', sp:'Kravet framover (kg)', svar:640},
+    {id:'b2', pall:'B', sp:'Friksjonen holder igjen (kg)', svar:120},
+    {id:'b3', pall:'B', sp:'Må sikres framover (kg)', svar:520},
+    {id:'c1', pall:'C', sp:'Må sikres framover (kg)', svar:160},
+    {id:'c2', pall:'C', sp:'Må sikres sidevegs (kg)', svar:0}
   ];
   function tallFra(t){ return parseFloat(String(t).replace(/\s/g,'').replace(',', '.')); }
   function visOppdrag(){
-    data.oppdrag = data.oppdrag || {svar:{}, tekst:{}};
+    if (data.oppdrag && data.oppdrag.enhet !== 'kg') delete data.oppdrag;
+    data.oppdrag = data.oppdrag || {svar:{}, tekst:{}, enhet:'kg'};
     var o = data.oppdrag;
     rot.appendChild(el('h1', {tekst:'Øvingsoppdrag: Tre paller på lasteplanet'}));
     rot.appendChild(el('p', {klasse:'lead', tekst:'Du skal løse en ekte lastsikringsoppgave fra kap 5 og samtidig teste studieverktøyene. Følg stegene i rekkefølge. Det du skriver, lagres på PC-en din, så du kan hoppe mellom verktøyene og komme tilbake hit.'}));
@@ -611,13 +612,13 @@
         el('div', {}, [el('b', {tekst:'Pall B'}), 'Malingsspann, 800 kg. Plastpall rett på stålgolvet. Friksjon μ = 0,15.']),
         el('div', {}, [el('b', {tekst:'Pall C'}), 'Samme type pall som B, 800 kg, men står på friksjonsmatte. Friksjon μ = 0,6.'])
       ]),
-      el('p', {klasse:'sv-merk', tekst:'Regn med g = 10 m/s², altså 1 kg = 10 N. Krav: sikringen skal tåle 0,8 × tyngden framover og 0,5 × tyngden sidevegs og bakover. Friksjonen holder igjen μ × tyngden.'})
+      el('p', {klasse:'sv-merk', tekst:'Vi regner alt i kg. Krav: sikringen skal tåle 0,8 × vekta framover og 0,5 × vekta sidevegs og bakover. Friksjonen holder igjen μ × vekta.'})
     ]));
 
     // Del 1
     var del1 = el('div', {klasse:'sv-boks'});
     del1.appendChild(el('h2', {tekst:'Del 1: Regn ut'}));
-    del1.appendChild(el('p', {tekst:'Skriv svarene i newton (N). Trykk «Sjekk svarene» når du er ferdig.'}));
+    del1.appendChild(el('p', {tekst:'Skriv svarene i kg. Trykk på knappen «Sjekk svarene» når du er ferdig.'}));
     var res = {};
     var sistePall = '';
     REGN.forEach(function(r){
@@ -632,10 +633,10 @@
     var hint = el('p', {klasse:'sv-status', role:'status'});
     var visFram = el('button', {type:'button', klasse:'sv-knapp sek liten', tekst:'Vis framgangsmåten'});
     var fram = el('div', {klasse:'sv-fasit sv-skjult'}, [
-      el('p', {}, [el('strong', {tekst:'Framgangsmåte: '}), 'tyngde → det friksjonen holder → kravet → differansen må sikres.']),
-      el('p', {tekst:'Pall A: 600 kg × 10 = 6 000 N. Friksjonen holder 0,3 × 6 000 = 1 800 N. Kravet framover er 0,8 × 6 000 = 4 800 N. Må sikres: 4 800 − 1 800 = 3 000 N.'}),
-      el('p', {tekst:'Pall B: 8 000 N. Friksjonen holder 0,15 × 8 000 = 1 200 N. Kravet er 6 400 N. Må sikres: 5 200 N.'}),
-      el('p', {tekst:'Pall C: Friksjonen holder 0,6 × 8 000 = 4 800 N. Framover: 6 400 − 4 800 = 1 600 N. Sidevegs er kravet 0,5 × 8 000 = 4 000 N, og friksjonen klarer det alene, så det som må sikres er 0 N. Pallen må likevel ikke kunne velte eller vandre.'})
+      el('p', {}, [el('strong', {tekst:'Framgangsmåte: '}), 'kravet → det friksjonen holder → differansen må sikres.']),
+      el('p', {tekst:'Pall A: Kravet framover er 0,8 × 600 = 480 kg. Friksjonen holder 0,3 × 600 = 180 kg. Må sikres: 480 − 180 = 300 kg.'}),
+      el('p', {tekst:'Pall B: Kravet framover er 0,8 × 800 = 640 kg. Friksjonen holder 0,15 × 800 = 120 kg. Må sikres: 640 − 120 = 520 kg.'}),
+      el('p', {tekst:'Pall C: Friksjonen holder 0,6 × 800 = 480 kg. Framover: 640 − 480 = 160 kg. Sidevegs er kravet 0,5 × 800 = 400 kg. Friksjonen klarer det alene, så det som må sikres sidevegs er 0 kg. Pallen må likevel ikke kunne velte eller vandre.'})
     ]);
     visFram.addEventListener('click', function(){ fram.classList.toggle('sv-skjult'); visFram.textContent = fram.classList.contains('sv-skjult') ? 'Vis framgangsmåten' : 'Skjul framgangsmåten'; });
     sjekk.addEventListener('click', function(){
@@ -652,7 +653,7 @@
       o.del1 = riktig; lagre();
       if (tomme === REGN.length){ hint.textContent = 'Fyll inn svarene først.'; return; }
       hint.textContent = riktig + ' av ' + REGN.length + ' riktige' + (tomme ? ' (' + tomme + ' tomme)' : '') + '. ' +
-        (riktig === REGN.length ? 'Alt stemmer. Bra jobba!' : 'Rett det som er feil, eller se framgangsmåten. Husk: newton, ikke kilo.');
+        (riktig === REGN.length ? 'Alt stemmer. Bra jobba!' : 'Rett det som er feil, eller se framgangsmåten.');
     });
     del1.appendChild(el('div', {klasse:'sv-rad'}, [sjekk, visFram]));
     del1.appendChild(hint);
@@ -665,7 +666,7 @@
     del2.appendChild(el('p', {tekst:'Pall B trenger mest sikring framover. Hva er den beste løsningen?'}));
     var VALG = [
       {t:'Sett den helt inntil frontveggen (blokkering), og legg den på friksjonsmatte.', g:true, f:'Riktig. Blokkering mot frontveggen tar opp kreftene framover, og matta øker friksjonen i alle retninger. Da trengs det langt mindre surring.'},
-      {t:'La den stå der den står, og stram én stropp ekstra hardt over toppen.', g:false, f:'Én overfallssurring på glatt plastpall holder sjelden igjen 5 200 N. Å stramme hardere løser ikke problemet med lav friksjon.'},
+      {t:'La den stå der den står, og stram én stropp ekstra hardt over toppen.', g:false, f:'Én overfallssurring på glatt plastpall holder sjelden igjen 520 kg. Å stramme hardere løser ikke problemet med lav friksjon.'},
       {t:'Plasser den bakerst, så den har god plass til å skli.', g:false, f:'Plass til å skli er det motsatte av det du vil. Lasten skal ikke kunne flytte seg. Bruk blokkering og fyll tomrom.'}
     ];
     var valgKnapper = [];
