@@ -1,0 +1,55 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presentasjon: Transport, logistikk og løfteoperasjoner – TLLfluenseren</title><meta name="description" content="Presentasjon av Vg2 transport og logistikk: yrkessjåfør, logistikk og kran- og løfteoperasjoner, programfagene og skoledagen."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/elevflyt.css?v=logo-forside-1"><link rel="stylesheet" href="/assets/global-footer.css"><link rel="stylesheet" href="/assets/yrkesretninger.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<style>
+.presViewer{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2.5vw,24px);margin-bottom:24px}
+.presStage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;touch-action:pan-y}
+.presStage img{width:100%;height:100%;object-fit:contain;display:block}
+.presViewer:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0;padding:12px}
+.presViewer:fullscreen .presStage{aspect-ratio:auto;flex:1}
+.presBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.presBar button{min-height:44px;min-width:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.presBar button:hover:not(:disabled){border-color:var(--accent)}
+.presBar button:disabled{opacity:.4;cursor:default}
+.presBar button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.presCount{color:var(--muted);font-variant-numeric:tabular-nums}
+.presNav{display:flex;gap:10px}
+.presThumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:16px}
+.presThumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/9}
+.presThumbs button[aria-current="true"]{border-color:var(--accent)}
+.presThumbs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.presThumbs img{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a><div class="wrap"><header class="topbar homeTopbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren<small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/" aria-current="page">Yrkesretninger</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/laererrom/">Lærerrom</a></nav></header><main id="tll-main" tabindex="-1"><a class="careerBack" href="/yrkesretninger/">← Alle yrkesretninger</a>
+<section class="careerHero"><div class="kicker">Yrkesretninger · Presentasjon</div><h1>Transport, logistikk og løfteoperasjoner</h1><p>Bli kjent med Vg2 transport og logistikk: de tre fagene du kan gå videre til, programfagene og hvordan skoledagen ser ut. Bla deg gjennom lysarkene.</p></section>
+<section class="presViewer" id="viewer" aria-roledescription="lysvisning" aria-label="Presentasjon">
+<div class="presStage" id="stage"><img id="slide" src="lysark/lysark-01.webp" alt="Lysark 1 av 20"></div>
+<div class="presBar"><div class="presNav"><button type="button" id="prev" aria-label="Forrige lysark">← Forrige</button><button type="button" id="next" aria-label="Neste lysark">Neste →</button></div><span class="presCount" id="count" aria-live="polite">1 / 20</span><button type="button" id="full">⛶ Fullskjerm</button></div>
+<div class="presThumbs" id="thumbs" aria-label="Alle lysark"></div>
+</section>
+<section class="careerPanel"><div class="kicker">Tenk · Voks</div><h2>Etter presentasjonen</h2><ol><li>Hvilket av de tre fagene – yrkessjåfør, logistikk eller kran og løft – ble du mest nysgjerrig på?</li><li>Hvilket programfag eller sertifikat gleder du deg mest til?</li><li>Hva vil du spørre en lærling eller en bedrift om i YFF?</li></ol><a class="btn" href="/yrkesretninger/#velg">Utforsk de tre fagene →</a> <a class="btn" href="Presentasjon-TLL.pdf" download>Last ned som PDF</a></section>
+<p class="careerSources">Presentasjonen er laget av Jarle Bruntveit, programfaglærer.</p>
+</main></div>
+<script>
+(function(){
+  var N=20,i=0,img=document.getElementById('slide'),cnt=document.getElementById('count'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),thumbs=document.getElementById('thumbs');
+  function src(n){return 'lysark/lysark-'+String(n+1).padStart(2,'0')+'.webp';}
+  for(var k=0;k<N;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Gå til lysark '+(k+1));
+    b.innerHTML='<img loading="lazy" alt="" src="'+src(k)+'">';b.onclick=function(){go(k);};thumbs.appendChild(b);})(k);}
+  function go(n){i=Math.max(0,Math.min(N-1,n));img.src=src(i);img.alt='Lysark '+(i+1)+' av '+N;cnt.textContent=(i+1)+' / '+N;
+    prev.disabled=i===0;next.disabled=i===N-1;
+    Array.prototype.forEach.call(thumbs.children,function(b,j){b.setAttribute('aria-current',j===i?'true':'false');});
+    if(i<N-1){var p=new Image();p.src=src(i+1);}
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+  prev.onclick=function(){go(i-1);};next.onclick=function(){go(i+1);};
+  document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){go(i+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(i-1);e.preventDefault();}});
+  var x0=null,stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null;});
+  stage.addEventListener('click',function(){go(i+1);});
+  var v=document.getElementById('viewer'),f=document.getElementById('full');
+  if(!v.requestFullscreen){f.hidden=true;}
+  f.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else v.requestFullscreen();};
+  var h=parseInt(location.hash.slice(1),10);go(h>0?h-1:0);
+})();
+</script></body></html>
