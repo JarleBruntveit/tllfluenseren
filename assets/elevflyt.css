@@ -41,3 +41,6 @@ a.brand:focus-visible,.tll-topbar-brand:focus-visible,.teacher-brand:focus-visib
 .tll-standalone-bar>.tll-standalone-nav[data-mobile-ready="1"]{width:100%;margin:0;border-bottom:0;flex-basis:100%}}
 @media(max-width:520px){.tll-topbar-brand small{display:none}}
 @media print{.tll-standalone-bar{display:none!important}}
+
+/* Lange ord i titler deles i stedet for å gå ut av kortet */
+h1,h2,h3,h4{overflow-wrap:break-word}

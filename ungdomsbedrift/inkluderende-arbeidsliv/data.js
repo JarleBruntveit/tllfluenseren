@@ -164,7 +164,7 @@ TLL.registrer({
           ['Trepartssamarbeid','Samarbeidet mellom arbeidsgiverorganisasjonene, arbeidstakerorganisasjonene og staten.'],
           ['Partssamarbeid','Samarbeid mellom ledelsen og de ansattes representanter på arbeidsplassen.'],
           ['Verneombud','De ansattes representant i saker om arbeidsmiljø, helse og sikkerhet.'],
-          ['Tillitsvalgt','Valgt av fagforeningsmedlemmene til å representere dem i saker om lønn og arbeidsvilkår.'],
+          ['Tillitsvalgt','Valgt av fagforenings\u00ADmedlemmene til å representere dem i saker om lønn og arbeidsvilkår.'],
           ['Sykefravær','Når en ansatt er borte fra jobb fordi hun eller han er syk.'],
           ['IA-rådgiver','Rådgiver fra NAV som hjelper virksomheter med IA-arbeidet.']
         ]},
@@ -177,7 +177,7 @@ TLL.registrer({
         { type:'match', id:'ia-m1', nivaa:2, tittel:'Hvem gjør hva?', instr:'Koble oppgaven med riktig rolle.', par:[
           ['Har hovedansvaret for arbeidsmiljøet og følger opp sykemeldte','Leder (arbeidsgiver)'],
           ['Sier fra om farer og passer på HMS på vegne av de ansatte','Verneombud'],
-          ['Forhandler om lønn og vilkår for fagforeningsmedlemmene','Tillitsvalgt'],
+          ['Forhandler om lønn og vilkår for fagforenings\u00ADmedlemmene','Tillitsvalgt'],
           ['Hjelper virksomheter med IA-arbeidet og sykefravær','IA-rådgiver i NAV'],
           ['Fører tilsyn med at arbeidsmiljøloven blir fulgt','Arbeidstilsynet']
         ], f:'I en ungdomsbedrift kan dere selv velge hvem som har rollen som verneombud og hvem som er tillitsvalgt.' },
@@ -430,7 +430,7 @@ TLL.registrer({
       {tema:'IA',q:'Hvilke tre områder handler IA-arbeidet om?',a:['Arbeidsmiljø, sykefravær og partssamarbeid','Lønn, ferie og pensjon','Salg, marked og økonomi','Lager, terminal og transport'],r:0,f:'Arbeidsmiljø, sykefravær og partssamarbeid.'},
       {tema:'IA',q:'Hvem har inngått IA-avtalen?',a:['Partene i arbeidslivet og staten','Bare NAV','Bare fagforeningene','EU'],r:0,f:'Det er et trepartssamarbeid.'},
       {tema:'IA',q:'Hvem representerer de ansatte i saker om arbeidsmiljø og HMS?',a:['Verneombudet','Kunden','Regnskapsføreren','Daglig leder'],r:0,f:'Verneombudet.'},
-      {tema:'IA',q:'Hvem representerer fagforeningsmedlemmene i saker om lønn og vilkår?',a:['Den tillitsvalgte','Verneombudet','Arbeidstilsynet','IA-rådgiveren'],r:0,f:'Den tillitsvalgte.'},
+      {tema:'IA',q:'Hvem representerer fagforenings\u00ADmedlemmene i saker om lønn og vilkår?',a:['Den tillitsvalgte','Verneombudet','Arbeidstilsynet','IA-rådgiveren'],r:0,f:'Den tillitsvalgte.'},
       {tema:'Plikter',q:'Hvor langt må arbeidsgiver strekke seg for å tilrettelegge?',a:['Så langt det er mulig','Bare hvis det er gratis','Ingenting','Bare for faste ansatte over 30 år'],r:0,f:'Tilretteleggingsplikten gjelder så langt det er mulig.'},
       {tema:'Plikter',q:'Hva er medvirkningsplikt?',a:['Arbeidstakers plikt til å bidra til et godt og trygt arbeidsmiljø','Arbeidsgivers plikt til å betale lønn','Retten til ferie','Plikten til å si opp'],r:0,f:'Medvirkningsplikten gjelder arbeidstakeren.'},
       {tema:'Plikter',q:'Arbeidsgivers rett til å lede og fordele arbeidet kalles …',a:['styringsrett','omsorgsplikt','lojalitetsplikt','varslingsrett'],r:0,f:'Styringsrett – innenfor lover og avtaler.'},
