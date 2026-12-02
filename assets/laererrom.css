@@ -16,7 +16,7 @@ body.teacher-area{--teacher-bg:#0c1921;--teacher-panel:#142a34;--teacher-panel-2
 .teacher-category>p{color:#c3d2d7;margin:0 0 18px}
 .teacher-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
 .teacher-card{border:1px solid var(--teacher-line);border-radius:18px;background:#1c3c48;padding:24px;min-width:0}
-.teacher-card h3{font-size:22px;margin:10px 0 12px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.teacher-card h3{font-size:22px;margin:10px 0 12px;overflow-wrap:break-word}
 .teacher-card p,.teacher-card a{overflow-wrap:break-word}
 .teacher-card p{color:#c3d2d7;line-height:1.55}
 .teacher-card a{color:var(--teacher-accent);font-weight:800}
@@ -44,3 +44,7 @@ body.teacher-area{--teacher-bg:#12303b;--teacher-panel:#1c3c48;--teacher-panel-2
 .teacher-card:has(.teacher-link[href]){cursor:pointer;transition:border-color .15s,transform .15s}
 .teacher-card:has(.teacher-link[href]):hover,.teacher-card:has(.teacher-link[href]):focus-visible,.teacher-card:has(.teacher-link[href]):focus-within{border-color:var(--teacher-accent);outline-offset:3px}
 .teacher-card:focus-visible{outline:3px solid var(--teacher-accent)}
+
+/* Mobil: brede tabeller rulles sideveis inne i siden, lange filstier brytes */
+main code{overflow-wrap:anywhere}
+@media screen and (max-width:700px){main table{display:block;max-width:100%;overflow-x:auto}}
