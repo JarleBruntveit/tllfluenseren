@@ -8,5 +8,6 @@ TLL.KAPITLER = [
   { id: 'bl-kap2', nr: 2, tittel: 'Lover, regler, forsikringsordninger og yrkesetiske normer', sti: 'kap2/' },
   { id: 'bl-kap3', nr: 3, tittel: 'Bærekraftig utvikling, miljøvennlig drift og grønn logistikk', sti: 'kap3/' },
   { id: 'bl-kap5', nr: 5, tittel: 'Kosthold, fysisk helse og livsstilssykdommer', sti: 'kap5/' },
+  { id: 'bl-kap6', nr: 6, tittel: 'Transport- og logistikkbransjens grunnelementer', sti: 'kap6/' },
   { id: 'bl-kap10', nr: 10, tittel: 'Et likeverdig og inkluderende yrkesfellesskap', sti: 'kap10/' }
 ];

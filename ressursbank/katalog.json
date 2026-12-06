@@ -166,6 +166,78 @@
       "url": "/transport-logistikk-lofteoperasjoner/kap5/#/t9"
     },
     {
+      "id": "kap6-t1",
+      "title": "Tre lastesituasjoner og krefter",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t1"
+    },
+    {
+      "id": "kap6-t2",
+      "title": "Lasting og lossing i samme plan",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t2"
+    },
+    {
+      "id": "kap6-t3",
+      "title": "Mellom ulike plan: truck, kran og enhetslaster",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t3"
+    },
+    {
+      "id": "kap6-t4",
+      "title": "Skråplan, tyngdepunkt og manuelle løft",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t4"
+    },
+    {
+      "id": "kap6-t5",
+      "title": "Stabile paller og skadefritt gods",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t5"
+    },
+    {
+      "id": "kap6-t6",
+      "title": "Kontroll og vedlikehold av laste- og løfteutstyr",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap6/#/t6"
+    },
+    {
+      "id": "kap7-t1",
+      "title": "Ansvar, standarder og kontroll før bruk",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t1"
+    },
+    {
+      "id": "kap7-t2",
+      "title": "Utstyr for lastsikring",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t2"
+    },
+    {
+      "id": "kap7-t3",
+      "title": "Veggrep og vinterutstyr",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t3"
+    },
+    {
+      "id": "kap7-t4",
+      "title": "Traller, bakløfter, krokløfter og kran",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t4"
+    },
+    {
+      "id": "kap7-t5",
+      "title": "Hjelpemidler i persontransport",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t5"
+    },
+    {
+      "id": "kap7-t6",
+      "title": "Digitalt arbeidsutstyr",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap7/#/t6"
+    },
+    {
       "id": "kap8-t1",
       "title": "Hjelpeplikt og sikring av skadested",
       "area": "tll",
@@ -350,6 +422,42 @@
       "title": "Søvn, rus og sikkerhet i yrket",
       "area": "bransjelaere",
       "url": "/bransjelaere/kap5/#/t5"
+    },
+    {
+      "id": "bl-kap6-t1",
+      "title": "Nasjonal transportplan",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t1"
+    },
+    {
+      "id": "bl-kap6-t2",
+      "title": "Transportnettverket",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t2"
+    },
+    {
+      "id": "bl-kap6-t3",
+      "title": "Stat, fylke og kommune",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t3"
+    },
+    {
+      "id": "bl-kap6-t4",
+      "title": "Trafikksikkerhet og nullvisjonen",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t4"
+    },
+    {
+      "id": "bl-kap6-t5",
+      "title": "Miljø og klima i transport",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t5"
+    },
+    {
+      "id": "bl-kap6-t6",
+      "title": "Jernbane, sjø og luft",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap6/#/t6"
     },
     {
       "id": "bl-kap10-t1",
