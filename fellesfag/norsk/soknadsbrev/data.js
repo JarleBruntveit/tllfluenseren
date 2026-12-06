@@ -54,8 +54,8 @@ TLL.registrer({
   tittel: 'Slik skriver du et søknadsbrev',
   ingress: 'Lær å skrive en søknad som får arbeidsgiveren til å ville møte deg – til lærlingplass, sommerjobb eller deltidsjobb på lager og i transport.',
   kompetansemal: [
-    { kode: 'NOR01-08 · Vg2 yrkesfag', tekst: 'kommunisere klart og forståelig muntlig og skriftlig i yrkesrelevante sjangre' },
-    { kode: 'NOR01-08 · Vg2 yrkesfag', tekst: 'vurdere og bearbeide egne tekster ut fra tilbakemeldinger og faglige kriterier' }
+    { kode: 'NOR01-07 · Vg2 yrkesfag', tekst: 'kommunisere klart og forståelig muntlig og skriftlig i yrkesrelevante sjangre' },
+    { kode: 'NOR01-07 · Vg2 yrkesfag', tekst: 'vurdere og bearbeide egne tekster ut fra tilbakemeldinger og faglige kriterier' }
   ],
   fotnote: 'Norsk · Søknadsbrev. Tekster, oppgaver, eksempler og tegninger er egenprodusert. Personer og firma i oppgavene er oppdiktet. Fagstoff fra <a href="' + NDLA_SOKNAD + '" target="_blank" rel="noopener">NDLA</a> er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a>.',
   ressurser: {
