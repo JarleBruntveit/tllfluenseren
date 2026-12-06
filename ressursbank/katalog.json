@@ -166,6 +166,42 @@
       "url": "/transport-logistikk-lofteoperasjoner/kap5/#/t9"
     },
     {
+      "id": "kap8-t1",
+      "title": "Hjelpeplikt og sikring av skadested",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t1"
+    },
+    {
+      "id": "kap8-t2",
+      "title": "Varsling og skadestedsledelse",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t2"
+    },
+    {
+      "id": "kap8-t3",
+      "title": "Den første undersøkelsen og sideleie",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t3"
+    },
+    {
+      "id": "kap8-t4",
+      "title": "HLR og hjertestarter",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t4"
+    },
+    {
+      "id": "kap8-t5",
+      "title": "Blødninger, sjokk og andre skader",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t5"
+    },
+    {
+      "id": "kap8-t6",
+      "title": "Akutt sykdom",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap8/#/t6"
+    },
+    {
       "id": "bl-kap1-t1",
       "title": "Forretningsidé og rammer",
       "area": "bransjelaere",
@@ -284,6 +320,36 @@
       "title": "Alt henger sammen",
       "area": "bransjelaere",
       "url": "/bransjelaere/kap3/#/t6"
+    },
+    {
+      "id": "bl-kap5-t1",
+      "title": "Hva er god helse?",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap5/#/t1"
+    },
+    {
+      "id": "bl-kap5-t2",
+      "title": "Hva maten består av",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap5/#/t2"
+    },
+    {
+      "id": "bl-kap5-t3",
+      "title": "Livsstilssykdommer",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap5/#/t3"
+    },
+    {
+      "id": "bl-kap5-t4",
+      "title": "Fysisk aktivitet og psykisk helse",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap5/#/t4"
+    },
+    {
+      "id": "bl-kap5-t5",
+      "title": "Søvn, rus og sikkerhet i yrket",
+      "area": "bransjelaere",
+      "url": "/bransjelaere/kap5/#/t5"
     },
     {
       "id": "bl-kap10-t1",
