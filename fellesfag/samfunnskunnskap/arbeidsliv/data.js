@@ -65,7 +65,6 @@ TLL.registrer({
     ],
     ekstra: EK,
     ndla: [N.organisering, N.naering, N.ekNaering, N.ekTeknologi],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA og Elevkanalen',
     aktiviteter: [
       { type:'voks', id:'t1-voks', tittel:'Jobben din om 20 år', tekst:['Farfar til en av dagens sjåfører kjørte kanskje lastebil uten servostyring, radio og GPS.','Om 20 år kjører kanskje du en lastebil som nesten styrer seg selv. Men noen må fortsatt planlegge, kontrollere, sikre lasten og møte kunden.','De som er nysgjerrige på ny teknologi, blir de som får de beste jobbene.'], sporsmal:['Hvilken del av yrket ditt tror du blir automatisert først?','Hva tror du aldri kan erstattes av en maskin?'], handling:'Spør en voksen som har jobbet i mange år: Hva er den største endringen i jobben deres?' },
       { type:'flash', id:'t1-flash', tittel:'Begrepskort: arbeidslivet endrer seg', kort:[
@@ -138,7 +137,6 @@ TLL.registrer({
     ],
     ekstra: BL('I Bransjelære kap 10 lærer du hva tillitsvalgte, tariffavtaler og fagforeninger betyr for deg på arbeidsplassen.', 't5'),
     ndla: [N.trepart, N.fagforening, N.organisering, N.bl10],
-    arbeidsbok: 'Ingen arbeidsbok – se Bransjelære arbeidsbok 10.16–10.17',
     aktiviteter: [
       { type:'voks', id:'t2-voks', tittel:'Forhandling er en ferdighet', tekst:['Et lønnsoppgjør er en forhandling: Begge parter vil noe, og ingen får alt.','Det samme skjer i hverdagen – når du forhandler om vakter, ferie eller arbeidsoppgaver.','Den som lytter, forstår den andre siden og kommer med forslag, får ofte mest igjen.'], sporsmal:['Når har du sist forhandlet om noe – hjemme, på jobb eller i klassen?','Hva gjorde at dere ble enige?'], handling:'Neste gang du er uenig med noen, prøv å si hva den andre vil oppnå før du sier hva du selv vil.' },
       { type:'flash', id:'t2-flash', tittel:'Begrepskort: partene', kort:[
@@ -210,7 +208,6 @@ TLL.registrer({
     ],
     ekstra: EK,
     ndla: [N.nordisk, N.trepart, N.ekOkonomi],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA',
     aktiviteter: [
       { type:'voks', id:'t3-voks', tittel:'Du er en del av spleiselaget', tekst:['Velferdsstaten er et spleiselag. Alle som jobber, betaler inn. Alle som trenger det, får hjelp.','Som lærling og fagarbeider betaler du skatt – og du får mye tilbake: skole, helse og trygghet hvis noe skjer.','Spleiselaget fungerer bare hvis vi stoler på hverandre og bidrar.'], sporsmal:['Hvilken velferdsordning har du eller familien din hatt nytte av?','Hva skjer med spleiselaget hvis mange slutter å jobbe eller jobber svart?'], handling:'Finn ut hvor mye skatt du ville betalt av en lærlingelønn, for eksempel med skattekalkulatoren til Skatteetaten.' },
       { type:'flash', id:'t3-flash', tittel:'Begrepskort: den nordiske modellen', kort:[
@@ -299,7 +296,6 @@ TLL.registrer({
     ],
     ekstra: BL('I Bransjelære kap 10 lærer du om likeverd, inkludering og diskriminering på arbeidsplassen – en viktig del av å hindre utenforskap.', 't1'),
     ndla: [N.nordisk, N.ulikhet, N.ekTeknologi, N.bl10],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA og Elevkanalen',
     aktiviteter: [
       { type:'voks', id:'t4-voks', tittel:'Lik lønn for likt arbeid', tekst:['Tenk deg at du og en annen sjåfør kjører samme rute, med samme last, samme dag. Den ene får halvparten så mye betalt.','Det er ikke bare urettferdig for ham. Det presser også lønna og sikkerheten for deg.','Å stå opp for andres rettigheter er ofte å stå opp for dine egne.'], sporsmal:['Hvorfor tror du noen godtar dårlig lønn og dårlige forhold?','Hva kan du som sjåfør eller lagerarbeider gjøre hvis du ser sosial dumping?'], handling:'Finn ut hva minstelønna i godstransport på vei er i dag (søk på «allmenngjort tariffavtale godstransport»).' },
       { type:'flash', id:'t4-flash', tittel:'Begrepskort: utfordringer', kort:[

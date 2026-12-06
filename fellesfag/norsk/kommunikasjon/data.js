@@ -74,7 +74,6 @@ TLL.registrer({
     ],
     ekstra: TLL3('I TLL kap 3 lærer du reglene for god kundebehandling og øver på kundemøter på terminal, lager og i bilen.', 't2'),
     ndla: [N.muntlig, N.fagsamtale, N.sies, N.tll3],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA og TLL kap 3',
     aktiviteter: [
       { type:'voks', id:'t1-voks', tittel:'Lytt for å forstå', tekst:['De fleste lytter for å svare. De venter bare på at den andre skal bli ferdig, så de kan si sitt.','Den som lytter for å forstå, stiller spørsmål og husker hva den andre sa.','Kunder og kolleger merker forskjellen med en gang.'], sporsmal:['Når følte du deg sist virkelig hørt av noen?','Hva gjorde personen som fikk deg til å føle det?'], handling:'I neste samtale: Gjenta med egne ord det den andre sa, før du svarer.' },
       { type:'flash', id:'t1-flash', tittel:'Begrepskort: muntlig kommunikasjon', kort:[
@@ -145,7 +144,6 @@ TLL.registrer({
     ],
     ekstra: TLL3('I TLL kap 3 ser du hvorfor informasjon er den viktigste servicen når noe går galt i en leveranse.', 't3'),
     ndla: [N.ekstern, N.intern, N.epost, N.formelt],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA',
     aktiviteter: [
       { type:'voks', id:'t2-voks', tittel:'Les før du sender', tekst:['En melding sendt i sinne kan ikke hentes tilbake.','Mange har angret på en e-post de skrev raskt mens de var irritert.','Fem sekunder ekstra før du trykker «send» er ofte det smarteste du gjør den dagen.'], sporsmal:['Har du sendt en melding du angret på? Hva skjedde?','Hva kan du gjøre når du er sint og skal svare på en melding?'], handling:'Les gjennom den neste meldingen du sender i dag én gang ekstra før du trykker «send».' },
       { type:'flash', id:'t2-flash', tittel:'Begrepskort: e-post og SMS', kort:[
@@ -216,7 +214,6 @@ TLL.registrer({
     ],
     ekstra: AVVIK + TLL3('I TLL kap 3 lærer du hvorfor skadet gods skal stoppes og meldes, og hvordan avvik påvirker kunden.', 't6'),
     ndla: [N.rapport, N.intern, N.mote],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA',
     aktiviteter: [
       { type:'voks', id:'t3-voks', tittel:'Feil er gull verdt', tekst:['På gode arbeidsplasser blir feil meldt – ikke gjemt.','Hver avviksmelding er en sjanse til å hindre at noen blir skadet neste gang.','Den som tør å skrive «jeg gjorde en feil», viser at hen er voksen og til å stole på.'], sporsmal:['Hvorfor tror du noen lar være å melde avvik?','Hva kan en leder gjøre for at folk tør å melde?'], handling:'Tenk på én ting som gikk galt i praksis eller på skolen, og skriv det som en avviksmelding med de seks spørsmålene.' },
       { type:'flash', id:'t3-flash', tittel:'Begrepskort: avvik og rapport', kort:[
@@ -288,7 +285,6 @@ TLL.registrer({
       'Det gir god trening å forklare samme oppgave to ganger: én gang til en fagperson og én gang til noen som aldri har vært på et lager.'
     ],
     ndla: [N.beskriv, N.presentasjon, N.fagsamtale],
-    arbeidsbok: 'Ingen arbeidsbok – bruk NDLA',
     aktiviteter: [
       { type:'voks', id:'t4-voks', tittel:'Du kan mer enn du tror', tekst:['Du vet allerede mye som andre ikke vet: hvordan en truck kontrolleres, hvordan en pall sikres, hva en plukkordre er.','Når du forklarer det for andre, merker du hvor mye du faktisk kan.','Å kunne forklare faget sitt er et tegn på at man er blitt fagarbeider.'], sporsmal:['Hvilken arbeidsoppgave kan du best?','Hvem i familien din ville blitt overrasket over hva du kan?'], handling:'Forklar én arbeidsoppgave for noen hjemme denne uka – uten å bruke fagord de ikke forstår.' },
       { type:'flash', id:'t4-flash', tittel:'Begrepskort: fagspråk', kort:[
