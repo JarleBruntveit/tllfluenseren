@@ -8,8 +8,11 @@
    Gjennomgående case: Ryfylke Nærfrakt AS (oppdiktet bedrift).
    Tverrfaglig kobling: TLL kap 7 (arbeidsutstyr), TLL kap 9 (truck), BL kap 10 (arbeidsliv), Norsk (avviksmelding).
    Presiseringer i forhold til læreboka:
-   - Truck i klasse T1 krever dokumentert opplæring. T2 og T4 krever sertifisert opplæring og kompetansebevis.
-     I tillegg skal alle få utstyrsspesifikk opplæring på den trucken de skal bruke.
+   - Det som avgjør kravet til truckopplæring, er om trucken har permanent førerplass (forskrift om utførelse av arbeid
+     § 10-3). T1 i sertifiseringsordningen er lavtløftende palletruck med permanent førerplattform og krever sertifisert
+     opplæring. Truck uten permanent førerplass (gående fører eller nedfellbar ståplattform) krever dokumentert opplæring.
+     Alle skal i tillegg ha utstyrsspesifikk opplæring (§ 10-4). Kilde: Arbeidstilsynets oversikt over utstyr som krever
+     sertifisert opplæring og Arbeidstilsynets kommentar til § 10-3.
    - Boka sier at kravene står i «åtte lover». Vi nevner de viktigste lovene for transport og logistikk uten å låse oss til et antall.
    ===================================================================== */
 (function(){
@@ -30,6 +33,14 @@ const NOR = `<div class="panel" style="border-left:5px solid #1d6fb8"><b>Dette h
 const BL10 = `<div class="panel" style="border-left:5px solid #1d6fb8"><b>Mer om arbeidslivet:</b> Verneombud, tillitsvalgte og plikter og rettigheter på jobben lærer du i <a href="/bransjelaere/kap10/">Bransjelære kapittel 10 →</a></div>`;
 const TRUCK = `<div class="panel" style="border-left:5px solid #f2b84b"><b>Øv på truck:</b> Teori, praksis og truckprøve finner du i <a href="/truck/">Truck-seksjonen →</a></div>`;
 
+const T1PANEL = `<div class="panel" style="border-left:5px solid #c0392b"><h3 style="margin-top:0">T1: sertifisert eller dokumentert opplæring?</h3>
+<p>Mange blander dette. Forskriften bruker ikke klassenavnene. Den spør om én ting: <b>Har trucken permanent førerplass?</b></p>
+<ul>
+<li><b>Ja – fast sete eller fast ståplattform:</b> Sertifisert sikkerhetsopplæring og kompetansebevis (forskrift om utførelse av arbeid § 10-3). Det gjelder klassene T1–T5. <b>T1 er lavtløftende palletruck med permanent førerplattform.</b></li>
+<li><b>Nei – du går bak trucken, eller den har bare en nedfellbar ståplattform:</b> Dokumentert sikkerhetsopplæring etter arbeidsgiverens risikovurdering (§§ 10-1 og 10-2). Arbeidsgiveren eller en annen kompetent person kan gi den. En nedfellbar plattform regnes ikke som permanent førerplass.</li>
+<li><b>Alltid:</b> Utstyrsspesifikk opplæring på den trucken du skal bruke (§ 10-4).</li>
+</ul>
+<p class="small muted">Hvorfor forvirringen? Noen kurs selges som «T1 dokumentert» for trucker uten fast førerplass, og eldre kilder sier at «T1 bare krever dokumentert opplæring». Se på trucken – ikke bare på klassenavnet.</p></div>`;
 /* ---------- Forklaringstegninger – egne SVG-er ---------- */
 const S = 'font-family="Inter,system-ui,sans-serif"';
 const F = { ink:'#1b2128', gra:'#5c6670', bla:'#1d6fb8', blaL:'#e3eefa', gul:'#f2b84b', gulL:'#fdf3dc', gronn:'#1f8a4c', gronnL:'#e3f3e8', rod:'#c0392b', rodL:'#fbe7e4' };
@@ -437,18 +448,18 @@ TLL.registrer({
   {
     id: 't6', lok: 'C-02', tittel: 'Sertifisert og dokumentert opplæring',
     kort: 'Hvilket arbeidsutstyr som krever sertifisert eller dokumentert opplæring, hva et kompetansebevis er – og når ADR eller internkontroll gjelder for farlig gods.',
-    bok: 'Bransjelære 4.4 (s. 120–121). NB: Truck T1 krever dokumentert, ikke sertifisert, opplæring.',
+    bok: 'Bransjelære 4.4 (s. 120–121). NB: Om en truck krever sertifisert opplæring, avgjøres av om den har permanent førerplass – se forklaringen under.',
     mal: ['forklare forskjellen på sertifisert og dokumentert opplæring','nevne arbeidsutstyr som krever sertifisert opplæring','forklare når ADR-reglene og når internkontrollforskriften gjelder for farlig gods'],
     punkter: [
       'Noe arbeidsutstyr er så farlig at du må ha <b>sertifisert opplæring</b> fra en godkjent opplæringsvirksomhet. Da får du et <b>kompetansebevis</b>.',
-      'Eksempler: <b>truck T2 og T4</b>, <b>kraner</b> (for eksempel lastebilkran G8 og mobilkran G1), <b>teleskoptruck</b> og flere typer anleggsmaskiner.',
-      'Annet utstyr krever <b>dokumentert opplæring</b>: arbeidsgiveren gir opplæring og skriver ned at den er gitt. Eksempler: <b>truck T1</b> (palletruck med førerplass), <b>løfteredskap</b> (anhuking) og signalgiving.',
+      'Eksempler: <b>truck med permanent førerplass</b> (klassene T1–T5, blant annet T1, T2 og T4), <b>kraner</b> (for eksempel lastebilkran G8 og mobilkran G1), <b>teleskoptruck</b> og flere typer anleggsmaskiner.',
+      'Annet utstyr krever <b>dokumentert opplæring</b>: arbeidsgiveren gir opplæring og skriver ned at den er gitt. Eksempler: <b>truck uten permanent førerplass</b> (palletruck du går bak, eller med nedfellbar ståplattform), <b>løfteredskap</b> (anhuking) og signalgiving.',
       'I tillegg skal du alltid ha <b>utstyrsspesifikk opplæring</b> på den maskinen du skal bruke på arbeidsplassen.',
       'Kravene står i <b>forskrift om utførelse av arbeid</b>, som hører under arbeidsmiljøloven.',
       'For <b>farlig gods</b> på veg som er åpen for alle, gjelder <b>ADR</b>. Sjåføren trenger ADR-kompetansebevis. På et <b>inngjerdet område</b> som er stengt for allmennheten, gjelder <b>internkontrollforskriften</b> (bedriftens HMS-system).',
       'Førerkort for bil tar du på trafikkskole – det er også en form for sertifisert opplæring.'
     ],
-    ekstra: TRUCK + TLL7,
+    ekstra: T1PANEL + TRUCK + TLL7,
     ndla: [N.adr, N.ikf, N.ik],
     arbeidsbok: 'Oppgavene til 4.4',
     aktiviteter: [
@@ -464,7 +475,7 @@ TLL.registrer({
       ]},
       { type:'quiz', id:'t6-q1', nivaa:1, tittel:'Hvilken opplæring?', sp:[
         { q:'Hva får du etter sertifisert opplæring?', a:['Et kompetansebevis','Et fraktbrev','Et sikkerhetsdatablad','En lønnsøkning automatisk'], r:0, f:'Beviset viser hvilke klasser du kan bruke.' },
-        { q:'Hvilken truckklasse krever sertifisert opplæring?', a:['T4 (motvektstruck)','Ingen','Bare T1','Alle håndtrucker'], r:0, f:'T2 og T4 krever sertifisert opplæring. T1 krever dokumentert.' },
+        { q:'Hva avgjør om en truck krever sertifisert opplæring?', a:['Om den har permanent førerplass','Fargen på trucken','Hvor gammel den er','Om den er elektrisk'], r:0, f:'Forskriften krever sertifisert opplæring for truck med permanent førerplass – også T1.' },
         { q:'Hvem gir dokumentert opplæring?', a:['Arbeidsgiveren, som også skriver ned at den er gitt','Politiet','Kunden','Tolletaten'], r:0, f:'Dokumentasjonen skal kunne vises fram.' },
         { q:'Hvilken forskrift har krav om opplæring for farlig arbeidsutstyr?', a:['Forskrift om utførelse av arbeid','Tollforskriften','Kjøre- og hviletidsforskriften','Forskrift om fartsskriver'], r:0, f:'Den hører under arbeidsmiljøloven.' },
         { q:'Hva trenger en sjåfør som kjører farlig gods på offentlig veg?', a:['ADR-kompetansebevis','Bare førerkort klasse B','Ingenting ekstra','Truckbevis'], r:0, f:'ADR gjelder på veg som er åpen for alle.' },
@@ -474,7 +485,9 @@ TLL.registrer({
         ['Motvektstruck (T4)',0,'Sertifisert.'],
         ['Skyvemasttruck (T2)',0,'Sertifisert.'],
         ['Lastebilkran (G8)',0,'Sertifisert.'],
-        ['Palletruck med førerplass (T1)',1,'Dokumentert.'],
+        ['Palletruck med permanent førerplattform (T1)',0,'Sertifisert – fast førerplass.'],
+        ['Palletruck du går bak (ledetruck)',1,'Dokumentert – ingen førerplass.'],
+        ['Palletruck med nedfellbar ståplattform',1,'Dokumentert – nedfellbar plattform teller ikke som permanent førerplass.'],
         ['Løfteredskap og anhuking',1,'Dokumentert.'],
         ['Teleskoptruck',0,'Sertifisert.']
       ], f:'Jo farligere utstyr, jo strengere krav til opplæring.' },
