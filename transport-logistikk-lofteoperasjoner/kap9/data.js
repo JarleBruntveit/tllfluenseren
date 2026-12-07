@@ -82,7 +82,7 @@ TLL.registrer({
     { type: 'Fagfilm · NDLA', tittel: 'Feil kjøring med truck', url: N.feil[1] }
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Øvelsene ligger i Truck-seksjonen. */
-  fastePoster: { ovelsesbank: false },
+  fastePoster: { spill: '/spill/kjapt/?k=kap9', ovelsesbank: false },
   exitTicket: [
     'Hva skal du sjekke ved daglig kontroll av en truck, og hvor skriver du det?',
     'Nevn tre ting arbeidsgiveren har ansvar for når de ansatte bruker truck.',

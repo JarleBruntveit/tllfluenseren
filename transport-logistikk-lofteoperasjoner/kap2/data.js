@@ -71,7 +71,7 @@ TLL.registrer({
     { type: 'Fagfilm · NDLA', tittel: 'Hvordan fungerer en fartsskriver?', url: N.fartsHv[1] }
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Øvelsesbanken (t7) vises automatisk. */
-  fastePoster: {},
+  fastePoster: { spill: '/spill/kjapt/?k=kap2',},
   exitTicket: [
     'Hvor lenge kan du kjøre før du må ta pause, og hvor lang skal pausen være?',
     'Nevn tre ting du skal levere eller gjøre når et godsoppdrag er ferdig.',

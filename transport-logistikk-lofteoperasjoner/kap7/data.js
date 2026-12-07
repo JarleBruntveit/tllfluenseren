@@ -78,7 +78,7 @@ TLL.registrer({
     { type: 'Fagfilm · NDLA', tittel: 'Hvordan fungerer en fartsskriver?', url: N.fartsHv[1] }
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer. */
-  fastePoster: {},
+  fastePoster: { spill: '/spill/kjapt/?k=kap7',},
   exitTicket: [
     'Nevn tre ting som gjør at et surringsbånd skal tas ut av bruk.',
     'Hvor mange kjettinger skal et vogntog med tvillinghjul på drivakselen ha med om vinteren?',

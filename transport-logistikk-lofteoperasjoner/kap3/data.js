@@ -75,6 +75,7 @@ TLL.registrer({
   /* Faste poster (se felles/README.md): lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer».
      Lysark, avatarvideo og spill kommer. Kapitlet er mest begreper og situasjoner, så det får ikke øvelsesbank. */
   fastePoster: {
+    spill: '/spill/kjapt/?k=kap3',
     ovelsesbank: false
   },
   exitTicket: [

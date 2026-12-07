@@ -325,7 +325,7 @@ TLL.registrer({
   /* Faste poster (se felles/README.md): lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer» */
   fastePoster: {
     avatarvideo: '/video/#lager-terminal-film',
-    spill: '/spill/minispill/?s=varemottak',   // minispillet lenker videre til Speditøren
+    spill: '/spill/kjapt/?k=kap1',   // spillsiden for kapitlet – case-spillet Varemottaket ligger der
     ovelsesbank: false   // kap 1 skal ikke ha øvelsesbank
   },
   exitTicket: [

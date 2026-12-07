@@ -87,7 +87,7 @@ TLL.registrer({
     { type: 'Fagfilm · NDLA', tittel: 'Riktig truckkjøring med last', url: N.truckLast[1] }
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer. */
-  fastePoster: {},
+  fastePoster: { spill: '/spill/kjapt/?k=kap6',},
   exitTicket: [
     'Nevn de tre lastesituasjonene, og ett hjelpemiddel du bruker i hver av dem.',
     'Hvorfor velter en pall med høyt tyngdepunkt lettere på et skråplan?',

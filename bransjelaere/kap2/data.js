@@ -125,7 +125,7 @@ TLL.registrer({
      lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Avatarvideo kommer. */
   fastePoster: {
     begreper: '/transport-logistikk-lofteoperasjoner/ordbok/?kap=bl:2',
-    spill: '/spill/minispill/?s=etikk',
+    spill: '/spill/kjapt/?k=bl-kap2',
     ovelsesbank: false
   },
   exitTicket: [
