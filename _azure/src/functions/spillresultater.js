@@ -8,7 +8,7 @@ const { TableClient, odata } = require('@azure/data-tables');
 const crypto = require('crypto');
 
 const TABELL = 'Spillresultater';
-const SPILL = ['min-tll-bedrift', 'hms-revisjon', 'kundeklage', 'lastsikring', 'prisoppdrag', 'nestenulykke'];
+const SPILL = ['min-tll-bedrift', 'hms-revisjon', 'kundeklage', 'lastsikring', 'prisoppdrag', 'nestenulykke', 'varemottak', 'etikk', 'disponenten', 'pakkeriet', 'lofteoperasjonen', 'verkstedet', 'forstehjelp', 'gronn-bedrift', 'sjaforens-helse', 'trafikksikkerhet', 'over-grensen', 'returlogistikk', 'forste-jobb'];
 const MAKS_BYTES = 4000;
 const MAKS_PER_ELEV_PER_DOGN = 30;
 
