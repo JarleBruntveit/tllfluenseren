@@ -11,5 +11,6 @@ TLL.KAPITLER = [
   { id: 'kap5', nr: 5, tittel: 'Sikring av last etter gjeldende forskrifter', sti: 'kap5/' },
   { id: 'kap6', nr: 6, tittel: 'Metoder for sikre laste-, losse- og løfteoperasjoner', sti: 'kap6/' },
   { id: 'kap7', nr: 7, tittel: 'Bruk og vedlikehold av arbeidsutstyr', sti: 'kap7/' },
-  { id: 'kap8', nr: 8, tittel: 'Sikring av skadested og førstehjelp', sti: 'kap8/' }
+  { id: 'kap8', nr: 8, tittel: 'Sikring av skadested og førstehjelp', sti: 'kap8/' },
+  { id: 'kap9', nr: 9, tittel: 'Håndtering og transport av varer med truck', sti: 'kap9/' }
 ];
