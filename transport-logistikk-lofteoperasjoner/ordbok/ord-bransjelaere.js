@@ -260,7 +260,7 @@ Sendekjøp|=||220|S|
 Sending|Gods som sendes samlet fra én avsender til én mottaker.|T|265|S|forsendelse
 Sentrallager|=||227–228|S|
 Serielån|Lån der du betaler like store avdrag hver gang. Rentene og terminbeløpet blir mindre over tid.|B|30|S|lån
-Sertifisert opplæring|Opplæring som er godkjent etter en standard, for eksempel for truck og kran.|F|120–121|S|
+Sertifisert opplæring|Sikkerhetsopplæring fra en sertifisert opplæringsvirksomhet som gir kompetansebevis. Kreves blant annet for truck med permanent førerplass (T1–T5) og de fleste kraner. Truck uten permanent førerplass krever dokumentert opplæring.|F|120–121|S|dokumentert opplæring, kompetansebevis, permanent førerplass
 Sikkerhetsdatablad|Dokument med informasjon om et farlig kjemikalie: hva som er farlig, hvilket verneutstyr du trenger, og førstehjelp.|F|107–108|S|stoffkartotek
 Sjømat|Fisk og skalldyr. Krever rask og temperaturkontrollert transport.|T|177|S|
 Sjøtransport|=||164–165, 168–171|S|

@@ -264,7 +264,7 @@ Kjøretid|Tiden sjåføren kjører. Høyst 4,5 timer før pause og normalt høys
 Kjøretøyforskriften|Forskrift med tekniske krav til kjøretøy, blant annet hvor sterke vegger og surringsfester skal være.|S|121|S|
 Kollektivtransport|Transport som er åpen for alle, og som går i faste ruter etter rutetabell.|P||O|buss, rutetransport
 Kombitransport|Det samme som intermodal transport: lastbæreren bytter mellom ulike transportformer.|T||O|intermodal
-Kompetansebevis (truck)|Dokumentasjon på at du har bestått opplæring for en bestemt truckklasse.|U|219|S|truckførerbevis, truckklasse
+Kompetansebevis (truck)|Bevis på bestått sertifisert sikkerhetsopplæring for bestemte truckklasser. Kreves for truck med permanent førerplass. I tillegg trengs utstyrsspesifikk opplæring på hver truck.|U|219|S|truckførerbevis, truckklasse, sertifisert opplæring, permanent førerplass
 Konsesjon|Offentlig tillatelse til å drive en virksomhet. Det samme som bevilling eller løyve.|K||O|tillatelse
 Konsulat|Kontor i et annet land som hører under ambassaden.|I||O|
 Konteiner|Standardisert lastbærer som kan flyttes mellom skip, tog og bil uten at godset lastes om. Sjøkonteinere er av stål og kan stables.|L|100–101, 182|OS|container, lastbærer, TEU

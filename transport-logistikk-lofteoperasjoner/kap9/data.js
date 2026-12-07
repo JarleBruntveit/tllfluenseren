@@ -24,10 +24,19 @@ const N = {
   viktig:    ['Viktig å vite når du kjører truck', NDLA_R + 'viktig-a-vite-nar-du-kjorer-truck/8b750f8747', 'Film'],
   riktig:    ['Riktig truckkjøring med last', NDLA_R + 'riktig-truckkjoring-med-last/6a96c6d4b2', 'Film'],
   feil:      ['Feil kjøring med truck', NDLA_R + 'feil-kjoring-med-truck/b7cf871d8c', 'Film'],
+  atKlasser: ['Arbeidstilsynet: Truck, kran og maskiner som krever sertifisert opplæring (PDF)', 'https://www.arbeidstilsynet.no/contentassets/c4c823a306c442f39ddab281a7380c73/inndeling_av_kjoeretoey_med_bilder.pdf', 'Kilde'],
   atTruck:   ['Arbeidstilsynet: Opplæring fra sertifisert virksomhet', 'https://www.arbeidstilsynet.no/tema/maskiner/sertifiseringsordningen-for-arbeidsutstyr/opplaring-fra-sertifisert-virksomhet/', 'Kilde'],
   navSkade:  ['NAV: Melde yrkesskade', 'https://www.nav.no/yrkesskade', 'Kilde']
 };
 
+const T1PANEL = `<div class="panel" style="border-left:5px solid #c0392b"><h3 style="margin-top:0">T1: sertifisert eller dokumentert opplæring?</h3>
+<p>Mange blander dette. Forskriften bruker ikke klassenavnene. Den spør om én ting: <b>Har trucken permanent førerplass?</b></p>
+<ul>
+<li><b>Ja – fast sete eller fast ståplattform:</b> Sertifisert sikkerhetsopplæring og kompetansebevis (forskrift om utførelse av arbeid § 10-3). Det gjelder klassene T1–T5. <b>T1 er lavtløftende palletruck med permanent førerplattform.</b></li>
+<li><b>Nei – du går bak trucken, eller den har bare en nedfellbar ståplattform:</b> Dokumentert sikkerhetsopplæring etter arbeidsgiverens risikovurdering (§§ 10-1 og 10-2). Arbeidsgiveren eller en annen kompetent person kan gi den. En nedfellbar plattform regnes ikke som permanent førerplass.</li>
+<li><b>Alltid:</b> Utstyrsspesifikk opplæring på den trucken du skal bruke (§ 10-4).</li>
+</ul>
+<p class="small muted">Hvorfor forvirringen? Noen kurs selges som «T1 dokumentert» for trucker uten fast førerplass, og eldre kilder sier at «T1 bare krever dokumentert opplæring». Se på trucken – ikke bare på klassenavnet.</p></div>`;
 /* ---------- Koblinger til andre sider ---------- */
 const TRUCK = `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Truck-seksjonen på TLLfluenseren:</b> Teorien til truckbeviset og de praktiske øvelsene ligger her: <a href="/truck/opplaering/">Truckteori</a> · <a href="/truck/praksis/">Praktiske truckøvelser</a> · <a href="/truck/prove/">Teoriprøven med opplesning</a> · <a href="/truck/nivaer/">Vurder egne ferdigheter</a>.</div>`;
 const PRAKSIS = `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Øv i praksis:</b> Gjør øvelsen «Daglig kontroll med kontrollbok» i <a href="/truck/praksis/">Praktiske truckøvelser →</a></div>`;
@@ -94,24 +103,26 @@ TLL.registrer({
     bok: 'Læreboka 9.1 og 9.2 (s. 216–220)',
     mal: ['kjenne igjen truckklassene T1, T2 og T4','forklare hva som kreves før du får kjøre truck','skille mellom sikkerhetsopplæringen og den interne opplæringen på arbeidsplassen'],
     punkter: [
-      'I Vg2 lærer du truckklassene <b>T1</b> (palletruck og plukktruck med lav løftehøyde), <b>T2</b> (skyvemasttruck og støttebeinstruck) og <b>T4</b> (motvektstruck).',
-      'Før du kan kjøre truck, må du ha <b>sikkerhetsopplæring</b>. For T1 kreves <b>dokumentert opplæring</b>. For T2 og T4 kreves <b>sertifisert opplæring</b> fra en sertifisert virksomhet, med teori, praksis og prøver. Du får et <b>kompetansebevis</b> som viser hvilke klasser du kan kjøre.',
+      'I Vg2 lærer du truckklassene <b>T1</b> (lavtløftende palletruck med permanent førerplattform), <b>T2</b> (skyvemasttruck og støttebeinstruck) og <b>T4</b> (motvektstruck).',
+      'Før du kan kjøre truck, må du ha <b>sikkerhetsopplæring</b>. Truck med <b>permanent førerplass</b> (fast sete eller fast ståplattform) krever <b>sertifisert opplæring</b> fra en sertifisert virksomhet, med teori, praksis og prøver – det gjelder T1, T2 og T4. Truck <b>uten</b> permanent førerplass, for eksempel en palletruck du går bak, krever <b>dokumentert opplæring</b>. Du får et <b>kompetansebevis</b> som viser hvilke klasser du kan kjøre.',
       'I tillegg skal du ha <b>utstyrsspesifikk opplæring</b> på den trucken du faktisk skal bruke.',
       '<b>Arbeidsgiveren</b> skal sjekke at du har gyldig opplæring for den trucken du skal bruke, og bør ha et register over dette.',
       'I tillegg skal du få <b>intern opplæring</b> på arbeidsplassen: bedriftens prosedyrer, trafikkregler og farene på akkurat det stedet.',
       'Arbeidsgiveren skal <b>dokumentere</b> når du fikk intern opplæring, og når det er kontrollert at du følger reglene.',
       'Kjører du truck ut på et område der alle kan ferdes, gjelder <b>vanlige trafikkregler</b>.'
     ],
-    ekstra: TRUCK,
-    ndla: [N.klasser, N.t1t8, N.tillegg, N.atTruck],
+    ekstra: T1PANEL + TRUCK,
+    ndla: [N.klasser, N.t1t8, N.tillegg, N.atTruck, N.atKlasser],
     arbeidsbok: 'Flervalgsoppgavene i kapittel 9',
     aktiviteter: [
       { type:'voks', id:'t1-voks', tittel:'Beviset er starten', tekst:['Truckbeviset viser at du har lært det grunnleggende.','Men hvert lager er forskjellig: andre trucker, andre gulv, andre farer.','Den gode truckføreren spør om de lokale reglene første dag – og fortsetter å lære.'], sporsmal:['Hva vil du spørre om første dag på et nytt lager?','Hvordan kan du vise at du tar sikkerhet på alvor?'], handling:'Finn ut hvilke truckklasser som brukes på skolen eller i praksisbedriften din.' },
       { type:'flash', id:'t1-flash', tittel:'Begrepskort: klasser og opplæring', kort:[
-        ['T1','Palletruck og plukktruck med lav løftehøyde.'],
+        ['T1','Lavtløftende palletruck med permanent førerplattform.'],
+        ['Permanent førerplass','Fast sete eller fast ståplattform. Avgjør om du trenger sertifisert opplæring. En nedfellbar plattform teller ikke.'],
+        ['Dokumentert opplæring','Opplæring fra arbeidsgiveren som skrives ned. Kreves for truck uten permanent førerplass.'],
         ['T2','Skyvemasttruck og støttebeinstruck.'],
         ['T4','Motvektstruck.'],
-        ['Sertifisert opplæring','Sikkerhetsopplæring fra en sertifisert virksomhet, med teori, praksis og prøver. Kreves for blant annet T2 og T4.'],
+        ['Sertifisert opplæring','Sikkerhetsopplæring fra en sertifisert virksomhet, med teori, praksis og prøver. Kreves for truck med permanent førerplass (T1–T5).'],
         ['Utstyrsspesifikk opplæring','Opplæring på akkurat den trucken du skal bruke.'],
         ['Kompetansebevis','Bevis på hvilke truckklasser du har opplæring i.'],
         ['Intern opplæring','Opplæring i bedriftens egne rutiner og farer.'],
@@ -120,7 +131,7 @@ TLL.registrer({
       { type:'quiz', id:'t1-q1', nivaa:1, tittel:'Klasser og opplæring', sp:[
         { q:'Hvilken klasse er en motvektstruck?', a:['T4','T1','T2','T8'], r:0, f:'Motvekt bak, gafler foran.' },
         { q:'Hvilken klasse er en skyvemasttruck?', a:['T2','T1','T4','T5'], r:0, f:'Masten kan skyves fram og tilbake.' },
-        { q:'Hvilken klasse er en palletruck med lav løftehøyde?', a:['T1','T2','T4','T6'], r:0, f:'For flytting av paller på gulvet.' },
+        { q:'Hvilken klasse er en lavtløftende palletruck med permanent førerplattform?', a:['T1','T2','T4','T6'], r:0, f:'For flytting av paller nær gulvet.' },
         { q:'Hva får du etter bestått sikkerhetsopplæring?', a:['Et kompetansebevis','Et førerkort for bil','En lønnsøkning','Ingenting'], r:0, f:'Det viser hvilke klasser du kan kjøre.' },
         { q:'Hvem skal sjekke at du har gyldig opplæring?', a:['Arbeidsgiveren','Kunden','Politiet','Ingen'], r:0, f:'Arbeidsgiveren har ansvaret.' },
         { q:'Hva er intern opplæring?', a:['Opplæring i bedriftens egne rutiner og farer','Opplæring på skolen','Kjøreopplæring for bil','Et nettkurs i engelsk'], r:0, f:'Den kommer i tillegg til beviset.' }
@@ -129,7 +140,14 @@ TLL.registrer({
         ['Flytte paller fra rampe til plukkområdet på gulvnivå','T1 palletruck'],
         ['Sette paller i øverste hylle i en smal reolgang','T2 skyvemasttruck'],
         ['Laste en lastebil fra bakken utendørs','T4 motvektstruck'],
-        ['Plukke ordrer på gulvnivå med lav løftehøyde','T1 plukktruck']
+        ['Kjøre paller langt på gulvnivå, stående på en fast plattform','T1 palletruck med førerplattform']
+      ]},
+      { type:'tf', id:'t1-tf', nivaa:2, tittel:'Sant eller usant: hvilken opplæring?', ps:[
+        ['Det er om trucken har permanent førerplass, som avgjør om du trenger sertifisert opplæring.', true, 'Forskriften bruker begrepet permanent førerplass, ikke klassenavnene.'],
+        ['T1 krever alltid bare dokumentert opplæring.', false, 'T1 i sertifiseringsordningen er palletruck med permanent førerplattform. Den krever sertifisert opplæring.'],
+        ['En palletruck med nedfellbar ståplattform regnes som truck med permanent førerplass.', false, 'Arbeidstilsynet sier at en nedfellbar plattform ikke er permanent førerplass. Da holder dokumentert opplæring.'],
+        ['En elektrisk palletruck du går bak (ledetruck), krever dokumentert opplæring.', true, 'Arbeidsgiveren gir og skriver ned opplæringen etter en risikovurdering.'],
+        ['Med kompetansebevis trenger du ingen mer opplæring på en ny truck.', false, 'Du skal alltid ha utstyrsspesifikk opplæring på den trucken du skal bruke.']
       ]},
       { type:'quiz', id:'t1-q2', nivaa:2, tittel:'Opplæring i praksis', sp:[
         { q:'Du har T1 og T2. Sjefen ber deg laste en bil med motvektstrucken. Hva sier du?', a:['At du ikke har opplæring i T4 og ikke kan kjøre den','At det går fint','At du kjører forsiktig','Ingenting'], r:0, f:'Du skal bare kjøre klasser du har opplæring i.' },

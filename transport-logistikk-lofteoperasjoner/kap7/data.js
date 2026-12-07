@@ -325,7 +325,7 @@ TLL.registrer({
       '<b>Forlat aldri en bakløfter i hevet stilling.</b> Folk kan gå inn i den og skade seg.',
       'Bakløfteren skal vedlikeholdes etter bedriftens kontrollskjema og instruksjonsboka, og kontrollene skal kunne dokumenteres.',
       '<b>Krokløfter</b> brukes til å kroke på og av konteinere, flak og dumperkasser. Følg bedriftens prosedyre – finnes den ikke, be om den.',
-      '<b>Lastebilkran</b> og andre kraner krever egen <b>dokumentert sikkerhetsopplæring</b>. Det samme gjelder truck.'
+      '<b>Lastebilkran</b> og andre kraner krever <b>sertifisert sikkerhetsopplæring</b> og kompetansebevis. Det samme gjelder truck med permanent førerplass.'
     ],
     ekstra: KRO,
     ndla: [N.jekk, N.baklofter, N.bakOppg, N.krokPaa, N.krokTest, N.kranbil],
