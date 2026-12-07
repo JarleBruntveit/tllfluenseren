@@ -96,6 +96,7 @@ TLL.registrer({
   ressursomrade: 'bransjelaere',
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Øvelsesbanken oppdages automatisk. */
   fastePoster: {
+    spill: '/spill/kjapt/?k=bl-kap9',
     begreper: '/transport-logistikk-lofteoperasjoner/ordbok/?kap=bl:9'
   },
   exitTicket: [

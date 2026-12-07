@@ -99,6 +99,7 @@ TLL.registrer({
   /* Faste poster (se transport-logistikk-lofteoperasjoner/felles/README.md):
      lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer. */
   fastePoster: {
+    spill: '/spill/kjapt/?k=bl-kap10',
     begreper: '/transport-logistikk-lofteoperasjoner/ordbok/?kap=bl:10',
     ovelsesbank: false
   },

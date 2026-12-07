@@ -96,7 +96,7 @@ TLL.registrer({
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer.
      Øvelsesbank: «Kommer» – praktiske førstehjelpsøvelser med instruktør kan legges inn senere. */
-  fastePoster: {},
+  fastePoster: { spill: '/spill/kjapt/?k=kap8',},
   exitTicket: [
     'Du kommer først til en trafikkulykke. Hva gjør du de tre første minuttene? Nevn stegene i rekkefølge.',
     'En person er bevisstløs og puster ikke normalt. Forklar hvordan du gjør HLR.',

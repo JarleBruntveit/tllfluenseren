@@ -106,6 +106,7 @@ TLL.registrer({
   ressursomrade: 'bransjelaere',
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer. */
   fastePoster: {
+    spill: '/spill/kjapt/?k=bl-kap6',
     begreper: '/transport-logistikk-lofteoperasjoner/ordbok/?kap=bl:6',
     ovelsesbank: false
   },

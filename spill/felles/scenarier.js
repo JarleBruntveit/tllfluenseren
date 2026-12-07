@@ -41,13 +41,13 @@
     refleksjon: 'Hvilket av avvikene ville du rettet først, og hvorfor? Hvilket av de åtte trinnene i HMS-arbeidet hadde bedriften sviktet på?',
     pool: [
       {
-        tittel: 'Truckfører uten dokumentert opplæring',
-        funn: 'En sommervikar kjørte motvektstruck i høylageret. Bedriften kunne ikke vise dokumentasjon på at han hadde fått sikkerhetsopplæring.',
+        tittel: 'Truckfører uten truckførerbevis',
+        funn: 'En sommervikar kjørte motvektstruck i høylageret. Bedriften kunne ikke vise truckførerbevis (sertifisert sikkerhetsopplæring) eller opplæring på denne trucken.',
         steg: [
           risiko('hoy', 'Ukyndig kjøring i høylager kan gi klemskader, velt og fallende last. Konsekvensen er alvorlig, og sannsynligheten er reell.'),
           { type: 'valg', kort: 'Tiltak', sporsmal: 'Velg strakstiltak', omrade: 'tiltak', alternativer: [
-            { t: 'Vikaren slutter å kjøre truck nå. Han får dokumentert sikkerhetsopplæring og instruksjon på denne trucken før han kjører igjen.', s: 3, kost: 12000, fb: 'Riktig rekkefølge: fjern faren først, så dokumentert opplæring.' },
-            { t: 'Han fortsetter, men en erfaren kollega følger med de første ukene.', s: 1, kost: 0, fb: 'Å følge med er bra, men erstatter ikke dokumentert opplæring. Faren er der fortsatt.' },
+            { t: 'Vikaren slutter å kjøre truck nå. Han kjører ikke igjen før han har truckførerbevis for motvektstruck og opplæring på denne trucken.', s: 3, kost: 12000, fb: 'Riktig rekkefølge: fjern faren først. Motvektstruck har permanent førerplass og krever sertifisert opplæring.' },
+            { t: 'Han fortsetter, men en erfaren kollega følger med de første ukene.', s: 1, kost: 0, fb: 'Å følge med er bra, men erstatter ikke truckførerbeviset. Faren er der fortsatt.' },
             { t: 'Hele lageret sendes på nytt truckkurs neste måned.', s: 1, kost: 38000, fb: 'Dyrt og treffer feil. Problemet er én person nå – og han kjører fortsatt i mellomtiden.' }] },
           { type: 'dialog', kort: 'Samtale', hvem: 'Revisor', sier: '«Hvordan sikrer dere at dette ikke skjer med neste vikar?»', omrade: 'kommunikasjon', alternativer: [
             { t: 'Vi lager en rutine: ingen får bruke truck før opplæringsbeviset er registrert i opplæringsoversikten vår.', s: 3, fb: 'Konkret, systematisk og mulig å kontrollere – det revisor ser etter.' },
@@ -458,7 +458,7 @@
         steg: [
           { type: 'valg', kort: 'Nå', sporsmal: 'Hva gjør du?', omrade: 'handling', alternativer: [
             { t: 'Sier nei og tilbyr å flytte pallen for henne.', s: 3, fb: 'Trygt og hjelpsomt.' },
-            { t: 'Lar henne prøve mens du ser på.', s: 0, fb: 'Uten dokumentert opplæring skal hun ikke kjøre truck.' },
+            { t: 'Lar henne prøve mens du ser på.', s: 0, fb: 'Uten truckopplæring skal hun ikke kjøre truck – heller ikke en kort tur.' },
             { t: 'Sier at hun får spørre sjefen.', s: 1, fb: 'Svaret blir det samme. Hjelp henne heller.' }] },
           { type: 'valg', kort: 'Melding', sporsmal: 'Bør noe følges opp?', omrade: 'melding', alternativer: [
             { t: 'Ja – foreslå at trucknøklene oppbevares slik at bare de med opplæring får tilgang.', s: 3, fb: 'Et tiltak som fjerner risikoen for alle.' },

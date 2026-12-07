@@ -344,7 +344,7 @@ TLL.registrer({
   ],
   /* Faste poster (se felles/README.md): lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer» */
   fastePoster: {
-    spill: '/spill/minispill/?s=lastsikring'
+    spill: '/spill/kjapt/?k=kap5'
     // avatarvideo: kommer
   },
   exitTicket: [

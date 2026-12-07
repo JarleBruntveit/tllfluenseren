@@ -91,7 +91,7 @@ TLL.registrer({
   visKapittelkilder: true,
   filmLenker: [],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». */
-  fastePoster: {},
+  fastePoster: { spill: '/spill/kjapt/?k=kap4',},
   exitTicket: [
     'Nevn tre ting emballasjen skal beskytte godset mot.',
     'Hva er forskjellen på F-pak, D-pak og T-pak?',
