@@ -9,5 +9,8 @@ TLL.KAPITLER = [
   { id: 'bl-kap3', nr: 3, tittel: 'Bærekraftig utvikling, miljøvennlig drift og grønn logistikk', sti: 'kap3/' },
   { id: 'bl-kap5', nr: 5, tittel: 'Kosthold, fysisk helse og livsstilssykdommer', sti: 'kap5/' },
   { id: 'bl-kap6', nr: 6, tittel: 'Transport- og logistikkbransjens grunnelementer', sti: 'kap6/' },
+  { id: 'bl-kap7', nr: 7, tittel: 'Prosedyrer ved internasjonale transportoppdrag', sti: 'kap7/' },
+  { id: 'bl-kap8', nr: 8, tittel: 'Verdikjeder fra produksjon til sluttbruker – og gjenvinning', sti: 'kap8/' },
+  { id: 'bl-kap9', nr: 9, tittel: 'Økonomiske kalkyler og prisberegning', sti: 'kap9/' },
   { id: 'bl-kap10', nr: 10, tittel: 'Et likeverdig og inkluderende yrkesfellesskap', sti: 'kap10/' }
 ];
