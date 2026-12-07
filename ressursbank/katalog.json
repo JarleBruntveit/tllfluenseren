@@ -76,6 +76,42 @@
       "url": "/transport-logistikk-lofteoperasjoner/kap1/#/t8"
     },
     {
+      "id": "kap2-t1",
+      "title": "Ulike oppdrag og regelverk",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t1"
+    },
+    {
+      "id": "kap2-t2",
+      "title": "Kjøretøy, vekt og veg",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t2"
+    },
+    {
+      "id": "kap2-t3",
+      "title": "Kjøre- og hviletid",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t3"
+    },
+    {
+      "id": "kap2-t4",
+      "title": "Fartsskriver, sjåførkort og arbeidstid",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t4"
+    },
+    {
+      "id": "kap2-t5",
+      "title": "Nasjonal person- og godstransport",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t5"
+    },
+    {
+      "id": "kap2-t6",
+      "title": "Avslutte og dokumentere oppdraget",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap2/#/t6"
+    },
+    {
       "id": "kap3-t1",
       "title": "Hva er service?",
       "area": "tll",
@@ -110,6 +146,42 @@
       "title": "Leveringsservice og perfekt ordre",
       "area": "tll",
       "url": "/transport-logistikk-lofteoperasjoner/kap3/#/t6"
+    },
+    {
+      "id": "kap4-t1",
+      "title": "Hvorfor emballerer vi?",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t1"
+    },
+    {
+      "id": "kap4-t2",
+      "title": "Emballasjenivåer og moduler",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t2"
+    },
+    {
+      "id": "kap4-t3",
+      "title": "Beskytt godset",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t3"
+    },
+    {
+      "id": "kap4-t4",
+      "title": "Lastbærere og ombruksemballasje",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t4"
+    },
+    {
+      "id": "kap4-t5",
+      "title": "Merking av varer",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t5"
+    },
+    {
+      "id": "kap4-t6",
+      "title": "Merking for transport og kildesortering",
+      "area": "tll",
+      "url": "/transport-logistikk-lofteoperasjoner/kap4/#/t6"
     },
     {
       "id": "kap5-t1",
