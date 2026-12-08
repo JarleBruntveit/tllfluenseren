@@ -524,6 +524,6 @@
 
   /* Lenke videre til kapitlets spillside */
   [['gronn-bedrift', 3], ['sjaforens-helse', 5], ['trafikksikkerhet', 6], ['over-grensen', 7], ['returlogistikk', 8], ['forste-jobb', 10]].forEach(([id, n]) => {
-    S[id].videre = { tekst: `Vil du øve mer? Bransjelære kapittel ${n} har også kjappe spill som memory, lynrunde og sorteringsbånd.`, url: `/spill/kjapt/?k=bl-kap${n}`, knapp: `Til spillene i kapittel ${n} →` };
+    S[id].videre = { tekst: `Vil du øve mer? Bransjelære kapittel ${n} har også kjappe spill som vendespill, lynrunde og sorteringsbånd.`, url: `/spill/kjapt/?k=bl-kap${n}`, knapp: `Til spillene i kapittel ${n} →` };
   });
 })();

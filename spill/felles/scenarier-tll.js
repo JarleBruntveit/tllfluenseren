@@ -498,6 +498,6 @@
   };
   /* Lenke videre til kapitlets spillside */
   [['disponenten', 'kap2', 2], ['pakkeriet', 'kap4', 4], ['lofteoperasjonen', 'kap6', 6], ['verkstedet', 'kap7', 7], ['forstehjelp', 'kap8', 8]].forEach(([id, k, n]) => {
-    S[id].videre = { tekst: `Vil du øve mer? Kapittel ${n} har også kjappe spill som memory, lynrunde og sorteringsbånd.`, url: `/spill/kjapt/?k=${k}`, knapp: `Til spillene i kapittel ${n} →` };
+    S[id].videre = { tekst: `Vil du øve mer? Kapittel ${n} har også kjappe spill som vendespill, lynrunde og sorteringsbånd.`, url: `/spill/kjapt/?k=${k}`, knapp: `Til spillene i kapittel ${n} →` };
   });
 })();

@@ -27,7 +27,7 @@
   if (window.KJAPT_CASE) Object.assign(CASE, window.KJAPT_CASE.kart || {}), Object.assign(CASENAVN, window.KJAPT_CASE.navn || {});
 
   const SPILL = {
-    memory: { navn: 'Begrepsmemory', ikon: '🃏', tid: '3–5 min', kort: 'Finn parene: begrep og forklaring. Klarer du det på få trekk?' },
+    memory: { navn: 'Vendespillet', ikon: '🃏', tid: '3–5 min', kort: 'Snu kortene og finn parene: begrep og forklaring, eller oppgave og svar. Klarer du det på få trekk?' },
     jakt: { navn: 'Begrepsjakten', ikon: '🎯', tid: '2–4 min', kort: 'Les forklaringen og finn riktig begrep før tiden renner ut.' },
     lyn: { navn: 'Lynrunden', ikon: '⚡', tid: '1–2 min', kort: 'Svar på så mange spørsmål du klarer på 60 sekunder. Riktige svar på rad gir bonus.' },
     sorter: { navn: 'Sorteringsbåndet', ikon: '📦', tid: '3–5 min', kort: 'Kortene kommer på båndet. Sorter dem i riktig kasse før tiden går ut. Tre liv.' },
@@ -66,7 +66,7 @@
       t.aktiviteter.forEach(a => {
         const n = a.nivaa || 0;
         if (a.type === 'flash') a.kort.forEach(([o, f]) => d.par.push({ o, f, kilde: 'begrep', tema: t.lok }));
-        if (a.type === 'match') a.par.forEach(([o, f]) => d.par.push({ o, f, kilde: 'kobling', tema: t.lok }));
+        if (a.type === 'match') a.par.forEach(([o, f]) => d.par.push({ o, f, kilde: 'kobling', tema: t.lok, ctx: a.tittel }));
         if (a.type === 'quiz') a.sp.forEach(q => d.sp.push({ q: q.q, a: q.a, r: q.r, f: q.f, n, tema: t.lok }));
         if (a.type === 'tf') a.ps.forEach(([p, v, f]) => d.sp.push({ q: p, a: ['Sant', 'Usant'], r: v ? 0 : 1, f, n, tema: t.lok, tf: true }));
         if (a.type === 'sort' && a.items.length >= 3) d.sort.push({ tittel: a.tittel, kat: a.kat, items: a.items });
@@ -105,7 +105,7 @@
       <h3>${esc(k.navn)}</h3><span class="sp-go">Velg spill →</span></a>`).join('');
     app.innerHTML = `<p><a href="/spill/">← Spill</a></p><div class="kicker">Kjappe spill og klassekamp</div>
       <h1>Spill til hvert kapittel</h1>
-      <p class="sp-lead">Korte spill på 1–5 minutter som bruker fagstoffet i kapitlet: memory, begrepsjakt, lynrunde, sorteringsbånd og rekkefølge-sprint. Læreren kan starte <b>klassekamp</b> på storskjerm.</p>
+      <p class="sp-lead">Korte spill på 1–5 minutter som bruker fagstoffet i kapitlet: vendespill, begrepsjakt, lynrunde, sorteringsbånd og rekkefølge-sprint. Læreren kan starte <b>klassekamp</b> på storskjerm.</p>
       <h2 class="kj-h">Transport, logistikk og løfteoperasjoner</h2><div class="sp-grid">${gruppe('TLL')}</div>
       <h2 class="kj-h">Bransjelære</h2><div class="sp-grid">${gruppe('BL')}</div>`;
   }
@@ -136,9 +136,9 @@
     return v == null ? '' : `<span class="sp-chip">Rekord: ${v} ${keys[1]}</span>`;
   }
 
-  /* ---------- 1 Begrepsmemory ---------- */
+  /* ---------- 1 Vendespillet ---------- */
   function memory(k, d) {
-    app.innerHTML = `${topp(k, SPILL.memory.navn)}<h1>${SPILL.memory.ikon} Begrepsmemory</h1><p class="sp-lead">Snu to kort. Er det et begrep og forklaringen som hører sammen, får du beholde dem.</p>
+    app.innerHTML = `${topp(k, SPILL.memory.navn)}<h1>${SPILL.memory.ikon} Vendespillet</h1><p class="sp-lead">Snu to kort. Hører de sammen, får du beholde dem. De fleste parene er et begrep og forklaringen. Noen er en oppgave og svaret – da står oppgaven med liten skrift øverst på begge kortene.</p>
       <div class="sp-panel"><h2>Velg størrelse</h2><div class="sp-row">
       <button class="sp-btn" data-n="6">Lett – 6 par</button><button class="sp-btn ghost" data-n="8">Vanskelig – 8 par</button></div></div>`;
     app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => runde(+b.dataset.n));
@@ -146,16 +146,16 @@
       stopp();
       const sett = new Set(); const par = [];
       for (const p of stokk(d.par)) { const nk = p.o.toLowerCase(); if (!sett.has(nk)) { sett.add(nk); par.push(p); } if (par.length === n) break; }
-      const kort = stokk(par.flatMap((p, i) => [{ i, t: p.o, s: 'o' }, { i, t: p.f, s: 'f' }]));
+      const kort = stokk(par.flatMap((p, i) => [{ i, t: p.o, s: 'o', ctx: p.ctx }, { i, t: p.f, s: 'f', ctx: p.ctx }]));
       let snudd = [], funnet = 0, trekk = 0, laast = false; const start = Date.now();
       app.innerHTML = `${topp(k, SPILL.memory.navn)}${hud([['kj-trekk', 'Trekk: 0'], ['kj-funnet', `Par: 0/${n}`]])}
-        <div class="kj-mem" style="--kol:${n === 8 ? 4 : 3}">${kort.map((c, j) => `<button class="kj-kort" data-j="${j}" aria-label="Skjult kort ${j + 1}"><span class="kj-bak" aria-hidden="true">?</span><span class="kj-fram ${c.s}">${ren(c.t)}</span></button>`).join('')}</div>
+        <div class="kj-mem" style="--kol:${n === 8 ? 4 : 3}">${kort.map((c, j) => `<button class="kj-kort" data-j="${j}" aria-label="Skjult kort ${j + 1}"><span class="kj-bak" aria-hidden="true">?</span><span class="kj-fram ${c.s}">${c.ctx ? `<span class="kj-ctx">${ren(c.ctx)}</span>` : ''}${ren(c.t)}</span></button>`).join('')}</div>
         <p class="sp-small" id="kj-status" aria-live="polite"></p>`;
       const knapper = [...app.querySelectorAll('.kj-kort')];
       knapper.forEach(b => b.onclick = () => {
         const j = +b.dataset.j; const c = kort[j];
         if (laast || b.classList.contains('vist') || b.classList.contains('ok')) return;
-        b.classList.add('vist'); b.setAttribute('aria-label', (c.s === 'o' ? 'Begrep: ' : 'Forklaring: ') + c.t.replace(/<[^>]*>/g, ''));
+        b.classList.add('vist'); b.setAttribute('aria-label', (c.ctx ? c.ctx + ': ' : c.s === 'o' ? 'Begrep: ' : 'Forklaring: ') + c.t.replace(/<[^>]*>/g, ''));
         snudd.push(j);
         if (snudd.length < 2) return;
         trekk++; app.querySelector('#kj-trekk').textContent = `Trekk: ${trekk}`;
@@ -168,7 +168,7 @@
             const sek = Math.round((Date.now() - start) / 1000); const r = rekord(k, 'memory', n, trekk, true);
             slutt(k, 'memory', `<h2>Alle par funnet! 🎉</h2><p class="kj-stor">${trekk} trekk · ${sek} sekunder</p>
               <p>${r.ny ? (r.gml == null ? 'Første rekord er satt.' : `Ny rekord! Forrige var ${r.gml} trekk.`) : `Rekorden din er ${r.gml} trekk.`} Det minste mulige er ${n} trekk.</p>
-              <h3>Parene du fant</h3><ul class="kj-liste">${par.map(p => `<li><b>${ren(p.o)}</b> – ${ren(p.f)}</li>`).join('')}</ul>`, () => runde(n));
+              <h3>Parene du fant</h3><ul class="kj-liste">${par.map(p => `<li>${p.ctx ? `<span class="sp-small">${ren(p.ctx)}:</span> ` : ''}<b>${ren(p.o)}</b> – ${ren(p.f)}</li>`).join('')}</ul>`, () => runde(n));
           });
         } else {
           laast = true; app.querySelector('#kj-status').textContent = 'Ikke et par. Prøv igjen.';
