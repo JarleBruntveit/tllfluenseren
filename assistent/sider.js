@@ -10,6 +10,15 @@
    ===================================================================== */
 window.TLLASSIST = window.TLLASSIST || {};
 TLLASSIST.SIDER = [
+  { tittel: 'Hjelp – slik bruker du siden', url: '/hjelp/', omr: 'alle',
+    om: 'Korte guider med skjermbilder som viser hvordan TLLfluenseren er bygd opp.',
+    sok: 'hjelp, hvordan, bruke siden, guide, veiledning, komme i gang, finner ikke, forstår ikke, video' },
+  { tittel: 'Hjelp: Slik bruker du et kapittel', url: '/hjelp/kapittel/', omr: 'alle',
+    om: 'Steg for steg: start, temaer, nivå, Lær–Øv–Tenk–Voks, kapittelprøve og levering i Teams.',
+    sok: 'kapittel, start, fortsett, nivå, Lær, Øv, Tenk, Voks, levere, fremdrift, fremdriftsrapport, Teams, rapport, PDF' },
+  { tittel: 'Hjelp: Hvor lagres svarene mine?', url: '/hjelp/lagring/', omr: 'alle',
+    om: 'Svarene lagres bare på PC-en din. Slik velger du egen eller lånt PC, og slik sletter du alt.',
+    sok: 'lagring, lagre, lagret, svarene mine, borte, forsvant, slette, slett alt, lånt PC, delt PC, egen PC, personvern' },
   { tittel: 'Truck – oversikt', url: '/truck/', omr: 'truck',
     om: 'Alt om truck samlet: opplæring, teoriprøve, praktiske øvelser og egenvurdering.',
     sok: 'truck, gaffeltruck, truckførerbevis, truckkort, motvektstruck, skyvemasttruck' },
