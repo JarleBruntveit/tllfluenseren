@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/styles.css">
+<title>ADR – undervisningsopplegg | TLLfluenseren</title>
+<meta name="robots" content="noindex">
+<style>
+main{max-width:980px;margin:0 auto;padding:0 0 60px}
+p,li{line-height:1.6}
+.tp h2{font-size:clamp(24px,3vw,32px);margin:42px 0 10px}
+.tp h3{font-size:20px;margin:24px 0 8px}
+.tp p,.tp li{color:#d1dfe2}
+.tp a{color:var(--teacher-accent)}
+.tp table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:15.5px}
+.tp th,.tp td{border:1px solid #547b87;padding:8px 10px;text-align:left;vertical-align:top;color:#e4eff0}
+.tp th{background:#244b58}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.toc a{border:1px solid #547b87;border-radius:999px;padding:6px 12px;color:var(--teacher-accent);text-decoration:none;font-weight:750;font-size:14px}
+.toc a:hover{background:#244b58}
+.toc a:focus-visible,.tp a:focus-visible,.tp button:focus-visible,.tp summary:focus-visible{outline:3px solid #a5f0df;outline-offset:2px}
+.lock{border:1px solid #8dc9c6;border-radius:16px;background:#1c3c48;padding:20px 22px;margin:20px 0}
+.lock h2{margin:0 0 8px;font-size:22px}
+.lock input{display:block;width:100%;max-width:380px;padding:12px;border:1px solid #547b87;border-radius:8px;background:#0f2630;color:#f1f7f7;margin:10px 0;font:inherit}
+.lock button,.tbtn{display:inline-block;padding:10px 18px;background:#14889b;color:#fff;border:0;border-radius:8px;font:inherit;font-weight:750;cursor:pointer;text-decoration:none}
+.lock button:disabled{opacity:.6;cursor:wait}
+.lock .err{color:#ffb4a8;min-height:1.4em;margin:6px 0 0}
+.lock .ok{color:#a5f0df;font-weight:800}
+.filer{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.filer a{display:inline-block;padding:9px 14px;border:2px solid #8dc9c6;border-radius:10px;color:#f1f7f7 !important;text-decoration:none;font-weight:750}
+.filer a:hover{background:#244b58}
+.okt{border:1px solid #547b87;border-radius:14px;background:#1c3c48;padding:14px 18px;margin:12px 0;scroll-margin-top:16px}
+.okt:target{border-color:#a5f0df;box-shadow:0 0 0 3px rgba(165,240,223,.35)}
+.okt h4{margin:0;font-size:18px}
+.okt h4 b{color:var(--teacher-accent);margin-right:8px}
+.oMeta{color:#bdd0d4;font-size:14px;margin:4px 0 8px}
+.niva{display:inline-block;min-width:92px;font-weight:800;color:#a5f0df}
+.elevlenker{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.elevlenker a{border:1px solid #8dc9c6;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:750;font-size:14px}
+.elevlenker a:hover{background:#244b58}
+.okt details{margin-top:10px}
+.okt summary{cursor:pointer;font-weight:800;color:#f1f7f7}
+.fasit{border-left:4px solid #a5f0df;background:#244b58;border-radius:8px;padding:10px 14px;margin-top:10px}
+.fasit h5{margin:8px 0 2px;font-size:14px;color:#a5f0df}
+.fasit p{color:#eef8f7;margin:2px 0 8px;white-space:pre-line}
+.locked{color:#9fb6bc;font-style:italic;font-size:14.5px;margin-top:8px}
+.merk{border:1px solid #f2a65a;border-radius:12px;padding:10px 14px;background:rgba(242,140,0,.08)}
+@media print{.noprint{display:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/assets/laererrom.css?v=4">
+<script src="data.js?v=1"></script>
+</head>
+<body class="teacher-area">
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<header class="teacher-header teacher-shell noprint"><a class="teacher-brand" href="/" aria-label="TLLfluenseren – gå til forsiden"><span class="brandmark">TLL</span><span>TLLfluenseren<small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><a class="teacher-back" href="/laererrom/">← Lærerrommet</a></header>
+<nav class="tll-site-nav tll-standalone-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/" aria-current="page">Lærerrom</a><a href="/om/">Om</a></nav>
+<main id="tll-main" tabindex="-1" class="teacher-shell tp">
+<div class="teacher-intro">
+  <div class="teacher-eyebrow">Bransjeteknikk · ADR – farlig gods</div>
+  <h1>ADR – undervisningsopplegg</h1>
+  <p>Komplett opplegg for grunnkurset, praktiske øvelser og spesialiseringene tank, klasse 1 og klasse 7. Hver økt har læringsmål, tidsplan, materiell og et transportoppdrag, og lenker til temaene elevene jobber med i <a href="/bransjeteknikk/adr/">ADR-kapitlet</a>. Bygger på ADR/RID 2025 og DSBs læreplan for ADR-kompetansebevis.</p>
+  <div class="toc noprint"><a href="#lock">Lærerversjon og fasit</a><a href="#rammer">Rammer</a><a href="#progresjon">Progresjon</a><a href="#okter">Øktplaner</a><a href="#lysark">Lysark til elevene</a><a href="#adr2027">ADR 2027</a><a href="#kilder">Kilder</a></div>
+</div>
+
+<section class="lock noprint" aria-labelledby="lock-h" id="lock">
+  <h2 id="lock-h">Lærerversjon, fasit og lærernotater</h2>
+  <div id="lockForm">
+    <p>Siden er åpen. Fasit, lærernotater og de komplette filene (Word-dokumentet og presentasjonene med lærernotater) er kryptert. Skriv inn ADR-lærerpassordet for å åpne dem. Passordet lagres ikke, og innholdet lukkes når du laster siden på nytt.</p>
+    <form id="unlock"><label for="pw"><b>ADR-lærerpassord</b></label><input id="pw" type="password" autocomplete="current-password" required><button id="unlockBtn" type="submit">Åpne lærerversjonen</button><p class="err" id="err" role="alert" aria-live="polite"></p></form>
+  </div>
+  <div id="unlocked" hidden>
+    <p class="ok">Lærerversjonen er åpen. Fasit og lærernotater vises under hver økt.</p>
+    <h3>Last ned komplette filer</h3>
+    <div class="filer" id="filer"></div>
+    <details><summary style="cursor:pointer;font-weight:800">Bytt passord</summary>
+      <p>Lager en ny versjon av filen <code>laererrom/adr-undervisningsopplegg/innhold.enc.json</code> med nytt passord. Last ned filen og send den til Claude, som legger den inn i repoet. Gamle versjoner av filen ligger fortsatt i historikken, låst med det gamle passordet.</p>
+      <form id="rekey"><label for="pw1"><b>Nytt passord</b> (minst 12 tegn)</label><input id="pw1" type="password" autocomplete="new-password" minlength="12" required><label for="pw2"><b>Gjenta nytt passord</b></label><input id="pw2" type="password" autocomplete="new-password" minlength="12" required><button id="rekeyBtn" type="submit">Last ned ny innhold.enc.json</button><p class="err" id="err2" role="alert" aria-live="polite"></p></form>
+    </details>
+  </div>
+</section>
+
+<section id="rammer" aria-labelledby="rammer-h">
+  <h2 id="rammer-h">Rammer fra regelverket</h2>
+  <p class="merk"><b>Læringsstøtte, ikke et godkjent kurs.</b> ADR-kursbevis kan bare gis av en kursarrangør som er godkjent av DSB. Kontroller rammene før hvert kurs.</p>
+  <table><thead><tr><th>Kurs</th><th>Minstetid teori (førstegang)</th><th>Praktiske øvelser</th><th>Teoriprøve hos Statens vegvesen</th></tr></thead><tbody>
+    <tr><td>Grunnkurs</td><td>18 timer</td><td>I tillegg: brannvern, førstehjelp og opptreden ved uhell</td><td>G-ADR: 135 min, 25 oppgaver, 5 feil tillatt</td></tr>
+    <tr><td>Tank</td><td>12 timer</td><td>I tillegg, etter antall deltakere</td><td>T-ADR: 75 min, 15 oppgaver, 3 feil</td></tr>
+    <tr><td>Klasse 1</td><td>8 timer</td><td>–</td><td>1-ADR: 75 min, 15 oppgaver, 3 feil</td></tr>
+    <tr><td>Klasse 7</td><td>8 timer</td><td>–</td><td>7-ADR: 75 min, 15 oppgaver, 3 feil</td></tr>
+  </tbody></table>
+  <ul>
+    <li>Bare tid med direkte og kontinuerlig veiledning teller som undervisningstid (læreplanen 1.3.3).</li>
+    <li>Mest tid skal brukes på mål på nivået <b>kunnskap</b>, mindre på kjennskap og orientering (læreplanen 1.3.5).</li>
+    <li>Teoriprøven må bestås innen ett år etter kurset. Kompetansebeviset gjelder i fem år.</li>
+    <li>Tillatt på prøven: ADR-boka med egne notater og fingermerking. Ikke tillatt: innlimte tabeller og fysiske endringer i boka.</li>
+  </ul>
+</section>
+
+<section id="progresjon" aria-labelledby="prog-h">
+  <h2 id="prog-h">Progresjon</h2>
+  <p>Fra å forstå (hva er farlig gods), via å kjenne igjen (merking og mengder) og å gjennomføre (lasting, utstyr, tunneler, sikring), til å handle (uhell og praktiske øvelser). Spesialiseringene er valgfrie og holdes atskilt fra grunnkurset.</p>
+  <div id="progTabeller"></div>
+</section>
+
+<section id="okter" aria-labelledby="okter-h">
+  <h2 id="okter-h">Øktplaner</h2>
+  <p>Hver økt lenker til temaene elevene skal jobbe med på nettsiden. Bruk temaet som forarbeid før økta eller som oppgaver etterpå.</p>
+  <div id="oktListe"></div>
+</section>
+
+<section id="lysark" aria-labelledby="lysark-h">
+  <h2 id="lysark-h">Lysark til elevene</h2>
+  <p>Elevversjonen av presentasjonene har ikke fasit eller lærernotater. Den ligger åpent og vises også under «Lysark» i ADR-kapitlene.</p>
+  <ul id="lysarkListe"></ul>
+</section>
+
+<section id="adr2027" aria-labelledby="adr2027-h">
+  <h2 id="adr2027-h">Før ADR 2027</h2>
+  <p>ADR 2027 gjelder fra 1. januar 2027. ADR 2025 kan brukes til og med 30. juni 2027. Punktene er meldt i fagpressen og må kontrolleres mot den norske utgaven fra DSB.</p>
+  <table><thead><tr><th>Område</th><th>Hva må sjekkes</th><th>Påvirker</th></tr></thead><tbody>
+    <tr><td>Skriftlige instruksjoner (5.4.3)</td><td>Ny tekst. Gammel versjon meldes å kunne brukes ut 2027</td><td>G4, G9, P3</td></tr>
+    <tr><td>Opplæring (8.2.2, 1.3)</td><td>Nettbasert opplæring uttrykkelig tillatt. Praktiske øvelser fortsatt fysiske</td><td>Gjennomføring</td></tr>
+    <tr><td>Batterier</td><td>Nye UN-nummer for batterier i lasteenheter og nye regler for skadde batterier</td><td>G3, G8</td></tr>
+    <tr><td>1.1.3.6.3</td><td>Lavere største mengde for noen giftige gasser i kategori 1</td><td>G5</td></tr>
+    <tr><td>Tabell A og tank</td><td>Nye og endrede rader. Nye regler for fiberarmerte tanker (6.9.3)</td><td>G2, T3</td></tr>
+    <tr><td>Henvisninger</td><td>Kontroller alle avsnittsnummer i lysark, fasit og oppgaver på nettsiden</td><td>Alt</td></tr>
+  </tbody></table>
+</section>
+
+<section id="kilder" aria-labelledby="kilder-h">
+  <h2 id="kilder-h">Kilder</h2>
+  <ul>
+    <li>Forskrift om landtransport av farlig gods med ADR/RID 2025 (DSB-utgaven).</li>
+    <li><a href="https://www.dsb.no/" target="_blank" rel="noopener">DSB</a>: Læreplan ADR-kompetansebevis med vedlegg 1 og 2, og Veiledning til godkjenningsordninger ADR/RID.</li>
+    <li><a href="https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/adr-teoriprove/" target="_blank" rel="noopener">Statens vegvesen: Teoriprøve ADR</a>.</li>
+    <li>Fagpresse om ADR 2027 (UNECE-dokument ECE/TRANS/WP.15/274).</li>
+  </ul>
+</section>
+</main>
+
+<script>
+(() => {
+  const D = window.ADR_OPPLEGG, NIV = { K: 'Kunnskap', Kj: 'Kjennskap', O: 'Orientering' };
+  const DECK = { G: ['01 ADR Grunnkurs 2025', '02 ADR Praktiske øvelser 2025'], T: ['03 ADR Tank 2025'], K1: ['04 ADR Klasse 1 2025'], K7: ['05 ADR Klasse 7 2025'] };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const t = n => String(n).replace('.', ',') + ' t';
+  let innhold = null;
+
+  document.getElementById('progTabeller').innerHTML = D.kurs.map(k => `<h3>${esc(k.navn)} <span style="color:#bdd0d4;font-weight:600">(${esc(k.minTimer)})</span></h3><table><thead><tr><th>Økt</th><th>Tema</th><th>Tid</th><th>Læreplan</th><th>Elevenes temaer på nettsiden</th></tr></thead><tbody>${k.okter.map(o => `<tr><td><a href="#okt-${o.id}"><b>${o.id}</b></a></td><td>${esc(o.tittel)}${o.praktisk ? ' (praktisk)' : ''}</td><td>${t(o.timer)}</td><td>${esc(o.lp || '1.3.4')}</td><td>${o.lenker.map(l => `<a href="${l.href}">${esc(l.tittel)}</a>`).join('<br>')}</td></tr>`).join('')}<tr><td colspan="2"><b>Sum teori</b></td><td><b>${t(k.okter.filter(o => !o.praktisk).reduce((a, o) => a + o.timer, 0))}</b></td><td colspan="2"></td></tr></tbody></table>`).join('');
+
+  document.getElementById('lysarkListe').innerHTML = D.kurs.flatMap(k => k.lysark.map(u => `<li><a href="${encodeURI(u)}" download>${esc(u.split('/').pop())}</a> – ${esc(k.navn)}</li>`)).join('');
+
+  const notater = id => {
+    if (!innhold) return '<p class="locked">Fasit og lærernotater er låst. Skriv inn ADR-lærerpassordet øverst på siden.</p>';
+    const n = innhold.fasit[id]; if (!n) return '';
+    return `<details${n.some(x => x.fasit) ? ' open' : ''}><summary>Lærernotater og fasit (${n.length})</summary><div class="fasit">${n.map(x => `<h5>${x.fasit ? 'Fasit – ' : ''}${esc(x.tittel)}</h5><p>${esc(x.tekst)}</p>`).join('')}</div></details>`;
+  };
+  const generelt = k => {
+    if (!innhold) return '';
+    const n = Object.keys(innhold.fasit).filter(key => DECK[k.id].some(d => key.startsWith(d + ' – '))).flatMap(key => innhold.fasit[key]);
+    return n.length ? `<details class="okt"><summary>Generelle lærernotater for ${esc(k.navn.toLowerCase())}</summary><div class="fasit">${n.map(x => `<h5>${esc(x.tittel)}</h5><p>${esc(x.tekst)}</p>`).join('')}</div></details>` : '';
+  };
+
+  function render() {
+    document.getElementById('oktListe').innerHTML = D.kurs.map(k => `<h3>${esc(k.navn)}</h3><p><a href="${k.kapittel}">Til elevenes kapittel →</a></p>${generelt(k)}` + k.okter.map(o => `<article class="okt" id="okt-${o.id}">
+      <h4><b>${o.id}</b>${esc(o.tittel)}</h4>
+      <div class="oMeta">${t(o.timer)}${o.lp ? ' · læreplan ' + esc(o.lp) : ''}${o.praktisk ? ' · praktisk øvelse' : ''}</div>
+      ${o.lenker.length ? `<div class="elevlenker" aria-label="Elevenes temaer">${o.lenker.map(l => `<a href="${l.href}">Elevene: ${esc(l.tittel)} →</a>`).join('')}</div>` : ''}
+      <p style="margin:10px 0 2px"><b>Etter økta skal eleven:</b></p>
+      <ul>${o.maal.map(m => `<li><span class="niva">${NIV[m[0]]}</span>${esc(m[1])}</li>`).join('')}</ul>
+      <table><thead><tr><th style="width:70px">Min</th><th>Aktivitet</th></tr></thead><tbody>${o.plan.map(p => `<tr><td>${p[0]}</td><td>${esc(p[1])}</td></tr>`).join('')}</tbody></table>
+      <p><b>Materiell:</b> ${esc(o.materiell.join('. '))}.</p>
+      <p><b>Transportoppdrag:</b> ${esc(o.oppdrag)}</p>
+      ${o.sjekk && o.sjekk.length ? `<p><b>Sjekk deg selv:</b> ${esc(o.sjekk.join(' '))}</p>` : ''}
+      ${notater(o.id)}
+    </article>`).join('')).join('');
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ block: 'start' }); }
+  }
+  render();
+
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  async function deriveKey(pw, salt, iterations, usage) {
+    const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, [usage]);
+  }
+
+  document.getElementById('unlock').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = document.getElementById('pw'), b = document.getElementById('unlockBtn'), err = document.getElementById('err');
+    if (!window.crypto?.subtle) { err.textContent = 'Nettleseren kan ikke åpne innholdet her. Bruk en oppdatert nettleser og HTTPS.'; return; }
+    b.disabled = true; b.textContent = 'Åpner …'; err.textContent = '';
+    try {
+      const C = await (await fetch('innhold.enc.json', { cache: 'no-cache' })).json();
+      const key = await deriveKey(f.value, bytes(C.salt), C.iterations, 'decrypt'); f.value = '';
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(C.iv) }, key, bytes(C.data));
+      const obj = JSON.parse(new TextDecoder().decode(plain));
+      if (!obj || obj.type !== 'adr-laererinnhold') throw Error('Ugyldig innhold');
+      innhold = obj;
+      document.getElementById('filer').innerHTML = obj.filer.map((x, i) => {
+        const url = URL.createObjectURL(new Blob([bytes(x.data)], { type: x.type }));
+        return `<a href="${url}" download="${esc(x.navn)}">⬇ ${esc(x.navn)}</a>`;
+      }).join('');
+      document.getElementById('lockForm').hidden = true; document.getElementById('unlocked').hidden = false;
+      render();
+    } catch (x) { f.value = ''; b.disabled = false; b.textContent = 'Åpne lærerversjonen'; err.textContent = 'Feil passord, eller filen kunne ikke lastes. Prøv igjen.'; f.focus(); }
+  });
+
+  document.getElementById('rekey').addEventListener('submit', async e => {
+    e.preventDefault();
+    const p1 = document.getElementById('pw1'), p2 = document.getElementById('pw2'), err = document.getElementById('err2'), b = document.getElementById('rekeyBtn');
+    if (p1.value !== p2.value) { err.textContent = 'Passordene er ikke like.'; return; }
+    if (!innhold) { err.textContent = 'Lås opp først.'; return; }
+    b.disabled = true; err.textContent = 'Lager filen …';
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iterations = 600000;
+      const key = await deriveKey(p1.value, salt, iterations, 'encrypt'); p1.value = ''; p2.value = '';
+      const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(innhold))));
+      const txt = JSON.stringify({ version: 1, salt: b64(salt), iv: b64(iv), iterations, data: b64(data) });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = 'innhold.enc.json'; a.click();
+      err.textContent = 'Filen er lastet ned. Send den til Claude, som erstatter laererrom/adr-undervisningsopplegg/innhold.enc.json.';
+    } catch (x) { err.textContent = 'Klarte ikke å lage filen.'; }
+    b.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

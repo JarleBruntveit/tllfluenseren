@@ -27,7 +27,7 @@ TLL.registrer({
     { kode: 'TOL02-01 · KV426', tekst: 'gjøre rede for innholdet i forskrift om landtransport av farlig gods og bruke dette til å planlegge transport av farlig gods i ulike klasser' },
     { kode: 'TOL02-01 · KV426', tekst: 'gjøre rede for rutiner og konsekvenser knyttet til uhell ved håndtering av farlig gods' }
   ],
-  ressurser: { presentasjon: '', laerebok: 'ADR/RID 2025 – 1.7, 2.2.7, 5.1.5, 5.2.2 og 7.5.11', arbeidsbok: '', ndlaEmne: DSB_ADR, ndlaEmneTag: 'DSB', ndlaEmneNavn: 'ADR/RID 2025 hos DSB', ordliste: DSB_PLAN, ordlisteTag: 'DSB', ordlisteNavn: 'Læreplan ADR-kompetansebevis hos DSB' },
+  ressurser: { presentasjon: 'dokumenter/adr-klasse7-2025-lysark.pptx', laerebok: 'ADR/RID 2025 – 1.7, 2.2.7, 5.1.5, 5.2.2 og 7.5.11', arbeidsbok: '', ndlaEmne: DSB_ADR, ndlaEmneTag: 'DSB', ndlaEmneNavn: 'ADR/RID 2025 hos DSB', ordliste: DSB_PLAN, ordlisteTag: 'DSB', ordlisteNavn: 'Læreplan ADR-kompetansebevis hos DSB' },
   fastePoster: { avatarvideo: 'kommer', spill: 'kommer', ovelsesbank: false },
   exitTicket: ['Hva betyr tid, avstand og skjerming?', 'Hva forteller transportindeksen?', 'Hva har du lært i dag, og hva er du fortsatt usikker på?'],
   tilleggsdeler: {
