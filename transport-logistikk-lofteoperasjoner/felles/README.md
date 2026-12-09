@@ -43,7 +43,7 @@ Valgfrie felt i `data.js`:
 | --- | --- |
 | `kortnavn` | Brukes i brødsmulestien i stedet for «Kap 1» (f.eks. «Søknadsbrev»). |
 | `prove: false` | Skjuler kortet for kapittelprøve. |
-| `ressursomrade: false` | Skjuler TLL-blokken «Se og lær – flere kilder». |
+| `ressursomrade: false` | Skjuler blokken «Se og lær – flere kilder». Ellers viser kapittelsiden bare kilder som er knyttet til temaer i dette kapitlet (fra `ressursbank/katalog.json`), og blokken skjules når det ikke finnes noen. |
 | `fotnote` | Egen bunntekst (HTML). |
 | `kompetansemal` | Kan være en liste med flere mål. |
 | `ressurser.ndlaEmneNavn` | Lenketekst for NDLA-emnet. `arbeidsbok` kan utelates. |

@@ -52,9 +52,11 @@
       if (!node.isConnected) return;
       const topic = node.dataset.resourceTopic || '', area = node.dataset.resourceArea || '';
       const chapter = node.dataset.resourceChapter;
-      const resources = filter(data, {topic, area}).filter(r =>
-        !chapter || r.topics.some(id => id.startsWith(chapter + '-'))
-      );
+      // Kapittelnivå: bare temaer i akkurat dette kapitlet («adr-t1», ikke «adr-tank-t1»).
+      const iKapitlet = id => id.startsWith(chapter + '-') && !id.slice(chapter.length + 1).includes('-');
+      const resources = filter(data, {topic, area}).filter(r => !chapter || r.topics.some(iKapitlet));
+      // Ingen kilder: vis ingenting i stedet for en tom boks.
+      if (!resources.length) { node.innerHTML = ''; node.hidden = true; return; }
       const bankQuery = new URLSearchParams(topic ? {topic} : area ? {area} : {});
       node.innerHTML = `<h2>Se og lær – flere kilder</h2><p>Fordypning og alternative forklaringer til temaet.</p>${resources.length ? `<div class="rb-grid">${resources.map(r => card(r, data)).join('')}</div>` : '<p class="rb-empty">Ingen tilleggskilder er lagt til her ennå.</p>'}<a href="/ressursbank/${bankQuery.size ? '?' + bankQuery : ''}">Utforsk ressursbanken →</a>`;
     } catch { node.innerHTML = '<p>Tilleggskildene kunne ikke lastes. <a href="/ressursbank/">Prøv ressursbanken</a>.</p>'; }
