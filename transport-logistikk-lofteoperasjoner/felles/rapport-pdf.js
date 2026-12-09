@@ -82,7 +82,7 @@ export async function lagRapportPdf(rapport, TLL) {
   if (!kapitler.length && !rapport.prover.length) skriv('Ingen aktiviteter eller prøver er registrert ennå.');
   for (const [id, data] of kapitler) {
     const kapittel = TLL.kapitler[id];
-    const navn = kapittel ? 'Kapittel ' + kapittel.nr + ' · ' + kapittel.tittel : id;
+    const navn = kapittel ? (kapittel.kortnavn && !/^\d+$/.test(String(kapittel.nr)) ? kapittel.kortnavn : 'Kapittel ' + kapittel.nr) + ' · ' + kapittel.tittel : id;
     const temaer = kapittel?.temaer || [];
     const aktiviteter = new Map(temaer.flatMap(tema =>
       tema.aktiviteter.map(a => [a.id, tema.lok + ' · ' + a.tittel])

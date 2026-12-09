@@ -859,6 +859,7 @@ function bootKapittel(){
       ${store.lagringSett ? '' : `<div class="note fokus-lagring"><span aria-hidden="true">💾</span><span>Svarene dine – også det du skriver – lagres bare på denne PC-en, til du sletter dem selv. Når du er ferdig, leverer du <a href="#/rapport">fremdriftsrapport</a> i Teams. <a href="#/lagring">Les mer</a></span><button type="button" class="btn ghost" id="lagringOk">Skjønner</button></div>`}
       <div class="section-h"><h2>Alle temaer i kapitlet</h2><span class="muted small">Ta dem i rekkefølge</span></div>
       <ol class="fokus-liste">${vanlige.map(temarad).join('')}</ol>
+      ${tillegg}
       ${fastePoster}
       <div class="section-h"><h2>Når du er ferdig med temaene</h2></div>
       <div class="grid">${proveLever}</div>
@@ -887,6 +888,16 @@ function bootKapittel(){
       return `<section class="fposter" aria-labelledby="fp-h"><div class="section-h"><h2 id="fp-h">Alt i kapitlet</h2><span class="muted small">Grå = ikke klar</span></div>
         <ul class="fp-grid">${poster.map(post).join('')}</ul></section>`;
     })();
+    /* Valgfritt: K.tilleggsdeler = { overskrift, undertekst, tekst (HTML), kort: [{ merke, tittel, tekst, href, tag }] }
+       gir en egen seksjon med lenkekort under temalista, f.eks. valgfrie spesialiseringer (ADR) eller tilbake til grunnkurset. */
+    const TD = K.tilleggsdeler;
+    const tillegg = !(TD && TD.kort && TD.kort.length) ? '' : `<section class="tilleggsdeler" aria-labelledby="tillegg-h">
+      <div class="section-h"><h2 id="tillegg-h">${esc(TD.overskrift || 'Mer i dette emnet')}</h2>${TD.undertekst ? `<span class="muted small">${esc(TD.undertekst)}</span>` : ''}</div>
+      ${TD.tekst ? `<p class="muted" style="margin:-4px 0 12px">${TD.tekst}</p>` : ''}
+      <div class="grid">${TD.kort.map(k => `<a class="tcard" href="${esc(k.href)}">
+          <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">${esc(k.merke || '')}</span><span class="bars"></span></div>
+          <div class="body">${k.tag ? `<span class="ftag">${esc(k.tag)}</span>` : ''}<h3>${esc(k.tittel)}</h3><p>${esc(k.tekst || '')}</p></div>
+        </a>`).join('')}</div></section>`;
     const omKapitlet = !FOKUS ? '' : `
       <div class="section-h"><h2>Om kapitlet</h2></div>
       <div class="panel fokus-om"><p style="margin-top:0"><b>${/^\d+$/.test(String(K.nr)) ? 'Kapittel ' + K.nr + ': ' : ''}${esc(K.tittel)}</b></p>
@@ -911,7 +922,7 @@ function bootKapittel(){
         </a>
       </div>
 `) + `
-      ${FOKUS ? '' : fastePoster}
+      ${FOKUS ? '' : tillegg + fastePoster}
       ${K.visKapittelkilder || K.ressursomrade === false ? '' : `<section data-resource-area="${esc(K.ressursomrade || 'tll')}"></section>`}
       ${banker.length ? `<section aria-labelledby="ovelsesbank-heading">
         <div class="section-h"><h2 id="ovelsesbank-heading">Øvelsesbank</h2><span class="muted small">Jobb med disse gjennom hele skoleåret</span></div>
@@ -1229,7 +1240,7 @@ function provePool(kapIder, niva){
     const K = TLL.kapitler[id]; if (!K) return;
     K.temaer.forEach(t => t.aktiviteter.forEach(a => {
       if (niva && a.nivaa && a.nivaa !== niva) return;
-      const tag = { _kap: id, _tema: `Kap ${K.nr} · ${t.tittel}`, _temaId: t.id };
+      const tag = { _kap: id, _tema: `${K.kortnavn || 'Kap ' + K.nr} · ${t.tittel}`, _temaId: t.id };
       if (a.type === 'quiz') a.sp.forEach((q,i) => pool.push(Object.assign({ _id: `${a.id}#${i}` }, tag, q)));
       if (a.type === 'bank') a.oppg.forEach((o,i) => { if (o.k === 'mc') pool.push(Object.assign({ _id: `${a.id}#${i}`, q: o.q, a: o.o, r: o.r, f: o.f }, tag)); });
       if (a.type === 'tf') a.ps.forEach(([p,s,f],i) => pool.push(Object.assign({ _id: `${a.id}#${i}`, q: 'Sant eller usant? ' + p, a: ['Sant','Usant'], r: s ? 0 : 1, f, fast: true }, tag)));
@@ -1248,7 +1259,7 @@ function bootProve(){
     header('Prøve', 'Velg kapitler, nivå og antall spørsmål');
     const valgt = (P.get('kap') || '').split(',').filter(Boolean);
     app.innerHTML = `<div class="stage">
-      <div class="panel"><h3 style="font-size:20px">Kapitler</h3><div class="opt-grid" style="margin-top:8px">${kapListe.map(k => `<label><input type="checkbox" name="kap" value="${k.id}" ${!valgt.length || valgt.includes(k.id) ? 'checked' : ''}><span>Kap ${k.nr} · ${esc(k.tittel)}</span></label>`).join('')}</div></div>
+      <div class="panel"><h3 style="font-size:20px">${esc(TLL.FAG.delNavn || 'Kapitler')}</h3><div class="opt-grid" style="margin-top:8px">${kapListe.map(k => `<label><input type="checkbox" name="kap" value="${k.id}" ${!valgt.length || valgt.includes(k.id) ? 'checked' : ''}><span>${k.kortnavn ? esc(k.kortnavn) : 'Kap ' + k.nr} · ${esc(k.tittel)}</span></label>`).join('')}</div></div>
       <div class="panel" style="margin-top:12px"><div class="row"><label>Nivå <select class="sel" id="pn"><option value="0">Alle nivåer</option><option value="1">Nybegynner</option><option value="2">Trygg</option><option value="3">Ekspert</option></select></label>
       <label>Antall spørsmål <select class="sel" id="pa"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label></div></div>
       <div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn yellow" id="go">Start prøven</button></div></div>`;
@@ -1265,7 +1276,10 @@ function bootProve(){
       const qs = shuffle(pool).slice(0, cfg.antall);
       rand = Math.random;
       const nrAv = id => { const k = (TLL.KAPITLER || []).find(x => x.id === id); return k ? k.nr : id.replace('kap',''); };
-      const tittel = cfg.navn || (cfg.kap.length === 1 ? `Kapittelprøve kap ${nrAv(cfg.kap[0])}` : `Prøve kap ${cfg.kap.map(nrAv).join(', ')}`);
+      /* Kapitler med kortnavn i kapitler.js (f.eks. ADR-delene) får navnet i tittelen i stedet for «kap N» */
+      const kortAv = id => { const k = (TLL.KAPITLER || []).find(x => x.id === id); return k && k.kortnavn; };
+      const tittel = cfg.navn || (cfg.kap.every(kortAv) ? `Prøve – ${cfg.kap.map(kortAv).join(' + ')}`
+        : cfg.kap.length === 1 ? `Kapittelprøve kap ${nrAv(cfg.kap[0])}` : `Prøve kap ${cfg.kap.map(nrAv).join(', ')}`);
       header(tittel, `${NIVA[cfg.niva]} · ${qs.length} spørsmål${cfg.seed ? ' · samme spørsmål for hele klassen' : ''}`);
       if (!qs.length){ app.innerHTML = '<div class="stage"><p class="muted">Fant ingen spørsmål for dette valget.</p></div>'; return; }
       app.innerHTML = `<div class="stage" id="stage"></div>`;

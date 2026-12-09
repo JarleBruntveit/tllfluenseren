@@ -88,7 +88,7 @@ TLL.lagRapport = ({ navn, klasse, kapittelId, medTekst, minne }) => {
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'elev';
 TLL.filnavn = r => `fremdrift-${slug(r.navn)}-${r.laget.slice(0,10)}.pdf`;
 TLL.lastNed = async r => {
-  const { lagRapportPdf } = await import('/transport-logistikk-lofteoperasjoner/felles/rapport-pdf.js?v=gjenstar');
+  const { lagRapportPdf } = await import('/transport-logistikk-lofteoperasjoner/felles/rapport-pdf.js?v=adr-deler-1');
   const blob = await lagRapportPdf(r, TLL);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = TLL.filnavn(r);
