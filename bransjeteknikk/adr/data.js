@@ -82,6 +82,12 @@ TLL.registrer({
     ordlisteNavn: 'Læreplan ADR-kompetansebevis hos DSB'
   },
   fastePoster: { avatarvideo: 'kommer', spill: 'kommer' },
+  ekstraProve: {
+    merke: 'EKSAMEN',
+    tittel: 'Eksamenstrening ADR grunnkurs',
+    tekst: '25 tilfeldige spørsmål fra grunnkurset, som på teoriprøven hos Statens vegvesen. 20 riktige = bestått.',
+    href: '../prove/?kap=adr&niva=0&antall=25&start=1&navn=Eksamenstrening%20ADR%20grunnkurs'
+  },
   exitTicket: [
     'Hvilken ADR-bestemmelse slo du opp i dag, og hva betyr den for føreren?',
     'Nevn én ting du må kontrollere før du kjører med farlig gods.',
