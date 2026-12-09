@@ -151,7 +151,7 @@ TLL.registrer({
       mal: ['vite at mengden eksplosiver bestemmer kjøretøytypen (EX/II eller EX/III)', 'bruke reglene for samlasting innenfor klasse 1', 'kjenne det norske forbudet mot samlasting av sprengstoff og tennere', 'kjenne reglene for lasting og lossing (CV1)'],
       punkter: [
         'Større mengder eksplosiver krever kjøretøy godkjent som <b>EX/II</b> eller <b>EX/III</b>. EX/III er det sterkeste. Mengdegrensene står i <b>7.5.5.2</b> – slå dem opp.',
-        'EX-kjøretøy har <b>godkjenningsattest</b> og <b>årlig kontroll hos Statens vegvesen</b>. EX-kjøretøy må fortsatt ha dieselmotor.',
+        'EX-kjøretøy har <b>godkjenningssertifikat</b> (9.1.3) og <b>årlig kontroll hos Statens vegvesen</b>. EX-kjøretøy må fortsatt ha dieselmotor.',
         '<b>Samlasting</b> innenfor klasse 1 styres av forenlighetsgruppene (7.5.2.2). Samlasting med andre klasser styres av 7.5.2.1.',
         'I Norge er det <b>forbudt å laste sprengstoff og tennere sammen</b> (forskriften § 19).',
         '<b>CV1</b> (7.5.11): lasting og lossing på offentlig sted i tettbygd strøk krever særskilt tillatelse. Forskriften § 20 har norske lempelser.',
@@ -171,7 +171,7 @@ TLL.registrer({
           Q('Hva er forbudt i Norge etter forskriften § 19?', 'Å laste sprengstoff og tennere sammen', ['Å kjøre om natta', 'Å ha to førere', 'Å bruke diesel'], 'Nasjonalt forbud.'),
           Q('Hvilken avdeling i ADR styrer samlasting innenfor klasse 1?', '7.5.2.2', ['5.4.1', '8.6', '1.8.3'], 'Forenlighetsgruppene.'),
           Q('Hva kreves for lasting og lossing av eksplosiver på offentlig sted i tettbygd strøk?', 'Særskilt tillatelse (CV1)', ['Ingenting', 'Bare at det er dagslys', 'Bare at bilen er rengjort'], 'Se 7.5.11 CV1 og forskriften § 20.'),
-          Q('Hvor ofte kontrolleres et EX-kjøretøy hos Statens vegvesen?', 'Hvert år', ['Hvert 5. år', 'Aldri', 'Hver måned'], 'Årlig kontroll og godkjenningsattest.')
+          Q('Hvor ofte kontrolleres et EX-kjøretøy hos Statens vegvesen?', 'Hvert år', ['Hvert 5. år', 'Aldri', 'Hver måned'], 'Årlig kontroll og godkjenningssertifikat (9.1.3).')
         ]),
         tf('t3-tf', 2, 'Sant eller usant: lasting', [
           ['EX/III er godkjent for større mengder enn EX/II.', true, 'EX/III er den strengeste kjøretøytypen.'],

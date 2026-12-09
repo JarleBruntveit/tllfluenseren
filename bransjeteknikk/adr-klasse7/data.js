@@ -99,8 +99,8 @@ TLL.registrer({
       punkter: [
         'Emballasjen er tilpasset hvor farlig innholdet er: <b>unntatte kolli</b>, <b>industrikolli (IP)</b>, <b>type A</b>, <b>type B</b> og <b>type C</b>. Type B tåler alvorlige ulykker.',
         '<b>Transportindeks (TI)</b> = høyeste doserate 1 meter fra kolliet i mSv/h, ganget med 100. Høyere TI betyr mer stråling.',
-        'Kategorier (5.1.5.3.4): <b>I-HVIT</b> (TI 0, svært lav stråling ved overflaten), <b>II-GUL</b> (TI høyst 1), <b>III-GUL</b> (TI høyst 10).',
-        'Faresedler: <b>7A</b> hvit (I-HVIT, én rød strek), <b>7B</b> gul øvre halvdel (II-GUL, to streker), <b>7C</b> gul øvre halvdel (III-GUL, tre streker). Sedlene viser innhold, aktivitet og TI.',
+        'Kategorier (5.1.5.3.4): <b>I-HVIT</b> (TI 0, svært lav stråling ved overflaten), <b>II-GUL</b> (TI høyst 1), <b>III-GUL</b> (TI høyst 10 – høyere er bare lov under eneansvar).',
+        'Faresedler: <b>7A</b> hvit (I-HVIT, én rød strek), <b>7B</b> gul øvre halvdel (II-GUL, to streker), <b>7C</b> gul øvre halvdel (III-GUL, tre streker). Sedlene viser innhold og aktivitet – 7B og 7C viser også TI.',
         '<b>7E</b> brukes for spaltbart materiale og viser <b>kritikalitetssikkerhetsindeks (CSI)</b>.',
         'Kjøretøyet skal ha <b>stor fareseddel 7D</b> (eller forstørret 7A–7C) på begge sider og bak, og oransje skilt foran og bak.',
         '<b>Unntatte kolli</b> har mye færre krav – men skal fortsatt håndteres riktig. Tom, ikke rengjort emballasje har egne merkeregler.'
@@ -124,7 +124,7 @@ TLL.registrer({
         tf('t2-tf', 2, 'Sant eller usant: merking', [
           ['Et kjøretøy med kolli i klasse 7 skal ha store faresedler på begge sider og bak.', true, 'Se 5.3.1.'],
           ['Kategori II-GUL kan ha TI opptil 10.', false, 'II-GUL har TI høyst 1. III-GUL har høyst 10.'],
-          ['Faresedlene 7A–7C viser innhold, aktivitet og transportindeks.', true, 'Viktig informasjon for føreren.'],
+          ['Fareseddel 7A har felt for transportindeks.', false, '7A (I-HVIT) har TI 0 og ikke eget TI-felt. 7B og 7C viser TI.'],
           ['Unntatte kolli har like mange krav som type B.', false, 'Unntatte kolli har mye færre krav.']
         ]),
         quiz('t2-q2', 2, 'Les seddelen', [

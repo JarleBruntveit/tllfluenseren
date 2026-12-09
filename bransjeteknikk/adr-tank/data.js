@@ -220,7 +220,7 @@ TLL.registrer({
       punkter: [
         'Tankkjøretøy skal ha <b>store faresedler på begge sider og bak</b> (5.3.1).',
         'Det skal være <b>oransje skilt foran og bak</b>. I tillegg skal hvert tankrom ha <b>oransje skilt med farenummer og UN-nummer på sidene</b> (5.3.2.1.2).',
-        '<b>Forenklet merking</b>: har tanken bare UN 1202, 1203, 1268 eller 1863 (drivstoff og flydrivstoff), kan skiltene foran og bak vise tallene for det farligste stoffet (lavest flammepunkt). Da trengs ikke sideskiltene (5.3.2.1.3).',
+        '<b>Forenklet merking</b>: har tanken bare drivstoff som står i 5.3.2.1.3 (blant annet UN 1202, 1203, 1268 og 1863), kan skiltene foran og bak vise tallene for det farligste stoffet (lavest flammepunkt). Da trengs ikke sideskiltene (5.3.2.1.3).',
         'En <b>tom, ikke rengjort tank</b> er like farlig som en full. Den skal ha samme merking, og dokumentet skal vise at tanken er tom og hva siste last var (5.4.1.1.6).',
         'Mengdelempelsen i <b>1.1.3.6 gjelder ikke for tank</b> – bare for kolli.',
         'Kolonne 19 kan gi krav om <b>tilsyn</b> (8.4 og 8.5). For farlig gods med høy risiko gjelder <b>sikringsplan</b> (1.10.3) – for eksempel faste rutiner for stopp og rapportering.',
@@ -231,14 +231,14 @@ TLL.registrer({
       aktiviteter: [
         { type: 'flash', id: 't4-flash', tittel: 'Begrepskort: merking av tank', kort: [
           ['Store faresedler', 'På begge sider og bak av tankkjøretøyet.'], ['Sideskilt per tankrom', 'Oransje skilt med farenummer og UN-nummer for hvert tankrom.'],
-          ['5.3.2.1.3', 'Forenklet merking for drivstoff (UN 1202, 1203, 1268, 1863).'], ['Tom, ikke rengjort', 'Samme merking og krav som full tank.'], ['Siste last', 'Står i dokumentet for tom, ikke rengjort tank.']
+          ['5.3.2.1.3', 'Forenklet merking for drivstoff, blant annet UN 1202, 1203, 1268 og 1863 (se full liste i avsnittet).'], ['Tom, ikke rengjort', 'Samme merking og krav som full tank.'], ['Siste last', 'Står i dokumentet for tom, ikke rengjort tank.']
         ]},
         quiz('t4-q1', 1, 'Merk tankbilen', [
           Q('Hvor skal store faresedler stå på en tankbil?', 'På begge sider og bak', ['Bare foran', 'Bare på taket', 'Ingen steder'], 'Se 5.3.1.'),
           Q('Hva skal stå på sideskiltene for hvert tankrom?', 'Farenummer og UN-nummer', ['Avsenders navn', 'Ingenting', 'Bare klassenummeret'], 'Se 5.3.2.1.2.'),
           Q('Gjelder mengdelempelsen i 1.1.3.6 for tank?', 'Nei', ['Ja', 'Bare for diesel', 'Bare under 1000 L'], '1.1.3.6 gjelder bare kolli.'),
           Q('Hvordan skal en tom, ikke rengjort tank merkes?', 'Som om den var full', ['Uten merking', 'Bare med oransje skilt', 'Med grønt skilt'], 'Rester og damp er farlige.'),
-          Q('Hvilke stoffer kan bruke den forenklede merkingen i 5.3.2.1.3?', 'Drivstoff: UN 1202, 1203, 1268 og 1863', ['Alle stoffer', 'Bare gasser', 'Bare syrer'], 'Se 5.3.2.1.3.'),
+          Q('Hvilke stoffer kan bruke den forenklede merkingen i 5.3.2.1.3?', 'Drivstoff som diesel, bensin og flydrivstoff (se lista i 5.3.2.1.3)', ['Alle stoffer', 'Bare gasser', 'Bare syrer'], 'Se 5.3.2.1.3.'),
           Q('Hvem skal gi deg opplæring i pumpene på din tankbil?', 'Transportøren (arbeidsgiveren)', ['Statens vegvesen', 'Kunden', 'DSB'], 'Opplæring tilpasset oppgavene etter 1.3.')
         ]),
         tf('t4-tf', 2, 'Sant eller usant: tankbilen', [

@@ -452,7 +452,7 @@ TLL.registrer({
         'Finn <b>transportkategorien</b> i kolonne 15. Kategori 0 kan ikke bruke lempelsen. Kategori 4 har ubegrenset mengde i tabellen.',
         'Grensene per transportenhet er: kategori 1 <b>20</b>, kategori 2 <b>333</b>, kategori 3 <b>1000</b> (kg eller liter). Noen stoffer i kategori 1 har grense 50 – les merknaden i tabellen.',
         'Ved blandet last ganger du kategori 1 med <b>50</b>, kategori 2 med <b>3</b> og kategori 3 med <b>1</b>. Summen skal <b>ikke overstige 1000</b>. Stoffene med grense 50 i kategori 1 ganges med 20.',
-        'Mengden regnes slik: væsker i <b>liter</b>, faste stoffer og flytende gasser i <b>kg netto</b>, gjenstander i <b>kg brutto</b>.',
+        'Mengden regnes slik: væsker i <b>liter</b>, faste stoffer og flytende gasser i <b>kg netto</b>, gjenstander i <b>kg brutto</b>. Unntak: komprimerte gasser regnes i <b>liter vannvolum</b> for beholderen, og gjenstander i klasse 1 i <b>netto eksplosivt stoff</b> (1.1.3.6.3).',
         'Eksempel: bensin UN 1203 er kategori 2, diesel UN 1202 er kategori 3. Formelen blir bensin × 3 + diesel × 1.',
         'Lempelsen gjelder bare <b>kolli</b> – ikke tank. Den fjerner blant annet kravet om oransje skilt, skriftlige instruksjoner og ADR-kompetansebevis.',
         'Dette <b>gjelder fortsatt</b>: riktig klassifisering, emballering og kollimerking, transportdokument, lastsikring, opplæring etter 8.2.3 og minst ett slokkeapparat på 2 kg (8.1.4.2).'
@@ -556,7 +556,7 @@ TLL.registrer({
       punkter: [
         'En <b>transportenhet</b> er en bil uten tilhenger, eller en bil med <b>én</b> tilkoblet tilhenger (8.1.1). Grensene i ADR gjelder ofte per transportenhet.',
         'Kjøretøy for tank og eksplosiver (typene EX/II, EX/III, FL, AT og MEMU) må ha <b>godkjenningssertifikat</b>. Det fornyes ved <b>årlig kontroll hos Statens vegvesen</b> (9.1.3). En vanlig lastebil med kolli trenger normalt ikke dette.',
-        'Slokkeapparater etter <b>8.1.4.1</b>: alle transportenheter skal ha minst ett apparat på minst <b>2 kg</b> pulver for motor eller førerhus. I tillegg samlet kapasitet: inntil 3,5 t minst <b>4 kg</b>, over 3,5–7,5 t minst <b>8 kg</b>, over 7,5 t minst <b>12 kg</b> (og minst ett apparat på 6 kg).',
+        'Slokkeapparater etter <b>8.1.4.1</b>: minst <b>to apparater</b>, der ett er på minst <b>2 kg</b> pulver for motor eller førerhus. Samlet kapasitet (2 kg-apparatet medregnet): inntil 3,5 t minst <b>4 kg</b> · over 3,5–7,5 t minst <b>8 kg</b> · over 7,5 t minst <b>12 kg</b>. Over 3,5 t skal minst ett av apparatene være på <b>6 kg</b>.',
         'Ved 1.1.3.6 holder det med <b>ett apparat på 2 kg</b> (8.1.4.2). Apparatene skal være <b>plombert</b> og merket med dato for neste kontroll.',
         'Utstyr etter <b>8.1.5</b> per transportenhet: <b>stoppekloss</b> per kjøretøy, <b>to frittstående varselsignaler</b> og <b>øyeskyllevæske</b> (ikke for fareseddel 1 og 2). Per person: <b>varselvest, lommelykt, vernehansker og øyevern</b>.',
         'Tilleggsutstyr: <b>fluktmaske</b> til alle ved fareseddel 2.3 eller 6.1. <b>Spade, tetning for sluk og oppsamlingsbeholder</b> ved fareseddel 3, 4.1, 4.3, 8 eller 9 (faste stoffer og væsker).',
@@ -568,7 +568,7 @@ TLL.registrer({
       aktiviteter: [
         { type: 'flash', id: 't9-flash', tittel: 'Begrepskort: utstyr', kort: [
           ['Transportenhet', 'Bil uten tilhenger, eller bil med én tilkoblet tilhenger.'], ['Godkjenningssertifikat', 'ADR-godkjenning for EX/II, EX/III, FL, AT og MEMU. Fornyes årlig.'],
-          ['2 kg-apparat', 'Alle transportenheter skal ha minst ett for motor/førerhus.'], ['Over 7,5 t', 'Minst 12 kg slokkekapasitet totalt, minst ett apparat på 6 kg.'],
+          ['2 kg-apparat', 'Alle transportenheter skal ha minst ett for motor/førerhus.'], ['Over 7,5 t', 'Minst 12 kg slokkekapasitet totalt (2 kg-apparatet medregnet), minst ett apparat på 6 kg.'],
           ['Stoppekloss', 'Minst én per kjøretøy.'], ['Varselsignaler', 'To frittstående, f.eks. kjegler eller trekanter.'],
           ['Fluktmaske', 'Kreves for alle i mannskapet ved fareseddel 2.3 eller 6.1.'], ['Spade, sluktetning, oppsamlingsbeholder', 'Kreves ved fareseddel 3, 4.1, 4.3, 8 eller 9.']
         ]},
@@ -727,6 +727,7 @@ TLL.registrer({
         'Ved <b>kolli</b> gjelder delen etter skråstreken: forbudt i E. Kolli med bensin kan altså kjøre gjennom kategori D.',
         'Har lasten flere stoffer, gjelder den <b>strengeste</b> koden for hele transportenheten.',
         'Er lasten innenfor <b>1.1.3.6</b>, kan det gi unntak fra tunnelreglene. Slå opp 1.1.3.6.2 og 8.6 og kontroller hva som gjelder for akkurat den lasten.',
+        'Transportenheter som må ha LQ-merke (mer enn 8 tonn LQ-gods, se 3.4.13), har egne restriksjoner i tunnelkategori E (8.6.4).',
         'Et kort tunnelstrekk eller en stram leveringstid gir <b>ikke unntak</b>. Kontroller skilting, kategori og hele lasten.'
       ],
       ndla: [L.adr],
@@ -811,7 +812,7 @@ TLL.registrer({
         ]),
         quiz('t13-q3', 3, 'Vurder sikringen', [
           Q('Hvorfor kan det være farlig å legge ut bilde av lasten og ruten på sosiale medier?', 'Det kan gi uvedkommende informasjon om hvor farlig gods kan stjeles', ['Det er bare kjedelig', 'Det gir dårlig lys', 'Det er helt ufarlig'], 'Informasjon er en del av sikringen.'),
-          Q('Når må du særlig tenke på sikringsplan?', 'Når du frakter farlig gods med høy risiko over mengdene i 1.10.4', ['Bare ved LQ', 'Aldri', 'Bare med tilhenger'], 'Sikringsplan kreves for gods med høy risiko.'),
+          Q('Når må du særlig tenke på sikringsplan?', 'Når du frakter farlig gods med høy risiko (tabellen i 1.10.3.1.2) i mengder over 1.1.3.6-grensene', ['Bare ved LQ', 'Aldri', 'Bare med tilhenger'], 'Sikringsplan kreves for gods med høy risiko.'),
           Q('Du blir vinket inn av en person i gul vest uten uniform eller merket bil. Hva er klokt?', 'Være varsom, holde dørene låst og ringe 112/arbeidsgiver hvis du er usikker', ['Stoppe og åpne lasterommet', 'Gi ham nøklene', 'Kjøre av vegen'], 'Ekte kontrollører kan identifisere seg.'),
           Q('Hva er forskjellen på et uhell og en sikringshendelse?', 'Et uhell er utilsiktet; en sikringshendelse er tyveri, forsøk på tyveri eller misbruk', ['Det er ingen forskjell', 'Et uhell er alltid verre', 'En sikringshendelse skjer bare på lager'], 'Begge skal varsles, men på ulike måter.')
         ]),
@@ -993,12 +994,12 @@ TLL.registrer({
       bok: 'ADR 8.2.1, 8.2.2 og landtransportforskriften § 11 · DSBs veiledning og Statens vegvesens side om ADR-teoriprøven',
       mal: ['beskrive veien fra kurs til ADR-kompetansebevis', 'vite hvordan ADR-prøven hos Statens vegvesen er lagt opp', 'forklare hvor lenge beviset gjelder og hvordan det fornyes', 'vite når det kreves spesialiseringskurs i tillegg til grunnkurset'],
       punkter: [
-        '<b>1. Kurs:</b> Du tar grunnkurs hos en <b>kursarrangør godkjent av DSB</b>. Grunnkurset er minst <b>18 timer</b> undervisning, pluss praktiske øvelser i førstehjelp, brannslukking og tiltak ved uhell. Du får kursbevis.',
+        '<b>1. Kurs:</b> Du tar grunnkurs hos en <b>kursarrangør godkjent av DSB</b>. Grunnkurset er minst <b>18 undervisningsenheter</b> (à 45 minutter), pluss praktiske øvelser i førstehjelp, brannslukking og tiltak ved uhell. Du får kursbevis.',
         '<b>2. Prøve:</b> Teoriprøven tas på PC på en <b>trafikkstasjon hos Statens vegvesen</b>, og bare på norsk. Den må være bestått senest <b>1 år etter kurset</b>. Ellers må du ta kurset på nytt.',
         'Grunnprøven (G-ADR) er <b>25 spørsmål på 135 minutter</b>, og du kan ha <b>høyst 5 feil</b>. Du får bruke ADR-boka med egne notater, markeringstusj og fingermerker, i tillegg til forskriften og kalkulator på skjermen. Lydstøtte finnes.',
         '<b>3. Bevis:</b> Statens vegvesen utsteder <b>ADR-kompetansebeviset</b>. Det gjelder i <b>5 år</b> og i alle ADR-land.',
         '<b>Fornyelse:</b> Oppfriskningskurs (minst to dager) og ny prøve må være bestått i løpet av <b>det siste året før beviset går ut</b>. Rekker du ikke det, må du ta førstegangskurset på nytt.',
-        '<b>Spesialisering</b> trengs i tillegg for <b>tank</b> (minst 12 timer), <b>klasse 1</b> eksplosiver (minst 8 timer) og <b>klasse 7</b> radioaktivt materiale (minst 8 timer). Disse finner du som valgfrie tillegg nederst på kapittelsiden.',
+        '<b>Spesialisering</b> trengs i tillegg for <b>tank</b> (minst 12 enheter), <b>klasse 1</b> eksplosiver (minst 8 enheter) og <b>klasse 7</b> radioaktivt materiale (minst 8 enheter). Disse finner du som valgfrie tillegg nederst på kapittelsiden.',
         '<b>Øv som på prøven:</b> <a href="../prove/?kap=adr&niva=0&antall=25&start=1&navn=Eksamenstrening%20ADR%20grunnkurs">eksamenstrening med 25 tilfeldige spørsmål fra grunnkurset</a>. Klarer du 20 riktige?',
         'Opplæringen her på TLLfluenseren er <b>læringsstøtte</b>. Den erstatter ikke et godkjent ADR-kurs.'
       ],
@@ -1118,7 +1119,7 @@ TLL.registrer({
             MC('Verdien blir 1000 nøyaktig. Er mengdevilkåret oppfylt?', 'Ja, verdien skal ikke overstige 1000', ['Nei, den må være under 1000', 'Bare om natta', 'Bare med tilhenger'], '1000 er innenfor – grensen er «ikke overstige».', '1.1.3.6.4', '1000-poeng', 'Les ordlyden.'),
             NUM('Bilen har tillatt totalvekt 18 tonn. Hvor mange kg slokkekapasitet kreves minst totalt (ordinær ADR-transport)?', 12, 'kg', 'Over 7,5 t: minst 12 kg.', '8.1.4.1', 'Slokkeapparater', 'Tre vektklasser.'),
             NUM('Bilen har tillatt totalvekt 3,5 tonn. Hvor mange kg slokkekapasitet kreves minst totalt?', 4, 'kg', 'Inntil 3,5 t: minst 4 kg.', '8.1.4.1', 'Slokkeapparater', 'Laveste vektklasse.'),
-            NUM('Bilen er 6 tonn og har ett 2 kg-apparat og ett 4 kg-apparat. Hvor mange kg mangler?', 2, 'kg', 'Kravet er 8 kg. 8 − 6 = 2 kg.', '8.1.4.1', 'Slokkeapparater', 'Over 3,5–7,5 t: 8 kg.'),
+            MC('Bilen er 6 tonn og har ett 2 kg-apparat og ett 4 kg-apparat. Hva er riktig?', 'Ikke godkjent: samlet 6 kg er under 8 kg, og det mangler et apparat på minst 6 kg', ['Godkjent: to apparater er nok', 'Ikke godkjent: det mangler bare 2 kg, så et ekstra 2 kg-apparat løser det', 'Godkjent fordi bilen er under 7,5 t'], 'Over 3,5–7,5 t: minst 8 kg til sammen og minst ett apparat på 6 kg. Et nytt 2 kg-apparat ville gi 8 kg, men fortsatt mangle 6 kg-apparatet.', '8.1.4.1', 'Slokkeapparater', 'Sjekk både samlet kapasitet og største apparat.'),
             NUM('Transporten er innenfor 1.1.3.6. Hvor mange kg pulver kreves minst?', 2, 'kg', 'Ett apparat på 2 kg (8.1.4.2).', '8.1.4.2', 'Slokkeapparater', '8.1.4.2.'),
             NUM('LQ: Hvor mange 1-liters flasker med bensin kan du ha i en kasse når kassen veier 2 kg tom og hver flaske veier 0,9 kg med innhold? Grensen er 30 kg brutto.', 31, 'flasker', '(30 − 2) / 0,9 = 31,1. Du kan ha 31 flasker.', '3.4.2', 'LQ', 'Trekk fra kassen og del på vekten per flaske.', 0.5),
             NUM('Et brett med strekkfilm har LQ-kolli. Hvor mange kg brutto kan det veie?', 20, 'kg', 'Se 3.4.2.', '3.4.2', 'LQ', 'Lavere enn 30 kg.'),
