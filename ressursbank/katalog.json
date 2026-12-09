@@ -766,52 +766,184 @@
       "url": "/truck/praksis/#niva-5"
     },
     {
-      "id": "adr-bok",
-      "title": "ADR – finn fram i boka",
+      "id": "adr-t1",
+      "title": "Regelverk, roller og ansvar",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/bok"
+      "url": "/bransjeteknikk/adr/#/t1"
     },
     {
-      "id": "adr-fare",
-      "title": "ADR – klasser, farer og merking",
+      "id": "adr-t2",
+      "title": "Finn fram i ADR-boka",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/fare"
+      "url": "/bransjeteknikk/adr/#/t2"
     },
     {
-      "id": "adr-mengde",
-      "title": "ADR – mengdelempelsen",
+      "id": "adr-t3",
+      "title": "Klasser, farer og egenskaper",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/mengde"
+      "url": "/bransjeteknikk/adr/#/t3"
     },
     {
-      "id": "adr-lq",
-      "title": "ADR – begrensede mengder",
+      "id": "adr-t4",
+      "title": "Emballasje og merking av kolli",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/lq"
+      "url": "/bransjeteknikk/adr/#/t4"
     },
     {
-      "id": "adr-kontroll",
-      "title": "ADR – dokumenter, utstyr og kolli",
+      "id": "adr-t5",
+      "title": "Oransje skilt og store faresedler",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/kontroll"
+      "url": "/bransjeteknikk/adr/#/t5"
     },
     {
-      "id": "adr-tunnel",
-      "title": "ADR – tunnel og rutevalg",
+      "id": "adr-t6",
+      "title": "Transportdokument og skriftlige instruksjoner",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/tunnel"
+      "url": "/bransjeteknikk/adr/#/t6"
     },
     {
-      "id": "adr-uhell",
-      "title": "ADR – uhell og skriftlige instruksjoner",
+      "id": "adr-t7",
+      "title": "Mengdelempelsen i 1.1.3.6",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/uhell"
+      "url": "/bransjeteknikk/adr/#/t7"
     },
     {
-      "id": "adr-oppdrag",
-      "title": "ADR – samlet transportoppdrag",
+      "id": "adr-t8",
+      "title": "Begrensede mengder (LQ)",
       "area": "bransjeteknikk",
-      "url": "/bransjeteknikk/adr/#/oppdrag"
+      "url": "/bransjeteknikk/adr/#/t8"
+    },
+    {
+      "id": "adr-t9",
+      "title": "Transportenheten, utstyr og slokkeapparater",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t9"
+    },
+    {
+      "id": "adr-t10",
+      "title": "Lasting, stuing og samlastingsforbud",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t10"
+    },
+    {
+      "id": "adr-t11",
+      "title": "Atferd under transport",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t11"
+    },
+    {
+      "id": "adr-t12",
+      "title": "Tunnel og rutevalg",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t12"
+    },
+    {
+      "id": "adr-t13",
+      "title": "Sikring mot tyveri og misbruk",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t13"
+    },
+    {
+      "id": "adr-t14",
+      "title": "Uhell og skriftlige instruksjoner",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t14"
+    },
+    {
+      "id": "adr-t15",
+      "title": "Praktiske øvelser: førstehjelp og brannslukking",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t15"
+    },
+    {
+      "id": "adr-t16",
+      "title": "Samlet transportoppdrag",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t16"
+    },
+    {
+      "id": "adr-t17",
+      "title": "Veien til ADR-kompetansebevis",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t17"
+    },
+    {
+      "id": "adr-t18",
+      "title": "Øvelsesbank: ADR-boka, merking og beregninger",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr/#/t18"
+    },
+    {
+      "id": "adr-tank-t1",
+      "title": "Tanker, tankkjøretøy og godkjenning",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-tank/#/t1"
+    },
+    {
+      "id": "adr-tank-t2",
+      "title": "Stabilitet og kjøring med flytende last",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-tank/#/t2"
+    },
+    {
+      "id": "adr-tank-t3",
+      "title": "Fylling, tømming og overfylling",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-tank/#/t3"
+    },
+    {
+      "id": "adr-tank-t4",
+      "title": "Merking, dokumenter og særlige krav for tank",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-tank/#/t4"
+    },
+    {
+      "id": "adr-klasse1-t1",
+      "title": "Farer og klassifisering i klasse 1",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse1/#/t1"
+    },
+    {
+      "id": "adr-klasse1-t2",
+      "title": "Merking og dokumenter for eksplosiver",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse1/#/t2"
+    },
+    {
+      "id": "adr-klasse1-t3",
+      "title": "EX-kjøretøy, lasting og samlasting",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse1/#/t3"
+    },
+    {
+      "id": "adr-klasse1-t4",
+      "title": "Tilsyn, sikring og uhell med eksplosiver",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse1/#/t4"
+    },
+    {
+      "id": "adr-klasse7-t1",
+      "title": "Stråling og farer",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse7/#/t1"
+    },
+    {
+      "id": "adr-klasse7-t2",
+      "title": "Kolli, kategorier og merking",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse7/#/t2"
+    },
+    {
+      "id": "adr-klasse7-t3",
+      "title": "Lasting, transport og tilsyn",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse7/#/t3"
+    },
+    {
+      "id": "adr-klasse7-t4",
+      "title": "Uhell, skadet kolli og varsling",
+      "area": "bransjeteknikk",
+      "url": "/bransjeteknikk/adr-klasse7/#/t4"
     },
     {
       "id": "forerkort-b-veien",
