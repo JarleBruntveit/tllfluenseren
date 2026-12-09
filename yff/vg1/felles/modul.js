@@ -40,6 +40,7 @@
       <p>${esc(m.oppdrag)}</p>
       <h3>Dette trenger dere</h3>
       ${ul(m.utstyr)}
+      <p class="v1-muted v1-noprint">Læreren: se <a href="/yff/vg1/utstyr/?modul=M${m.nr}">utstyrslisten for denne modulen</a>.</p>
     </section>
 
     <section class="v1-panel" aria-labelledby="roller-h">
