@@ -29,7 +29,7 @@ TLL.registrer({
     { kode: 'TOL02-01 · KV426', tekst: 'gjøre rede for innholdet i forskrift om landtransport av farlig gods og bruke dette til å planlegge transport av farlig gods i ulike klasser' },
     { kode: 'TOL02-01 · KV426', tekst: 'gjøre rede for rutiner og konsekvenser knyttet til uhell ved håndtering av farlig gods' }
   ],
-  ressurser: { presentasjon: '', laerebok: 'ADR/RID 2025 – 2.2.1, 5.2, 7.5 og 8.5 S1', arbeidsbok: '', ndlaEmne: DSB_ADR, ndlaEmneTag: 'DSB', ndlaEmneNavn: 'ADR/RID 2025 hos DSB', ordliste: DSB_PLAN, ordlisteTag: 'DSB', ordlisteNavn: 'Læreplan ADR-kompetansebevis hos DSB' },
+  ressurser: { presentasjon: 'dokumenter/adr-klasse1-2025-lysark.pptx', laerebok: 'ADR/RID 2025 – 2.2.1, 5.2, 7.5 og 8.5 S1', arbeidsbok: '', ndlaEmne: DSB_ADR, ndlaEmneTag: 'DSB', ndlaEmneNavn: 'ADR/RID 2025 hos DSB', ordliste: DSB_PLAN, ordlisteTag: 'DSB', ordlisteNavn: 'Læreplan ADR-kompetansebevis hos DSB' },
   fastePoster: { avatarvideo: 'kommer', spill: 'kommer', ovelsesbank: false },
   exitTicket: ['Hva betyr klassifiseringskoden 1.1D?', 'Hvorfor kan sprengstoff og tennere ikke lastes sammen i Norge?', 'Hva har du lært i dag, og hva er du fortsatt usikker på?'],
   tilleggsdeler: {

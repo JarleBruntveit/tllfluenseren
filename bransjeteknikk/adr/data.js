@@ -71,7 +71,7 @@ TLL.registrer({
     { kode: 'TOL02-01 · KV426', tekst: 'gjøre rede for rutiner og konsekvenser knyttet til uhell ved håndtering av farlig gods' }
   ],
   ressurser: {
-    presentasjon: '',
+    presentasjon: 'dokumenter/adr-grunnkurs-2025-lysark.pptx',
     laerebok: 'ADR/RID 2025 – bruk avsnittsnummeret i oppgaven, sidenummer kan variere',
     arbeidsbok: '',
     ndlaEmne: DSB_ADR,
