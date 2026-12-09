@@ -94,3 +94,6 @@ Hver oppgave i en oppgaveliste kan åpnes alene med `#/<tema-id>/<del-id>/<nr>` 
 `kap5/#/t9/t9-del3/2`. Siden viser bare den oppgaven, med Forrige/Neste og «Alle oppgavene i delen».
 Sett `lenker: true` på en `bank`-aktivitet for å vise «Åpne som egen side» og «Kopier lenke» under hver oppgave
 (brukes i kap 5, praktisk lastsikring, slik at oppgavene kan lenkes fra Teams).
+
+### `ekstraProve` (valgfritt)
+`{ merke, tittel, tekst, href }` – et ekstra prøvekort under «Når du er ferdig med temaene», foran Kapittelprøve. Brukes f.eks. til eksamenstrening i ADR (25 spørsmål som på teoriprøven).
