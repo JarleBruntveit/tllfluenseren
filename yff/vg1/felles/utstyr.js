@@ -7,7 +7,7 @@ window.VG1_UTSTYR = [
   { id: 'tusj', navn: 'Sprittusj og etiketter', antall: '1 pakke', krav: 'ma', kilde: 'skolen', hvor: 'Kontor eller materialrom', moduler: ['M1', 'M2', 'M3'] },
   { id: 'hansker', navn: 'Arbeidshansker', antall: '1 par per elev', krav: 'ma', kilde: 'skolen', hvor: 'Verksted', moduler: ['M4', 'M5'] },
   { id: 'mobil', navn: 'Mobil (stoppeklokke, bilder, QR)', antall: '1 per par', krav: 'ma', kilde: 'elev', hvor: 'Elevenes egne', moduler: ['M1', 'M2'] },
-  { id: 'utskrift', navn: 'Utskriftsark fra lærerveiledningen', antall: 'Følgeseddel, lagerkart, plukklister', krav: 'ma', kilde: 'skolen', hvor: 'Skriv ut fra lærerveiledningen', moduler: ['M1', 'M2'] },
+  { id: 'utskrift', navn: 'Utskriftsark fra malpakken', antall: 'Vareetiketter, følgesedler, plukklister m.m.', krav: 'ma', kilde: 'skolen', hvor: 'Skriv ut fra Maler og utskriftsark', moduler: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'] },
   { id: 'egg', navn: 'Skjør vare: rå egg eller glass', antall: '1 per par + noen ekstra', krav: 'ma', kilde: 'kjop', hvor: 'Matbutikk (rimelig)', moduler: ['M3'] },
   { id: 'polstring', navn: 'Bobleplast, avispapir, eggekartonger', antall: 'En sekk', krav: 'ma', kilde: 'gratis', hvor: 'Gjenbruk fra hjem og skole', moduler: ['M3'] },
   { id: 'pakketeip', navn: 'Pakketeip', antall: '2 ruller', krav: 'ma', kilde: 'skolen', hvor: 'Kontor', moduler: ['M3'] },
