@@ -923,7 +923,6 @@ function bootKapittel(){
       </div>
 `) + `
       ${FOKUS ? '' : tillegg + fastePoster}
-      ${K.visKapittelkilder || K.ressursomrade === false ? '' : `<section data-resource-area="${esc(K.ressursomrade || 'tll')}"></section>`}
       ${banker.length ? `<section aria-labelledby="ovelsesbank-heading">
         <div class="section-h"><h2 id="ovelsesbank-heading">Øvelsesbank</h2><span class="muted small">Jobb med disse gjennom hele skoleåret</span></div>
         <div class="bankgrid">${banker.map(t => temakort(t, ' bank')).join('')}</div>
@@ -935,7 +934,7 @@ function bootKapittel(){
           ${K.filmLenker.map(film => `<li><span class="tag">${esc(film.type)}</span><a href="${esc(film.url)}">${esc(film.tittel)} →</a></li>`).join('')}
         </ul></div>
       </section>` : ''}
-      ${K.visKapittelkilder ? `<section data-resource-chapter="${esc(K.id)}"></section>` : ''}
+      ${K.ressursomrade === false ? '' : `<section data-resource-chapter="${esc(K.id)}"></section>`}
       <div class="section-h"><h2>Ressurser</h2></div>
       <div class="panel"><ul class="reslist">
         ${r.presentasjon ? `<li><span class="tag lysark">Lysark</span><a href="${esc(r.presentasjon)}" target="_blank" rel="noopener">Lysark til kapittel ${K.nr}</a></li>` : ''}
