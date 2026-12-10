@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lag prøvelenke – Lærerrommet | TLLfluenseren</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/laererrom.css?v=4"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<style>
+.pl-shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding-bottom:80px}
+.pl-fag{background:#142a34;border:1px solid #4e7581;border-radius:16px;padding:20px;margin:18px 0}
+.pl-fag h2{margin:0 0 4px;font-size:24px}
+.pl-fag > p{color:#c3d2d7;line-height:1.55;margin:4px 0 14px}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pl-kap{display:flex;gap:10px;align-items:flex-start;border:2px solid #f2b84b;border-radius:10px;padding:12px;cursor:pointer;color:#e6f0f2;line-height:1.4;background:#0f222b}
+.pl-kap input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:#2f7de1}
+.pl-kap:has(input:not(:checked)){border-color:#4e7581;opacity:.75}
+.pl-kap:has(input:focus-visible){outline:3px solid #f2b84b;outline-offset:2px}
+.pl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pl-row label{display:flex;gap:8px;align-items:center;color:#e6f0f2}
+.pl-input{background:#0c1921;color:#fff;border:1px solid #6f9aa3;border-radius:10px;padding:10px 12px;font:inherit}
+.pl-btn{background:#f2b84b;color:#0c1921;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+.pl-btn.ghost{background:transparent;color:#8ed7cc;border:1px solid #8ed7cc;font-weight:700}
+.pl-btn:focus-visible,.pl-input:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+.pl-out{margin-top:14px;border-left:4px solid #8ed7cc;background:#193541;border-radius:8px;padding:12px 16px;display:none}
+.pl-out.vis{display:block}
+.pl-out input{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.pl-out a{color:#8ed7cc;font-weight:700}
+.pl-small{font-size:13px;color:#bdd0d4}
+.pl-alert{border-left:4px solid #f2b84b;padding:12px 16px;background:#193541;border-radius:8px;color:#e6f0f2}
+.pl-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pl-nav a{color:#8ed7cc;border:1px solid #4e7581;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700}
+.pl-nav a:hover{text-decoration:underline}
+.pl-nav a:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+</style></head>
+<body class="teacher-area"><div class="pl-shell">
+<header class="teacher-header"><a class="teacher-brand" href="/" aria-label="Til forsiden"><span class="brandmark">TLL</span><span>TLLfluenseren<small>Lærerrommet</small></span></a><a class="teacher-back" href="/laererrom/">← Til Lærerrommet</a></header>
+<main id="tll-main">
+<div class="teacher-intro" style="padding-top:28px"><div class="teacher-eyebrow">Vurdering og elevoppfølging · Prøver</div><h1>Lag en prøvelenke til klassen</h1>
+<p>Velg fag, kapitler, nivå og antall spørsmål. Alle elever som åpner lenken, får de samme spørsmålene. Resultatet kommer med i elevens fremdriftsrapport for faget.</p>
+<nav class="pl-nav" aria-label="Fag på siden" id="pl-nav"></nav></div>
+<p class="pl-alert"><strong>Personvern:</strong> Siden lager bare lenker. Ingen elevdata lagres eller sendes herfra.</p>
+<div id="pl-fagliste"><p class="pl-small">Laster kapitler …</p></div>
+</main></div>
+<script>
+/* Hvert fag har sin egen kapittelliste (kapitler.js) og sin egen prøveside.
+   Nytt fag med prøveside: legg en linje i FAG under. Kapitlene hentes automatisk fra kapitler.js. */
+const FAG = [
+  { mappe: '/transport-logistikk-lofteoperasjoner/', overskrift: 'Transport, logistikk og løfteoperasjoner (TLL)' },
+  { mappe: '/bransjelaere/', overskrift: 'Bransjelære' },
+  { mappe: '/bransjeteknikk/', overskrift: 'Bransjeteknikk – ADR farlig gods' }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Alle kapitler.js skriver til window.TLL, så de lastes én og én og kopieres ut før neste. */
+const lastListe = f => new Promise(res => {
+  window.TLL = {};
+  const s = document.createElement('script');
+  s.src = f.mappe + 'felles/kapitler.js?v=' + Date.now();
+  s.onload = () => res(Object.assign({}, f, { fag: TLL.FAG || {}, kapitler: TLL.KAPITLER || [] }));
+  s.onerror = () => res(Object.assign({}, f, { fag: {}, kapitler: [] }));
+  document.head.appendChild(s);
+});
+(async () => {
+  const liste = [];
+  for (const f of FAG) liste.push(await lastListe(f));
+  const boks = document.getElementById('pl-fagliste');
+  document.getElementById('pl-nav').innerHTML = liste.map((f, i) => `<a href="#fag-${i}">${esc(f.overskrift)}</a>`).join('');
+  boks.innerHTML = liste.map((f, i) => `<section class="pl-fag" id="fag-${i}" aria-labelledby="fag-${i}-h">
+    <h2 id="fag-${i}-h">${esc(f.overskrift)}</h2>
+    <p>${f.kapitler.length} ${f.fag.delNavn ? 'deler' : 'kapitler'}. Prøven åpnes på fagets egen prøveside.</p>
+    ${f.kapitler.length ? `<div class="pl-row" style="margin:0 0 10px"><button type="button" class="pl-btn ghost" data-alle="${i}">Velg alle</button><button type="button" class="pl-btn ghost" data-ingen="${i}">Fjern alle</button></div>
+    <div class="pl-grid">${f.kapitler.map(k => `<label class="pl-kap"><input type="checkbox" name="kap-${i}" value="${esc(k.id)}" checked><span>${esc(k.kortnavn || 'Kap ' + k.nr)} · ${esc(k.tittel)}</span></label>`).join('')}</div>
+    <div class="pl-row">
+      <label>Navn på prøven <input class="pl-input" id="navn-${i}" placeholder="F.eks. Prøve kap 1–3"></label>
+      <label>Nivå <select class="pl-input" id="niva-${i}"><option value="0">Alle nivåer</option><option value="1">Nybegynner</option><option value="2">Trygg</option><option value="3">Ekspert</option></select></label>
+      <label>Antall <select class="pl-input" id="antall-${i}"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+      <button type="button" class="pl-btn" data-lag="${i}">Lag lenke</button>
+    </div>
+    <div class="pl-out" id="out-${i}" aria-live="polite"></div>` : '<p class="pl-small">Fant ingen kapitler for dette faget.</p>'}
+  </section>`).join('');
+  boks.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = b.dataset.alle ?? b.dataset.ingen ?? b.dataset.lag;
+    const bokser = [...boks.querySelectorAll(`input[name="kap-${i}"]`)];
+    if (b.dataset.alle !== undefined) bokser.forEach(x => x.checked = true);
+    if (b.dataset.ingen !== undefined) bokser.forEach(x => x.checked = false);
+    if (b.dataset.lag === undefined) return;
+    const out = document.getElementById('out-' + i);
+    const kap = bokser.filter(x => x.checked).map(x => x.value);
+    if (!kap.length){ out.className = 'pl-out vis'; out.innerHTML = 'Velg minst ett kapittel.'; return; }
+    const p = new URLSearchParams({ kap: kap.join(','), niva: document.getElementById('niva-' + i).value,
+      antall: document.getElementById('antall-' + i).value, seed: String(1000 + Math.floor(Math.random() * 899000)) });
+    const navn = document.getElementById('navn-' + i).value.trim(); if (navn) p.set('navn', navn);
+    const url = location.origin + liste[i].mappe + 'prove/?' + p.toString().replace(/%2C/g, ',');
+    out.className = 'pl-out vis';
+    out.innerHTML = `<label class="pl-small" for="url-${i}">Lenke til elevene (lim inn i Teams):</label>
+      <input class="pl-input" id="url-${i}" readonly value="${esc(url)}">
+      <div class="pl-row"><button type="button" class="pl-btn" id="kopi-${i}">Kopier lenken</button><a href="${esc(url)}" target="_blank" rel="noopener">Prøv lenken selv →</a></div>`;
+    document.getElementById('kopi-' + i).onclick = ev => {
+      const felt = document.getElementById('url-' + i); felt.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(() => document.execCommand('copy'))
+        .finally(() => { ev.target.textContent = 'Kopiert ✓'; });
+    };
+  });
+})();
+</script>
+</body></html>
