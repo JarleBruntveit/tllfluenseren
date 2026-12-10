@@ -851,11 +851,26 @@ function bootKapittel(){
           <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">${esc(EP.merke || 'PRØVE')}</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>${esc(EP.tittel)}</h3><p>${esc(EP.tekst || '')}</p></div>
         </a>`;
+    /* Exit ticket vises som eget kort mellom Kapittelprøve og Lever fremdrift (ikke i «Alt i kapitlet»).
+       K.fastePoster.exitTicket: lenke = klar · false = skjules · 'kommer' = grått kort. Uten fastePoster vises kortet bare når K.exitTicket finnes. */
+    const exHar = !!(K.exitTicket && K.exitTicket.length);
+    const exFP = K.fastePoster ? K.fastePoster.exitTicket : undefined;
+    const exHref = exFP === false ? false : (typeof exFP === 'string' && exFP !== 'kommer') ? exFP : (exFP === undefined && exHar ? '#/exit' : null);
+    const exitInnhold = `<div class="lab"><span class="lok" style="background:var(--n3);color:#111820">REFLEKTER</span><span class="bars"></span></div>
+          <div class="body"><span class="ftag">Tenk</span><h3>Exit ticket</h3><p>${exHref ? 'Tre korte spørsmål om kapitlet. Vis hva du har lært, og hva du er usikker på.' : 'Kommer.'}</p></div>`;
+    const exitKort = exHref === false || (!exHref && !K.fastePoster) ? ''
+      : exHref ? `<a class="tcard" href="${esc(exHref)}"${/^https?:/.test(exHref) ? ' target="_blank" rel="noopener"' : ''}>
+          ${exitInnhold}
+        </a>`
+      : `<div class="tcard kommer" aria-disabled="true">
+          ${exitInnhold}
+        </div>`;
     const proveLever = `${apKort}${epKort}
         ${K.prove === false ? '' : `<a class="tcard" href="../prove/?kap=${K.id}">
           <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">TEST</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>Kapittelprøve</h3><p>Tilfeldige spørsmål fra hele kapitlet på nivået du velger. Se hvilke tema du må øve mer på.</p></div>
         </a>`}
+        ${exitKort}
         <a class="tcard" href="#/rapport">
           <div class="lab"><span class="lok" style="background:var(--n2);color:#111820">LEVER</span><span class="bars"></span></div>
           <div class="body"><h3>Lever fremdrift</h3><p>Last ned en PDF med det du har gjort og det som gjenstår. Lever den i Teams.</p></div>
@@ -900,9 +915,8 @@ function bootKapittel(){
         ['begreper', '📖', 'Nøkkelbegreper', fpVerdi(FP.begreper, /^\d+$/.test(String(K.nr)) ? `../ordbok/?kap=tll:${K.nr}` : null)],
         ['ovelsesbank', '🏋️', 'Øvelsesbank', fpVerdi(FP.ovelsesbank, banker.length ? `#/${banker[0].id}` : null)],
         ['podkast', '🎧', 'TLLpodden', fpVerdi(FP.podkast, null)],
-        ['spill', '🎮', 'Spill', fpVerdi(FP.spill, null)],
-        ['prove', '📝', 'Kapittelprøve', fpVerdi(FP.prove, K.prove === false ? false : `../prove/?kap=${K.id}`)],
-        ['exit', '🎟️', 'Exit ticket', fpVerdi(FP.exitTicket, K.exitTicket && K.exitTicket.length ? '#/exit' : null)]
+        ['spill', '🎮', 'Spill', fpVerdi(FP.spill, null)]
+        /* Kapittelprøve og Exit ticket ligger under «Når du er ferdig med temaene» (avtalt med Jarle 10.12.2026). */
       ];
       const post = ([id, ikon, navn, v]) => v
         ? `<li><a class="fp klar" data-fp="${id}" href="${esc(v)}"${/^https?:/.test(v) ? ' target="_blank" rel="noopener"' : ''}><span class="fp-ikon" aria-hidden="true">${ikon}</span><span class="fp-navn">${navn}</span></a></li>`
@@ -938,6 +952,7 @@ function bootKapittel(){
           <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">TEST</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>Kapittelprøve</h3><p>Tilfeldige spørsmål fra hele kapitlet på nivået du velger. Se hvilke tema du må øve mer på.</p></div>
         </a>`}
+        ${exitKort}
         <a class="tcard" href="#/rapport">
           <div class="lab"><span class="lok" style="background:var(--n2);color:#111820">LEVER</span><span class="bars"></span></div>
           <div class="body"><h3>Lever fremdrift</h3><p>Last ned en PDF med det du har gjort og det som gjenstår. Lever den i Teams.</p></div>

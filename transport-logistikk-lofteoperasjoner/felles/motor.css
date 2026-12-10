@@ -64,6 +64,9 @@ main{padding:22px 0 60px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .tcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;box-shadow:var(--shadow);overflow:hidden;transition:transform .12s}
 .tcard:hover{transform:translateY(-2px)}
+.tcard.kommer{opacity:.7;border-style:dashed;box-shadow:none;cursor:default}
+.tcard.kommer:hover{transform:none}
+.tcard.kommer .lok{filter:grayscale(1)}
 .tcard .lab{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .tcard .lok{background:var(--yellow);color:var(--yellow-ink);font-family:inherit;font-weight:800;font-size:22px;padding:8px 12px;letter-spacing:1px}
 .tcard .bars{flex:1;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px);opacity:.14;margin:8px 10px}
@@ -467,6 +470,7 @@ input.sel{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radi
 /* Faste poster per kapittel (K.fastePoster) – kompakt stripe, samme rekkefølge i alle kapitler */
 .fposter{margin-top:8px}
 .fp-grid{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+@media (min-width:700px){.fp-grid{grid-template-columns:repeat(4,1fr)}}
 .fp{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;text-align:left;font-weight:700;font-size:15px;line-height:1.2}
 .fp .fp-ikon{font-size:20px;flex:none}
 .fp .fp-navn{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}
