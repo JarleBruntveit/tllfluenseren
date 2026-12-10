@@ -117,6 +117,7 @@ TLL.registrer({
     'Hva er det viktigste du har lært i dette kapitlet, og hva er du fortsatt usikker på?'
   ],
   ressurser: {
+    presentasjon: 'https://gamma.app/docs/Brekraftig-utvikling-miljvennlig-drift-og-grnn-logistikk-gusgnnvyjcjjif8',
     laerebok: 'Bransjelære, kapittel 3 (s. 77–96)',
     arbeidsbok: 'Arbeidsboka i bransjelære, kapittel 3 (oppgave 3.1 og utover)',
     ndlaEmne: N.emne[1],
