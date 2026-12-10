@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevfremdrift – Lærerrommet – TLLfluenseren</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/transport-logistikk-lofteoperasjoner/felles/motor.css?v=rubrikker-1">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<style>
+.ef-fag{margin-top:18px}
+.ef-fag h3{font-size:21px;margin:0 0 8px}
+.ef-fag + .ef-fag{border-top:1px solid var(--line);padding-top:18px}
+.ef-lenke input{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.ef-fagnav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+.ef-fagnav a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;text-decoration:none}
+.ef-fagnav a:hover{text-decoration:underline}
+.btn:focus-visible,.sel:focus-visible,.ef-fagnav a:focus-visible,.ltab tr.click:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+</style>
+</head>
+<body data-side="laerer">
+<a class="tll-skip" href="#app">Hopp til innhold</a>
+<nav class="tll-site-nav tll-standalone-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav>
+<header class="top"><div class="wrap">
+  <a class="brandlink" href="/"><span class="bm">TLL</span>TLLfluenseren</a>
+  <div class="crumbs"><a href="/laererrom/">Lærerrommet</a> <span>›</span> <span>Elevfremdrift</span></div>
+  <h1>Elevfremdrift</h1>
+  <div class="sub">Les inn elevenes fremdriftsrapporter fra Teams og se hele klassen samlet – i TLL, Bransjelære og ADR. Lag prøvelenker til klassen.</div>
+</div></header>
+<main class="wrap" id="app" tabindex="-1">
+  <div class="note" style="margin-top:4px"><span aria-hidden="true">🔒</span><span><b>Personvern:</b> Rapportene leses bare i denne nettleseren. Ingenting lastes opp eller lagres på nettsiden, og oversikten forsvinner når du lukker eller laster siden på nytt. Bruk «Last ned som regneark» hvis du vil ta vare på oversikten. Vurderinger fører du i <a href="/laererrom/kompetansemal/">kompetansemålsregnskapet</a>.</span></div>
+
+  <div class="section-h"><h2>1. Les inn rapporter</h2></div>
+  <div class="panel">
+    <div class="drop" id="drop">
+      <p style="margin:0 0 10px"><b>Dra rapportfilene hit</b> (PDF eller JSON) – gjerne mange samtidig, fra alle fag.</p>
+      <label class="btn ghost" style="display:inline-block">Velg filer <input type="file" id="files" accept=".pdf,.json,application/pdf,application/json" multiple hidden></label>
+    </div>
+    <details style="margin-top:12px"><summary><b>Har eleven levert en tekstkode i stedet?</b></summary>
+      <p class="small">Lim inn én eller flere koder som starter med «TLLRAPPORT:».</p>
+      <label class="small" for="codes">Rapportkoder</label>
+      <textarea id="codes" class="codebox" placeholder="TLLRAPPORT:…"></textarea>
+      <div class="row"><button class="btn ghost" id="readcodes" type="button">Les inn kodene</button></div>
+    </details>
+    <details style="margin-top:8px"><summary><b>Slik henter du filene fra Teams</b></summary>
+      <ol class="steps-teams">
+        <li>Lag en oppgave i Teams der elevene skal levere fremdriftsrapporten (filen «fremdrift-navn-dato.pdf»).</li>
+        <li>Åpne innleveringene. Elevfilene ligger også i klassens fillager (SharePoint/OneDrive) under mappen for elevarbeid.</li>
+        <li>Last ned filene og dra dem inn i feltet over.</li>
+      </ol>
+    </details>
+    <div id="readmsg" aria-live="polite"></div>
+  </div>
+
+  <div id="overview" hidden>
+    <div class="section-h"><h2>2. Klasseoversikt</h2>
+      <div class="row"><label class="small">Kapittel <select class="sel" id="kapsel"></select></label>
+      <button class="btn ghost" id="csv" type="button">Last ned som regneark</button><button class="btn ghost" id="clear" type="button">Tøm</button></div></div>
+    <p class="small muted">Hver celle viser hvor mange aktiviteter eleven har gjort i temaet, og gjennomsnittet av beste resultat. Grønn: 80 % eller mer · gul: 50–79 % · rød: under 50 %. Trykk på en elev for detaljer.</p>
+    <div class="ltab-wrap"><table class="ltab" id="tab"></table></div>
+    <div id="detail"></div>
+  </div>
+
+  <div class="section-h" id="provelenke"><h2>3. Lag en prøvelenke til klassen</h2></div>
+  <div class="panel">
+    <p>Velg fag, kapitler, nivå og antall spørsmål. Alle elever som åpner lenken, får de samme spørsmålene. Resultatet kommer med i elevens fremdriftsrapport for faget.</p>
+    <nav class="ef-fagnav" aria-label="Fag" id="fagnav"></nav>
+    <div id="provefag"><p class="small muted">Laster kapitler …</p></div>
+  </div>
+</main>
+<footer class="kapfot"><div class="wrap">Lærerrommet · Elevfremdrift. Ingen elevdata lagres på nettstedet.</div></footer>
+<script src="/transport-logistikk-lofteoperasjoner/felles/fremdrift.js"></script>
+<script src="/transport-logistikk-lofteoperasjoner/felles/motor.js?v=ekstraprove-1"></script>
+<script src="elevfremdrift.js?v=1"></script>
+</body>
+</html>
