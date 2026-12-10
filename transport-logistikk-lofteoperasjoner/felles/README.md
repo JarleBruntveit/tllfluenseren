@@ -62,8 +62,9 @@ Kapitler uten feltet ser ut som før. Hvis forsøket faller godt ut, kan feltet 
 
 ## Faste poster i hvert kapittel (`fastePoster`)
 Alle TLL-kapitler skal ha feltet `fastePoster` i `data.js`. Da viser kapittelsiden en kompakt stripe «Alt i kapitlet»
-med de samme ti postene i samme rekkefølge: **Læringsmål, Lysark, Avatarvideo, NDLA-lenker, Nøkkelbegreper,
-Øvelsesbank, TLLpodden, Spill, Kapittelprøve, Exit ticket**.
+med de samme åtte postene i samme rekkefølge: **Læringsmål, Lysark, Avatarvideo, NDLA-lenker, Nøkkelbegreper,
+Øvelsesbank, TLLpodden, Spill**. Prøver og innlevering ligger samlet under «Når du er ferdig med temaene»:
+**Kapittelprøve (TEST) → Exit ticket (REFLEKTER) → Lever fremdrift (LEVER)** (avtalt med Jarle 10.12.2026).
 
 | Verdi | Visning |
 | --- | --- |
@@ -74,7 +75,8 @@ med de samme ti postene i samme rekkefølge: **Læringsmål, Lysark, Avatarvideo
 Disse fylles ut automatisk og trenger ikke stå i feltet: `laeringsmal` (egen side `#/laeringsmal` med temaenes læringsmål),
 `ndla` (egen side `#/ndla` med alle NDLA-lenkene), `lysark` (fra `ressurser.presentasjon`), `begreper`
 (ordboka filtrert på kapitlet), `ovelsesbank` (hvis et tema har `ovelsesbank: true`), `podkast` (når en episode finnes i `lyd/`)
-`prove` og `exit` (hvis kapitlet har `exitTicket`). Alle kan overstyres. Sider uten feltet (Norsk, bransjeteknikk) ser ut som før.
+Alle kan overstyres. `exitTicket` i `fastePoster` styrer Exit ticket-kortet nederst: lenke = klar, `'kommer'` = grått kort,
+`false` = skjult; utelatt = klar hvis kapitlet har `exitTicket`. (`prove` i `fastePoster` brukes ikke lenger – bruk `prove: false` på kapitlet.) Sider uten feltet (Norsk, bransjeteknikk) ser ut som før.
 
 ### Exit ticket (`exitTicket`)
 Liste med tre korte spørsmål: to faglige og ett om hva eleven har lært og er usikker på. Gir siden `#/exit`.

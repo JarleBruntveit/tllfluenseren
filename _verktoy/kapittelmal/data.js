@@ -24,7 +24,8 @@ TLL.registrer({
   ],
   /* Faste poster – vises likt i alle kapitler (se felles/README.md).
      Lenke = klar · false = «Ikke tilgjengelig» · utelatt = «Kommer».
-     Læringsmål, NDLA-lenker, lysark, nøkkelbegreper, øvelsesbank, podkast og kapittelprøve fylles ut automatisk. */
+     Læringsmål, NDLA-lenker, lysark, nøkkelbegreper, øvelsesbank og podkast fylles ut automatisk.
+     Kapittelprøve og Exit ticket vises nederst under «Når du er ferdig med temaene». */
   fastePoster: {
     // avatarvideo: '/video/#…',
     // spill: '/spill/minispill/?s=…',
