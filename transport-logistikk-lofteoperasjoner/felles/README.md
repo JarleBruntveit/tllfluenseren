@@ -78,7 +78,17 @@ Disse fylles ut automatisk og trenger ikke stå i feltet: `laeringsmal` (egen si
 
 ### Exit ticket (`exitTicket`)
 Liste med tre korte spørsmål: to faglige og ett om hva eleven har lært og er usikker på. Gir siden `#/exit`.
-Eleven skriver svarene og trykker «Kopier svarene» for å lime dem inn i Teams. Ingenting lagres i nettleseren.
+Svarene lagres som tekst på PC-en (samme lagringsvalg som skriveoppgavene, nøkkel `tll-<kap>-txt-exit-ticket`)
+og leveres som PDF med den felles innleveringsmalen.
+
+### Innlevering: én mal for fremdrift, kapittelprøve og exit ticket (fra 10.12.2026)
+- `rapportSkjema(el, tilbake, { innlevering: 'fremdrift' | 'prove' | 'exit', prove, exit })` i `motor.js` er det eneste
+  innleveringsskjemaet. `rapport-pdf.js` lager PDF-en: topp med elev og kapittel, oppsummeringsboks, tabell per tema, detaljer.
+- **Fremdrift gjelder bare kapitlet eleven står i.** Eleven kan krysse av for «Ta med alle kapitler» (f.eks. ved termin).
+- Kapittelprøven lagrer svarene (`svar: [[spørsmål, svar, riktig, 1/0]]`) og en id (`pid`), og kan leveres rett fra resultatsiden.
+- Filnavn: `kap2-fremdrift-…pdf`, `kap2-prove-…pdf`, `kap2-exitticket-…pdf`, `alle-kapitler-fremdrift-…pdf`.
+- Alle tre er samme rapportformat (`type: 'tllfluenseren-fremdrift'`, `versjon: 2`, `innlevering`, `omfang`, ev. `exit`),
+  så Elevfremdrift og kompetansemålsregnskapet leser dem som før. Tallene per tema teller ikke Voks og begrepskort (som Elevfremdrift).
 
 ## Bransjelære-kapitler (`bransjelaere/kapN/`)
 Bransjelære bruker den samme motoren, men har egen kapittelliste og egen prøveside:

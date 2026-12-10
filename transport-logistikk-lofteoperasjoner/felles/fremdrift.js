@@ -43,19 +43,42 @@ TLL.tekstNokler = id => ls.keys().filter(k => k && k.indexOf(PREFIX + id + '-txt
 
 /* ---------- prøver ---------- */
 TLL.lesProver = () => { try { return JSON.parse(ls.get(PROVER)) || []; } catch(e){ return []; } };
-TLL.lagreProve = r => { const all = TLL.lesProver(); all.push(r); ls.set(PROVER, JSON.stringify(all.slice(-50))); };
+/* Hver prøve får en id (pid), så den kan leveres alene. svar: [[spørsmål, elevens svar, riktig svar, 1/0], …] (fra 12.2026). */
+TLL.lagreProve = r => {
+  if (!r.pid) r.pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const all = TLL.lesProver(); all.push(r);
+  /* Svarene tar plass: behold dem bare for de 20 nyeste prøvene */
+  const kort = all.slice(-50).map((p, i, a) => i < a.length - 20 && p.svar ? Object.assign({}, p, { svar: undefined }) : p);
+  ls.set(PROVER, JSON.stringify(kort));
+  return r;
+};
+
+/* ---------- exit ticket ---------- */
+/* Svarene lagres som en tekst på kapitlet (samme regler som skriveoppgaver), så «Slett alt i kapitlet» også fjerner dem. */
+TLL.EXIT = 'exit-ticket';
+TLL.lesExit = id => { try { return JSON.parse(ls.get(TLL.tekstNokkel(id, TLL.EXIT))) || null; } catch(e){ return null; } };
+TLL.lagreExit = (id, e) => ls.set(TLL.tekstNokkel(id, TLL.EXIT), JSON.stringify(e));
 
 /* ---------- rapport ---------- */
 function fnv(str){ let h = 0x811c9dc5; for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
-const kropp = r => JSON.stringify({ t: r.type, v: r.versjon, f: r.fag, n: r.navn, k: r.klasse, d: r.laget, kap: r.kapitler, p: r.prover });
+/* i/o/e finnes bare i nyere rapporter. Er de undefined, faller de ut av JSON, så eldre rapporter får samme sjekksum. */
+const kropp = r => JSON.stringify({ t: r.type, v: r.versjon, f: r.fag, n: r.navn, k: r.klasse, d: r.laget, kap: r.kapitler, p: r.prover, i: r.innlevering, o: r.omfang, e: r.exit });
 TLL.sjekksum = r => fnv('tllfluenseren|' + kropp(r));
 
-/* minne: { kapId: { actId: tekst } } for tekster som bare ligger i minnet (delt PC) */
-TLL.lagRapport = ({ navn, klasse, kapittelId, medTekst, minne }) => {
-  const kapIds = new Set(Object.keys(TLL.kapitler));
+/* minne: { kapId: { actId: tekst } } for tekster som bare ligger i minnet (delt PC)
+   innlevering: 'fremdrift' (standard), 'prove' eller 'exit'. Alle tre bruker samme format og samme PDF-mal.
+   alle: true tar med alle kapitler. Ellers gjelder fremdriften bare kapittelId (én rapport per kapittel, avtalt 10.12.2026).
+   prove: prøven som leveres (innlevering 'prove'). exit: { sp: [[spørsmål, svar]], dato } (innlevering 'exit'). */
+TLL.lagRapport = ({ navn, klasse, kapittelId, medTekst, minne, alle, innlevering, prove, exit }) => {
+  innlevering = innlevering || 'fremdrift';
+  const bareEtt = kapittelId && !alle;
+  const kapIds = new Set(bareEtt ? [kapittelId] : Object.keys(TLL.kapitler));
   if (kapittelId) kapIds.add(kapittelId);
-  (TLL.KAPITLER || []).forEach(k => kapIds.add(k.id));
-  ls.keys().forEach(k => { const m = /^tll-(kap\d+)$/.exec(k || ''); if (m) kapIds.add(m[1]); });
+  if (!bareEtt){
+    (TLL.KAPITLER || []).forEach(k => kapIds.add(k.id));
+    ls.keys().forEach(k => { const m = /^tll-(kap\d+)$/.exec(k || ''); if (m) kapIds.add(m[1]); });
+  }
+  if (innlevering !== 'fremdrift') kapIds.clear();
   const kapitler = {};
   kapIds.forEach(id => {
     const s = TLL.lesLager(id);
@@ -70,25 +93,43 @@ TLL.lagRapport = ({ navn, klasse, kapittelId, medTekst, minne }) => {
       if (!Object.hasOwn(res, a)) paabegynt.add(a);
       if (medTekst) tekster[a] = tekst.slice(0, 5000);
     };
-    TLL.tekstNokler(id).forEach(k => lesTekst(k.split('-txt-')[1], ls.get(k)));
+    TLL.tekstNokler(id).forEach(k => { const a = k.split('-txt-')[1]; if (a !== TLL.EXIT) lesTekst(a, ls.get(k)); });
     Object.entries(minne?.[id] || {}).forEach(([a, tekst]) => lesTekst(a, tekst));
     if (id === kapittelId || Object.keys(res).length || Object.keys(tekster).length || paabegynt.size) {
       kapitler[id] = { niva: s.lvl || 0, resultater: res, tekster };
       if (paabegynt.size) kapitler[id].paabegynt = [...paabegynt];
     }
   });
+  const medKap = p => !bareEtt || (p.kap || []).includes(kapittelId);
+  const prover = innlevering === 'prove' ? (prove ? [prove] : [])
+    : innlevering === 'exit' ? [] : TLL.lesProver().filter(medKap);
+  /* Exit ticket: med i sin egen innlevering, og i fremdriften for kapitlet hvis eleven har svart */
+  let exitListe = [];
+  if (innlevering === 'exit' && exit) exitListe = [Object.assign({ kap: kapittelId }, exit)];
+  else if (innlevering === 'fremdrift' && medTekst) [...kapIds].forEach(id => {
+    const e = TLL.lesExit(id) || (minne?.[id]?.[TLL.EXIT] && JSON.parse(minne[id][TLL.EXIT]));
+    if (e && e.sp && e.sp.some(x => x[1] && x[1].trim())) exitListe.push(Object.assign({ kap: id }, e));
+  });
   const r = {
-    type: 'tllfluenseren-fremdrift', versjon: 1, fag: (TLL.FAG && TLL.FAG.id) || 'tll',
+    type: 'tllfluenseren-fremdrift', versjon: 2, fag: (TLL.FAG && TLL.FAG.id) || 'tll',
+    innlevering, omfang: bareEtt ? kapittelId : 'alle',
     navn: String(navn || '').trim().slice(0, 60), klasse: String(klasse || '').trim().slice(0, 20),
-    laget: new Date().toISOString(), kapitler, prover: TLL.lesProver()
+    laget: new Date().toISOString(), kapitler, prover
   };
+  if (exitListe.length) r.exit = exitListe.map(e => ({ kap: e.kap, dato: e.dato || r.laget, sp: e.sp.map(([q, s]) => [String(q), String(s || '').slice(0, 2000)]) }));
   r.kontroll = TLL.sjekksum(r);
   return r;
 };
+const TYPE_FIL = { fremdrift: 'fremdrift', prove: 'prove', exit: 'exitticket' };
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'elev';
-TLL.filnavn = r => `fremdrift-${slug(r.navn)}-${r.laget.slice(0,10)}.pdf`;
+/* kap2-fremdrift-ola-n-2026-12-10.pdf · kap2-prove-… · kap2-exitticket-… · alle-kapitler-fremdrift-… (eldre: fremdrift-…) */
+TLL.filnavn = r => {
+  const kap = r.innlevering === 'prove' ? ((r.prover[0] || {}).kap || []).join('-') : r.innlevering === 'exit' ? ((r.exit || [])[0] || {}).kap : r.omfang;
+  const forst = !kap || kap === 'alle' ? 'alle-kapitler' : kap;
+  return `${forst}-${TYPE_FIL[r.innlevering] || 'fremdrift'}-${slug(r.navn)}-${r.laget.slice(0,10)}.pdf`;
+};
 TLL.lastNed = async r => {
-  const { lagRapportPdf } = await import('/transport-logistikk-lofteoperasjoner/felles/rapport-pdf.js?v=adr-deler-1');
+  const { lagRapportPdf } = await import('/transport-logistikk-lofteoperasjoner/felles/rapport-pdf.js?v=innlevering-1');
   const blob = await lagRapportPdf(r, TLL);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = TLL.filnavn(r);

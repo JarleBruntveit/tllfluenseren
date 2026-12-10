@@ -19,7 +19,7 @@ Alle kapitler skal være **identisk oppbygd** og bruker én felles motor i `tran
 | Fil | Rolle |
 | --- | --- |
 | `motor.js` / `motor.css` | Alle oppgavetyper, kapittelside, prøveside, nivåer, faser, lyst/mørkt tema |
-| `fremdrift.js`, `rapport-pdf.js` | Lagring i nettleseren og elevrapport |
+| `fremdrift.js`, `rapport-pdf.js` | Lagring i nettleseren og felles innlevering (fremdrift per kapittel, kapittelprøve, exit ticket – samme PDF-mal) |
 | `kapitler.js` | Liste over publiserte kapitler (prøvesiden og lærersiden leser den) |
 | `README.md` | Feltene i `data.js` og valgfrie felt |
 
