@@ -11,6 +11,10 @@ Elever ved flere skoler bruker siden. Skriv alltid på **bokmål**, og forklar f
   `yff/`, `ungdomsbedrift/`, `norsk/`, `spill/`, `yrkesretninger/`, `video/`, `ressursbank/`, `assistent/`.
 - **Lærerrom:** `laererrom/` (Jarles) og `gjestefag/<fag>/laererrom/` (kryptert innhold, se `gjestefag/README.md`).
   Fasit og lærernotater som ikke skal være offentlige, hører hjemme i det krypterte innholdet – ikke i vanlige filer.
+- **Kompetansemålsregnskapet** (`laererrom/kompetansemal/`) er kryptert i nettleseren og lagres i Jarles egen fil. Fanen «Fremdrift» leser
+  inn elevenes fremdriftsrapporter (alle fag), kobler dem til elev etter navn, lagrer bare innholdet (ikke PDF-en) og lager forslag til
+  tilbakemelding/fremovermelding uten KI. Resultater gir aldri karakter automatisk. Elevfremdrift uten lagring: `laererrom/elevfremdrift/`.
+  Ingen lenker skal peke til de gamle ChatGPT-appene (chatgpt.site).
 - Felles filer i `assets/`: `elevflyt.css`, `global-footer.js`, `ressurser.js/.css`, `styles.css`, `vendor/` (Three.js, jsPDF, docx).
 
 ## TLL-kapitlene (viktigst)
