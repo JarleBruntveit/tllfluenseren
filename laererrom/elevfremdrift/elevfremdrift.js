@@ -48,8 +48,10 @@ function oppdaterElev(old, incoming, endret){
   for (const [id, data] of Object.entries(incoming.kapitler)){
     if (!datoer[id] || datoer[id] <= incoming.laget){ kapitler[id] = data; datoer[id] = incoming.laget; endredeKapitler[id] = endret; }
   }
-  const prover = new Map([...((old && old.data.prover) || []), ...(incoming.prover || [])].map(p => [JSON.stringify(p), p]));
-  return { data: Object.assign({}, latest, { kapitler, prover: [...prover.values()] }), datoer, endredeKapitler, n: ((old && old.n) || 0) + 1 };
+  /* Prøver med id (pid) slås sammen på id, så samme prøve levert to ganger bare vises én gang */
+  const prover = new Map([...((old && old.data.prover) || []), ...(incoming.prover || [])].map(p => [p.pid || JSON.stringify(p), p]));
+  const exit = new Map([...((old && old.data.exit) || []), ...(incoming.exit || [])].map(e => [e.kap + '|' + JSON.stringify(e.sp), e]));
+  return { data: Object.assign({}, latest, { kapitler, prover: [...prover.values()], exit: [...exit.values()] }), datoer, endredeKapitler, n: ((old && old.n) || 0) + 1 };
 }
 function leggTil(liste){
   let ok = 0, feil = 0, endret = 0;
@@ -133,7 +135,9 @@ function detalj(e){
   $('#detail').innerHTML = `<div class="panel" style="margin-top:16px">
     <div class="row"><h3 style="font-size:24px">${esc(d.navn)} <span class="muted" style="font-size:16px">${esc(d.klasse)} · ${esc(kapNavn(finnKap(valgtKap)))} · levert ${esc((e.datoer[valgtKap] || '').slice(0, 10) || '–')}${e.n > 1 ? ` · ${e.n} rapporter lest inn` : ''}</span></h3><span class="spacer"></span><button class="btn ghost" id="lukk" type="button">Lukk</button></div>
     ${e.endredeKapitler[valgtKap] ? '<div class="fb bad" style="margin:8px 0">Kontrollsummen stemmer ikke. Rapporten kan være redigert etter at den ble laget.</div>' : ''}
-    ${pr.length ? `<h4 style="margin:12px 0 4px">Prøver</h4><ul class="small">${pr.map(p => `<li>${dato(p.dato)} · ${esc(p.navn || 'Prøve')} · ${M.NIVA[p.niva || 0]} · <b>${esc(p.riktige)}/${esc(p.antall)} (${esc(p.pct)} %)</b></li>`).join('')}</ul>` : ''}
+    ${pr.length ? `<h4 style="margin:12px 0 4px">Prøver</h4><ul class="small">${pr.map(p => `<li>${dato(p.dato)} · ${esc(p.navn || 'Prøve')} · ${M.NIVA[p.niva || 0]} · <b>${esc(p.riktige)}/${esc(p.antall)} (${esc(p.pct)} %)</b>
+      ${Array.isArray(p.svar) && p.svar.length ? `<details><summary>Se svarene</summary><ol>${p.svar.map(([q, v, r, ok]) => `<li>${esc(q)}<br><span style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓' : '✗'} ${esc(v)}</span>${ok ? '' : ` <span class="muted">(riktig: ${esc(r)})</span>`}</li>`).join('')}</ol></details>` : ''}</li>`).join('')}</ul>` : ''}
+    ${(d.exit || []).filter(x => x.kap === valgtKap).map(x => `<h4 style="margin:12px 0 4px">Exit ticket <span class="muted small">${dato(x.dato)}</span></h4>${x.sp.map(([q, v], i) => `<div class="small" style="margin-top:6px"><b>${i + 1}. ${esc(q)}</b></div><div class="textview">${esc(v || '(ikke svart)')}</div>`).join('')}`).join('')}
     ${K.temaer.map(t => {
       const s = temaStat(kd, t);
       return `<h4 style="margin:16px 0 6px">${esc(t.lok)} · ${esc(t.tittel)} <span class="cell ${kl(s.snitt)}" style="font-size:12px">${s.gjort}/${s.total}${s.snitt != null ? ' · ' + s.snitt + '%' : ''}</span></h4>

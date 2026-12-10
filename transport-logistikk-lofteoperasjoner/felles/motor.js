@@ -109,7 +109,7 @@ function runFlash(st, a, done){
 function runQuiz(st, a, done, t, opts){
   opts = opts || {};
   const qs = opts.questions || shuffle(a.sp);
-  let i = 0, score = 0; const wrong = [];
+  let i = 0, score = 0; const wrong = [], svar = [];
   const draw = () => {
     const q = qs[i];
     const ord = q.fast ? q.a.map((_,k)=>k) : shuffle(q.a.map((_,k)=>k));
@@ -122,6 +122,7 @@ function runQuiz(st, a, done, t, opts){
     st.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const k = +b.dataset.k, ok = k === q.r;
       if (ok) score++; else wrong.push(q);
+      svar.push([q.q, q.a[k], q.a[q.r], ok ? 1 : 0]);
       st.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.k === q.r) x.classList.add('ok'); });
       if (!ok) b.classList.add('bad');
       $('#fb').innerHTML = `<div class="fb ${ok?'':'bad'}"><b>${ok ? 'Riktig!' : 'Ikke helt.'}</b> ${esc(q.f||'')}</div>` + nextRow(i+1 >= qs.length);
@@ -136,9 +137,10 @@ function runQuiz(st, a, done, t, opts){
       const m = {}; qs.forEach(q => { m[q._tema] = m[q._tema] || {r:0,n:0}; m[q._tema].n++; if (!wrong.includes(q)) m[q._tema].r++; });
       extra = `<div style="text-align:left;max-width:480px;margin:0 auto 16px">${Object.entries(m).map(([k,v]) =>
         `<div class="row small" style="padding:4px 0;border-top:1px solid var(--line)"><span>${esc(k)}</span><span class="spacer"></span><b style="color:${v.r===v.n?'var(--ok)':'var(--bad)'}">${v.r}/${v.n}</b></div>`).join('')}</div>`;
-      done(pct, { riktige: score, antall: qs.length, perTema: m });
+      done(pct, { riktige: score, antall: qs.length, perTema: m, svar });
     } else done(pct);
     st.innerHTML = resultBox(pct, true, `<p class="muted">${score} av ${qs.length} riktige</p>${extra}${opts.etter || ''}`);
+    if (opts.etterVis) opts.etterVis(st);
     $('#again').onclick = () => opts.restart ? opts.restart() : runQuiz(st, a, done, t);
   };
   draw();
@@ -699,33 +701,47 @@ function runBank(st, a, done, opt){
 
 const RUN = {flash:runFlash, quiz:runQuiz, tf:runTF, fill:runFill, match:runMatch, order:runOrder, sort:runSort, check:runCheck, hotspot:runHotspot, calc:runCalc, case:runCase, reflect:runReflect, sim:runSim, voks:runVoks, bank:runBank};
 
-/* =================== RAPPORTSKJEMA (felles) =================== */
-function rapportSkjema(el, tilbake){
+/* =================== INNLEVERING (felles) ===================
+   Samme skjema og samme PDF-mal for fremdrift, kapittelprøve og exit ticket (avtalt med Jarle 10.12.2026).
+   valg.innlevering: 'fremdrift' (standard) | 'prove' | 'exit'. valg.prove: prøven som leveres.
+   valg.exit(): gir { sp: [[spørsmål, svar]], dato } når eleven trykker. Fremdriften gjelder bare dette kapitlet,
+   med mindre eleven krysser av for «alle kapitler». */
+const INNLEVERING = {
+  fremdrift: { h: 'Lever fremdriften din til læreren', p: 'PDF-en viser hva du har gjort i dette kapitlet, hva som gjenstår, hva du bør øve mer på, prøvene du har tatt og det du har skrevet.', fil: 'fremdrift' },
+  prove: { h: 'Lever prøven til læreren', p: 'PDF-en viser resultatet, hvordan det gikk i hvert tema og alle spørsmålene med svarene dine.', fil: 'prove' },
+  exit: { h: 'Lever exit ticket', p: 'PDF-en viser spørsmålene og svarene dine.', fil: 'exitticket' }
+};
+function rapportSkjema(el, tilbake, valg){
+  valg = valg || {};
+  const type = INNLEVERING[valg.innlevering] ? valg.innlevering : 'fremdrift', T = INNLEVERING[type];
   let navn = '', klasse = '';
   try { const p = JSON.parse(TLL.ls.get('tll-elev') || '{}'); navn = p.navn || ''; klasse = p.klasse || ''; } catch(e){}
   const harMinne = Object.values(mem).some(m => Object.values(m || {}).some(v => v && v.trim()));
-  el.innerHTML = `<div class="panel rap">
-    <h3 style="font-size:22px">Lever fremdriften din til læreren</h3>
-    <p>Rapporten viser hvilke aktiviteter du har gjort, hva som gjenstår, resultatene dine og prøvene du har tatt. Den lages her på PC-en og sendes ikke noe sted før du selv leverer den i Teams.</p>
-    <label for="rn">Fornavn og første bokstav i etternavnet</label><input type="text" id="rn" value="${esc(navn)}" placeholder="F.eks. Ola N." autocomplete="off">
-    <label for="rk">Klasse</label><input type="text" id="rk" value="${esc(klasse)}" placeholder="F.eks. 2TLLB" autocomplete="off">
-    <div class="choice" style="margin-top:12px"><label><input type="checkbox" id="rt" checked><span><b>Ta med det jeg har skrevet</b> i skriveoppgaver og Voks${harMinne ? '' : ctx && ctx.store.saveText ? '' : ' (bare tekst som fortsatt er åpen på denne PC-en)'}.</span></label></div>
-    <div class="row" style="margin-top:10px"><button class="btn yellow" id="rdl">Last ned rapport som PDF</button><button class="btn ghost" id="rcode">Vis som tekstkode</button></div>
+  el.innerHTML = `<div class="panel rap lever-${type}">
+    <h3 style="font-size:22px">${T.h}</h3>
+    <p>${T.p} Den lages her på PC-en og sendes ikke noe sted før du selv leverer den i Teams.</p>
+    <div class="rap-felt"><div><label for="rn">Fornavn og første bokstav i etternavnet</label><input type="text" id="rn" value="${esc(navn)}" placeholder="F.eks. Ola N." autocomplete="off"></div>
+    <div><label for="rk">Klasse</label><input type="text" id="rk" value="${esc(klasse)}" placeholder="F.eks. 2TLLB" autocomplete="off"></div></div>
+    ${type === 'fremdrift' ? `<div class="choice" style="margin-top:12px"><label><input type="checkbox" id="rt" checked><span><b>Ta med det jeg har skrevet</b> i skriveoppgaver, Voks og exit ticket${harMinne ? '' : ctx && ctx.store.saveText ? '' : ' (bare tekst som fortsatt er åpen på denne PC-en)'}.</span></label>
+      ${ctx && ctx.kapId ? `<label><input type="checkbox" id="ra"><span><b>Ta med alle kapitler</b> (bare når læreren ber om en samlet rapport, f.eks. ved termin).</span></label>` : ''}</div>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn yellow" id="rdl">Last ned PDF</button><button class="btn ghost" id="rcode">Vis som tekstkode</button></div>
     <div id="rout" aria-live="polite"></div>
-    <h4 style="margin:18px 0 4px">Slik leverer du i Teams</h4>
-    <ol class="steps-teams">
+    <details class="steps-teams-d"><summary>Slik leverer du i Teams</summary><ol class="steps-teams">
       <li>Åpne oppgaven læreren har gitt i Teams (under <b>Oppgaver</b>).</li>
-      <li>Trykk <b>Legg til arbeid</b> og <b>Last opp fra denne enheten</b>. Velg PDF-en som starter med «fremdrift-» (ligger i Nedlastinger).</li>
+      <li>Trykk <b>Legg til arbeid</b> og <b>Last opp fra denne enheten</b>. Velg PDF-en som ender på «${T.fil}-navnet-ditt-dato.pdf» (ligger i Nedlastinger).</li>
       <li>Trykk <b>Lever inn</b>.</li>
       <li>Får du ikke lastet opp filen? Trykk «Vis som tekstkode», kopier koden og lim den inn i oppgaven eller i en melding til læreren.</li>
-    </ol>
+    </ol></details>
     ${tilbake ? `<p style="margin-top:14px"><a href="${tilbake}">← Tilbake</a></p>` : ''}
   </div>`;
   const lag = () => {
     const n = $('#rn').value.trim(), k = $('#rk').value.trim();
-    if (!n){ $('#rout').innerHTML = '<div class="fb bad" style="margin-top:10px">Skriv navnet ditt først, så læreren vet hvem rapporten er fra.</div>'; $('#rn').focus(); return null; }
+    if (!n){ $('#rout').innerHTML = '<div class="fb bad" style="margin-top:10px">Skriv navnet ditt først, så læreren vet hvem det er fra.</div>'; $('#rn').focus(); return null; }
     TLL.ls.set('tll-elev', JSON.stringify({ navn: n, klasse: k }));
-    return TLL.lagRapport({ navn: n, klasse: k, kapittelId: ctx?.kapId, medTekst: $('#rt').checked, minne: mem });
+    const exit = type === 'exit' && valg.exit ? valg.exit() : null;
+    if (type === 'exit' && (!exit || !exit.sp.some(x => x[1].trim()))){ $('#rout').innerHTML = '<div class="fb bad" style="margin-top:10px">Svar på spørsmålene før du leverer.</div>'; return null; }
+    return TLL.lagRapport({ navn: n, klasse: k, kapittelId: ctx?.kapId, medTekst: type !== 'fremdrift' || $('#rt').checked,
+      alle: !!($('#ra') && $('#ra').checked), minne: mem, innlevering: type, prove: valg.prove, exit });
   };
   const nedlasting = $('#rdl'), tekstkode = $('#rcode'), status = $('#rout');
   nedlasting.onclick = async () => {
@@ -735,15 +751,15 @@ function rapportSkjema(el, tilbake){
     status.textContent = 'Lager PDF …';
     try {
       await TLL.lastNed(r);
-      status.innerHTML = `<div class="fb" style="margin-top:10px">PDF-en <b>${esc(TLL.filnavn(r))}</b> er klar i Nedlastinger. Lever den i Teams slik det står nedenfor.</div>`;
+      status.innerHTML = `<div class="fb" style="margin-top:10px">PDF-en <b>${esc(TLL.filnavn(r))}</b> er klar i Nedlastinger. Lever den i Teams.</div>`;
     } catch {
       status.innerHTML = '<div class="fb bad" style="margin-top:10px">PDF-en kunne ikke lages. Prøv igjen, eller bruk «Vis som tekstkode».</div>';
     } finally {
       nedlasting.disabled = tekstkode.disabled = false;
     }
   };
-  $('#rcode').onclick = () => { const r = lag(); if (!r) return;
-    $('#rout').innerHTML = `<p class="small" style="margin-top:10px">Kopier hele koden og lim den inn i Teams:</p><textarea class="codebox" id="rc" readonly>${esc(TLL.rapportKode(r))}</textarea><div class="row"><button class="btn ghost" id="rcp">Kopier koden</button></div>`;
+  tekstkode.onclick = () => { const r = lag(); if (!r) return;
+    status.innerHTML = `<p class="small" style="margin-top:10px">Kopier hele koden og lim den inn i Teams:</p><textarea class="codebox" id="rc" readonly>${esc(TLL.rapportKode(r))}</textarea><div class="row"><button class="btn ghost" id="rcp">Kopier koden</button></div>`;
     $('#rcp').onclick = () => copyText($('#rc'), $('#rcp')); };
 }
 
@@ -982,22 +998,22 @@ function bootKapittel(){
       <p style="margin-top:14px"><a class="btn ghost" href="#/">← Tilbake til kapitlet</a></p></div>`;
   }
 
-  /* Exit ticket (valgfritt felt K.exitTicket: liste med tre korte spørsmål). Svarene lagres ikke – eleven kopierer dem til Teams. */
+  /* Exit ticket (valgfritt felt K.exitTicket: liste med tre korte spørsmål). Svarene lagres som tekst på PC-en
+     (samme lagringsvalg som skriveoppgavene) og leveres som PDF med samme mal som fremdrift og kapittelprøve. */
   function pageExit(){
     header(`<a href="#/">${KN}</a> <span>›</span> <span>Exit ticket</span>`, 'Exit ticket', 'Tre korte spørsmål – vis hva du har lært i kapitlet', false);
     const sp = K.exitTicket;
+    let lagret = null; try { lagret = JSON.parse(getText(TLL.EXIT) || 'null'); } catch(e){}
+    const svarAv = i => (lagret && lagret.sp && lagret.sp[i] && lagret.sp[i][0] === sp[i] && lagret.sp[i][1]) || '';
     app.innerHTML = `<div class="stage">
-      <div class="note"><span aria-hidden="true">🎟️</span><span>Svar kort, 1–3 setninger på hvert spørsmål. Bruk egne ord. Svarene lagres ikke på PC-en: trykk «Kopier svarene» og lim dem inn i Teams.</span></div>
-      <label class="panel" style="display:block;margin-top:14px"><b>Navn (bare for teksten du kopierer)</b><input id="exNavn" type="text" autocomplete="off" style="display:block;width:100%;margin-top:6px;padding:8px;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit"></label>
+      <div class="note"><span aria-hidden="true">🎟️</span><span>Svar kort, 1–3 setninger på hvert spørsmål. Bruk egne ord. Når du er ferdig, laster du ned en PDF og leverer den i Teams.</span></div>
       ${sp.map((q, i) => `<div class="panel" style="margin-top:14px"><label for="ex${i}"><b>${i + 1}. ${esc(q)}</b></label>
-        <textarea id="ex${i}" rows="4" style="display:block;width:100%;margin-top:8px;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit"></textarea></div>`).join('')}
-      <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button type="button" class="btn yellow" id="exKopi">Kopier svarene</button><a class="btn ghost" href="#/">← Tilbake til kapitlet</a></div>
-      <textarea id="exUt" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px"></textarea></div>`;
-    $('#exKopi').onclick = () => {
-      const ut = $('#exUt');
-      ut.value = `Exit ticket – ${K.kortnavn || 'Kap ' + K.nr} ${K.kortTittel || K.tittel}\nNavn: ${$('#exNavn').value}\n\n` + sp.map((q, i) => `${i + 1}. ${q}\nSvar: ${$('#ex' + i).value.trim() || '(ikke svart)'}`).join('\n\n');
-      copyText(ut, $('#exKopi'));
-    };
+        <textarea id="ex${i}" rows="4" class="ex-svar">${esc(svarAv(i))}</textarea></div>`).join('')}
+      <div id="exLever" style="margin-top:14px"></div>
+      <p style="margin-top:14px"><a class="btn ghost" href="#/">← Tilbake til kapitlet</a></p></div>`;
+    const les = () => ({ dato: new Date().toISOString(), sp: sp.map((q, i) => [q, $('#ex' + i).value]) });
+    sp.forEach((q, i) => $('#ex' + i).addEventListener('input', () => setText(TLL.EXIT, JSON.stringify(les()))));
+    rapportSkjema($('#exLever'), null, { innlevering: 'exit', exit: les });
   }
 
   const erListeBank = t => t.ovelsesbank && t.aktiviteter.length && t.aktiviteter.every(a => a.type === 'bank');
@@ -1115,13 +1131,15 @@ function bootKapittel(){
   function pageAvsluttende(){
     const AP = K.avsluttendeProve;
     header(`<a href="#/">${KN}</a>`, esc(AP.tittel), `${AP.sp.length} spørsmål${AP.bestaatt ? ' · ' + AP.bestaatt + ' % riktig for å bestå' : ''}`, false);
+    let sist = null;
     const start = () => {
       const qs = shuffle(AP.sp).map(q => Object.assign({ _tema: q.tema || '' }, q));
       app.innerHTML = `<div class="stage" id="stage"></div>`;
       runQuiz($('#stage'), { sp: qs }, (pct, info) => {
-        TLL.lagreProve({ dato: new Date().toISOString(), navn: AP.tittel, kap: [K.id], niva: 0, seed: null, antall: info.antall, riktige: info.riktige, pct: Math.round(pct), perTema: info.perTema });
+        sist = TLL.lagreProve({ dato: new Date().toISOString(), navn: AP.tittel, kap: [K.id], niva: 0, seed: null, antall: info.antall, riktige: info.riktige, pct: Math.round(pct), perTema: info.perTema, svar: info.svar });
       }, null, { questions: qs, perTema: true, restart: start,
-        etter: `<p style="margin:6px 0 14px">${AP.bestaatt ? `Du trenger ${AP.bestaatt} % riktige for å bestå. ` : ''}Resultatet er lagret på denne PC-en. <a href="#/rapport">Lever fremdrift til læreren →</a></p>` });
+        etter: `<p style="margin:6px 0 14px">${AP.bestaatt ? `Du trenger ${AP.bestaatt} % riktige for å bestå. ` : ''}Resultatet er lagret på denne PC-en.</p><div class="lever-prove"></div>`,
+        etterVis: st => rapportSkjema(st.querySelector('.lever-prove'), null, { innlevering: 'prove', prove: sist }) });
     };
     app.innerHTML = `<div class="stage"><div class="panel">${AP.tekst || ''}
       <div class="row" style="margin-top:14px"><a class="btn ghost" href="#/">← Tilbake</a><span class="spacer"></span><button class="btn yellow" id="apStart">Start prøven</button></div></div></div>`;
@@ -1258,7 +1276,7 @@ function bootProve(){
   const P = new URLSearchParams(location.search);
   const header = (tittel, sub) => { hdr.innerHTML = `<a class="brandlink" href="../../"><span class="bm">TLL</span>TLLfluenseren</a>
     <div class="crumbs"><a href="../">${esc(TLL.FAG.navn)}</a> <span>›</span> <span>Prøve</span></div><h1>${esc(tittel)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}`; };
-  $('#ftr').innerHTML = `${esc(TLL.FAG.navn)} · Prøvespørsmålene er egenprodusert. Resultatet lagres bare i nettleseren på denne enheten. Lever det til læreren med en fremdriftsrapport.`;
+  $('#ftr').innerHTML = `${esc(TLL.FAG.navn)} · Prøvespørsmålene er egenprodusert. Resultatet lagres bare i nettleseren på denne enheten. Når du er ferdig, laster du ned en PDF og leverer den i Teams.`;
   const kapListe = TLL.KAPITLER;
   const oppsett = () => {
     header('Prøve', 'Velg kapitler, nivå og antall spørsmål');
@@ -1288,10 +1306,12 @@ function bootProve(){
       header(tittel, `${NIVA[cfg.niva]} · ${qs.length} spørsmål${cfg.seed ? ' · samme spørsmål for hele klassen' : ''}`);
       if (!qs.length){ app.innerHTML = '<div class="stage"><p class="muted">Fant ingen spørsmål for dette valget.</p></div>'; return; }
       app.innerHTML = `<div class="stage" id="stage"></div>`;
+      let sist = null;
       runQuiz($('#stage'), { sp: qs }, (pct, info) => {
-        TLL.lagreProve({ dato: new Date().toISOString(), navn: tittel, kap: cfg.kap, niva: cfg.niva, seed: cfg.seed || null, antall: info.antall, riktige: info.riktige, pct: Math.round(pct), perTema: info.perTema });
+        sist = TLL.lagreProve({ dato: new Date().toISOString(), navn: tittel, kap: cfg.kap, niva: cfg.niva, seed: cfg.seed || null, antall: info.antall, riktige: info.riktige, pct: Math.round(pct), perTema: info.perTema, svar: info.svar });
       }, null, { questions: qs, perTema: true, restart: () => start(cfg),
-        etter: `<p style="margin:6px 0 14px">Resultatet er lagret på denne PC-en. <a href="../${((TLL.KAPITLER || []).find(x => x.id === cfg.kap[0]) || {}).sti || cfg.kap[0] + '/'}#/rapport">Lever fremdrift til læreren →</a></p>` });
+        etter: `<p style="margin:6px 0 14px">Resultatet er lagret på denne PC-en.</p><div class="lever-prove"></div>`,
+        etterVis: st => rapportSkjema(st.querySelector('.lever-prove'), null, { innlevering: 'prove', prove: sist }) });
     });
   };
   if (P.get('kap') && (P.get('seed') || P.get('start'))){

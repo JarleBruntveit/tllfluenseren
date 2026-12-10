@@ -286,6 +286,16 @@ textarea{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:2px s
 .rap .codebox{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
 .steps-teams{margin:8px 0 0;padding-left:22px}
 .steps-teams li{margin:4px 0}
+/* Felles innlevering (fremdrift, kapittelprøve, exit ticket) */
+.rap.lever-prove{border-left-color:var(--yellow)}
+.rap.lever-exit{border-left-color:var(--n3)}
+.rap-felt{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px;max-width:620px}
+.rap .choice label{font-weight:400;margin:6px 0}
+.steps-teams-d{margin-top:16px}
+.steps-teams-d summary{cursor:pointer;font-weight:600}
+.steps-teams-d summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:4px}
+.lever-prove{text-align:left;max-width:640px;margin:8px auto 0}
+.ex-svar{display:block;width:100%;margin-top:8px;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit}
 
 /* ---------- Lærerside og prøveside ---------- */
 .drop{border:3px dashed var(--line);border-radius:14px;padding:26px;text-align:center;background:var(--panel)}
