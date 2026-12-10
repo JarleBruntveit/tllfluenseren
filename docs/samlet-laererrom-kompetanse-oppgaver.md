@@ -1,6 +1,8 @@
 # Samlet Lærerrom – kompetansemål, oppgaver og innleveringer
 
-Status: Migreringsplan. **Ikke** en ferdig, sikker elevdatabase. Denne planen viderefører arkitekturen fra PR #4, som lukkes for å unngå en utdatert utviklingsgren.
+Status (10.12.2026): ChatGPT-appene er erstattet. Kompetansemålsregnskap og klassevurdering ligger i `/laererrom/kompetansemal/`, elevfremdrift og prøvelenker for alle fag i `/laererrom/elevfremdrift/`, og ressursutkast eksporteres som fil fra `/ressursbank/#/laerer`. Ingen lenker peker lenger til chatgpt.site.
+
+Opprinnelig status: Migreringsplan. **Ikke** en ferdig, sikker elevdatabase. Denne planen viderefører arkitekturen fra PR #4, som lukkes for å unngå en utdatert utviklingsgren.
 
 ## Mål og kilder
 - Én inngang: `https://tllfluenseren.no/laererrom/`, med blågrønn lærerprofil.
