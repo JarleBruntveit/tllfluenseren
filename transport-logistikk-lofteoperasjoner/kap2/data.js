@@ -78,7 +78,8 @@ TLL.registrer({
     'Hva er det viktigste du har lært i dette kapitlet, og hva er du fortsatt usikker på?'
   ],
   ressurser: {
-    presentasjon: '',
+    // KUN egenprodusert materiell her (f.eks. egne lysark). IKKE last opp forlagets presentasjon eller PDF-er.
+    presentasjon: 'https://gamma.app/docs/Kapittel-2-Planlegging-av-oppdrag-0qe4kkhh9cv3uzp',
     laerebok: 'Læreboka, kapittel 2 (s. 39–72)',
     arbeidsbok: 'Arbeidsboka, kapittel 2',
     ndlaEmne: NDLA_E,
