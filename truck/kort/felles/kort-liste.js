@@ -34,5 +34,12 @@ window.TK_DELER = [
     { nr: '6.5', tittel: 'Paller og vanskelige laster', slug: '6-5-paller-og-laster' },
     { nr: '6.6', tittel: 'Personer på trucken', slug: '6-6-personer-pa-trucken' }
   ] },
-  { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, skilt og signaler, ulykker og nødsituasjoner.', kort: [] }
+  { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, signaler, skilt, gass og avgasser, ulykker og nødsituasjoner.', kort: [
+    { nr: '7.1', tittel: 'Batterilading', slug: '7-1-batterilading' },
+    { nr: '7.2', tittel: 'Personlig verneutstyr', slug: '7-2-verneutstyr' },
+    { nr: '7.3', tittel: 'Håndsignaler og kommunikasjon', slug: '7-3-handsignaler' },
+    { nr: '7.4', tittel: 'Sikkerhetsskilt', slug: '7-4-sikkerhetsskilt' },
+    { nr: '7.5', tittel: 'Gasstruck, avgasser og fylling', slug: '7-5-gass-og-avgasser' },
+    { nr: '7.6', tittel: 'Ulykker og nødsituasjoner', slug: '7-6-ulykker-og-nod' }
+  ] }
 ];
