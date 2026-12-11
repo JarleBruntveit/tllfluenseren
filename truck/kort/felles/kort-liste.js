@@ -26,6 +26,13 @@ window.TK_DELER = [
     { nr: '5.5', tittel: 'Parkering', slug: '5-5-parkering' },
     { nr: '5.6', tittel: 'Lasterampe og lastebil', slug: '5-6-lasterampe' }
   ] },
-  { nr: 6, tittel: 'Last', tekst: 'Ta opp, flytte og sette ned last, pallreoler, klemkraft og personer på trucken.', kort: [] },
+  { nr: 6, tittel: 'Last', tekst: 'Ta opp og sette fra seg last, gaffelavstand, pallreoler, vanskelige laster og personer på trucken.', kort: [
+    { nr: '6.1', tittel: 'Ta opp en last', slug: '6-1-ta-opp-last' },
+    { nr: '6.2', tittel: 'Gaffelavstand og sentrert last', slug: '6-2-gaffelavstand' },
+    { nr: '6.3', tittel: 'Sette lasten i reolen', slug: '6-3-sette-i-reol' },
+    { nr: '6.4', tittel: 'Pallreoler og skader', slug: '6-4-pallreoler' },
+    { nr: '6.5', tittel: 'Paller og vanskelige laster', slug: '6-5-paller-og-laster' },
+    { nr: '6.6', tittel: 'Personer på trucken', slug: '6-6-personer-pa-trucken' }
+  ] },
   { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, skilt og signaler, ulykker og nødsituasjoner.', kort: [] }
 ];
