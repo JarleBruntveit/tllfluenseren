@@ -69,7 +69,7 @@
 
   /* ---------- Tilstand ---------- */
   const S = { key: null, salt: null, data: null, fil: null, filStatus: '', filLagret: null, ulagret: false, fane: 'registrer', elev: null, katalog: [], katalogFeil: '', fag: 'TLL', aar: null, inkKar: true };
-  const nyData = () => ({ format: 'tll-kmr-data', versjon: 1, opprettet: naa(), elever: [], vurderinger: [], terminer: [], egneOppgaver: [], logg: [], yffMaal: [], sosialeMaal: SOSIALE_FORSLAG.map(([tekst, ser]) => ({ id: uid(), tekst, ser, forslag: true })), sosial: [], ub: { bedrifter: [], veiledning: [], milepaler: [] } });
+  const nyData = () => ({ format: 'tll-kmr-data', versjon: 1, opprettet: naa(), elever: [], vurderinger: [], fremdrift: {}, terminer: [], egneOppgaver: [], logg: [], yffMaal: [], sosialeMaal: SOSIALE_FORSLAG.map(([tekst, ser]) => ({ id: uid(), tekst, ser, forslag: true })), sosial: [], ub: { bedrifter: [], veiledning: [], milepaler: [] } });
   function logg(hva) { S.data.logg.unshift({ tid: naa(), hva }); if (S.data.logg.length > 2000) S.data.logg.length = 2000; }
   const elevNavn = id => (S.data.elever.find(e => e.id === id) || {}).navn || '(slettet elev)';
   const aktiveVurd = () => S.data.vurderinger.filter(v => !v.slettet);
@@ -184,19 +184,28 @@
       const D = window.TRUCK_PRAKSIS;
       D.oppgaver.forEach(t => kat.push({ id: 'truck-' + t.id, gruppe: `Truck · nivå ${t.niva} – ${D.nivaer.find(n => n.n === t.niva).tittel}`, tittel: `${t.id} ${t.tittel}`, maal: t.fag === 'BT' ? ['BT4'] : t.fag === 'TLL' ? ['TLL10'] : ['BT4', 'TLL10'], url: '/truck/praksis/?ovelse=' + t.slug.slice(2) }));
     } catch (e) { feil.push('truckøvelsene'); }
-    try {
-      const base = '/transport-logistikk-lofteoperasjoner/', reg = [], tll = { registrer: d => reg.push(d) };
-      await kjorSkript(base + 'felles/kapitler.js', tll);
-      for (const k of tll.KAPITLER || []) {
-        try { await kjorSkript(base + k.sti + 'data.js', tll); } catch (e) { feil.push('kapittel ' + k.nr); }
-      }
-      reg.forEach(d => {
-        const km = [].concat(d.kompetansemal || []).map(m => Object.keys(TEKST).find(k => TEKST[k] === (m.tekst || '').trim())).filter(Boolean);
-        (d.temaer || []).forEach(t => kat.push({ id: d.id + '-' + t.id, gruppe: `TLL kap ${d.nr} – ${d.tittel}`, tittel: `Kap ${d.nr} ${t.lok} ${t.tittel}`, maal: km.length ? km : [], url: base + d.id + '/' }));
-      });
-    } catch (e) { feil.push('kapitlene'); }
+    /* Kapitlene i alle fag som bruker den felles motoren. Brukes både i oppgavelista og i fremdriften. */
+    const FAGMAPPER = [['/transport-logistikk-lofteoperasjoner/', 'TLL', 'TLL'], ['/bransjelaere/', 'BL', 'Bransjelære'], ['/bransjeteknikk/', 'BT', 'ADR']];
+    S.kap = {}; S.kapRekke = [];
+    for (const [base, fag, fagKort] of FAGMAPPER) {
+      try {
+        const reg = [], tll = { registrer: d => reg.push(d) };
+        await kjorSkript(base + 'felles/kapitler.js', tll);
+        for (const k of tll.KAPITLER || []) {
+          try { await kjorSkript(base + k.sti + 'data.js', tll); } catch (e) { feil.push(`${fagKort} ${k.kortnavn || 'kapittel ' + k.nr}`); }
+        }
+        (tll.KAPITLER || []).forEach(k => {
+          const d = reg.find(x => x.id === k.id); if (!d) return;
+          const km = [].concat(d.kompetansemal || []).map(m => Object.keys(TEKST).find(x => TEKST[x] === (m.tekst || '').trim())).filter(Boolean);
+          const navn = k.kortnavn || (fag === 'BL' ? 'BL kap ' : 'Kap ') + k.nr;
+          const info = { id: k.id, fag, fagKort, navn, tittel: k.tittel, url: base + k.sti, maal: [...new Set(km)], temaer: (d.temaer || []) };
+          S.kap[k.id] = info; S.kapRekke.push(info);
+          info.temaer.forEach(t => kat.push({ id: d.id + '-' + t.id, gruppe: fag === 'BT' ? `${navn} – ${k.tittel}` : `${fagKort} ${navn.replace(/^(BL )?Kap /, 'kap ')} – ${k.tittel}`, tittel: `${navn} ${t.lok} ${t.tittel}`, maal: info.maal, url: info.url }));
+        });
+      } catch (e) { feil.push(fagKort + '-kapitlene'); }
+    }
     S.katalog = kat; S.katalogFeil = feil.length ? 'Fikk ikke hentet ' + feil.join(', ') + '.' : '';
-    if (S.data && S.fane === 'registrer') tegn();
+    if (S.data && ['registrer', 'fremdrift', 'elevkort'].includes(S.fane)) tegn();
   }
   const alleOppgaver = () => S.katalog.concat((S.data.egneOppgaver || []).map(o => ({ ...o, gruppe: 'Egne oppgaver' })));
 
@@ -210,7 +219,7 @@
   }
 
   /* ---------- Hovedvisning ---------- */
-  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
+  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['fremdrift', 'Fremdrift'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
   function tegn() {
     const A = $('#app');
     A.innerHTML = `<div class="bar"><nav class="tabs" aria-label="Deler av registeret">${FANER.map(([k, t]) => `<button type="button" data-fane="${k}" ${S.fane === k ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
@@ -218,7 +227,7 @@
       ${S.nyereFil ? '<p class="status warn">Filen i OneDrive er nyere enn kopien i denne nettleseren (endret på en annen PC). Lås og åpne filen for å få med de nyeste endringene.</p>' : ''}
       <div id="view"></div>`;
     visStatus();
-    ({ registrer: tegnRegistrer, elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial })[S.fane]();
+    ({ registrer: tegnRegistrer, fremdrift: () => tegnFremdrift(), elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial })[S.fane]();
   }
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-fane]'); if (f) { S.fane = f.dataset.fane; if (f.dataset.elev) S.elev = f.dataset.elev; tegn(); scrollTo(0, 0); return; }
@@ -324,6 +333,7 @@
       <div class="ekPrint"><label class="chk"><input type="checkbox" id="ekKar" ${S.inkKar ? 'checked' : ''}> Ta med karakterer i utskriften</label><button type="button" class="btn sec small" id="ekSkriv">Skriv ut / lagre PDF</button></div></div>
       <div class="printHead"><h2>${esc(e.navn)} · ${esc(e.klasse || '')} · skoleår ${S.aar}</h2><p>Kompetansemålsregnskap, skrevet ut ${new Date().toLocaleDateString('nb-NO')}</p></div>
       <div class="${S.inkKar ? '' : 'utenKar'}">${fagMedMaal().map(f => fagKort(e, f)).join('')}${MAAL.YFF.length ? '' : '<section class="card"><h3>Yrkesfaglig fordypning (YFF)</h3><p class="muted">Legg inn YFF-målene dere bruker under Innstillinger, så kan du vurdere og sette karakter i YFF.</p></section>'}${ubKort(e)}${sosialKort(e)}
+      ${fremdriftSeksjon(e)}
       <section class="card"><h3>Alle vurderinger ${S.aar}</h3>${vurdListe(vurdFor(e.id).slice().reverse())}</section></div>`;
     $('#ekElev').addEventListener('change', x => { S.elev = x.target.value; tegnElevkort(); });
     $('#ekAar').addEventListener('change', x => { S.aar = x.target.value; tegnElevkort(); });
@@ -347,7 +357,7 @@
   }
   function vurdListe(vs) {
     if (!vs.length) return '<p class="muted">Ingen vurderinger dette skoleåret.</p>';
-    return `<div class="vList">${vs.map(v => `<article class="vItem" id="v-${v.id}"><div class="vTop"><span class="chip ${kKl(v.karakter)}"><span class="kv">${kTxt(v)}</span></span><div><b>${esc(v.oppgave.tittel)}</b><div class="muted">${datoTxt(v.dato)} · ${esc(v.type)} · ${v.maal.join(', ')}${v.historikk.length ? ` · endret ${v.historikk.length} ${v.historikk.length === 1 ? 'gang' : 'ganger'}` : ''}</div></div><button type="button" class="btn sec small noprint" data-vid="${v.id}">Endre</button></div>
+    return `<div class="vList">${vs.map(v => `<article class="vItem" id="v-${v.id}"><div class="vTop"><span class="chip ${kKl(v.karakter)}"><span class="kv">${kTxt(v)}</span></span><div><b>${esc(v.oppgave.tittel)}</b><div class="muted">${datoTxt(v.dato)} · ${esc(v.type)} · ${v.maal.join(', ')}${v.historikk.length ? ` · endret ${v.historikk.length} ${v.historikk.length === 1 ? 'gang' : 'ganger'}` : ''}</div></div><span class="noprint vKnapper">${v.besvarelse ? `<button type="button" class="btn sec small" data-vbesv="${v.id}">Besvarelse</button>` : ''}<button type="button" class="btn sec small" data-vid="${v.id}">Endre</button></span></div>
       ${v.tilbakemelding ? `<p><b>Faglig tilbakemelding:</b> ${esc(v.tilbakemelding)}</p>` : ''}${v.fremover ? `<p><b>Fremovermelding:</b> ${esc(v.fremover)}</p>` : ''}${v.notat ? `<p class="notat"><b>Internt notat:</b> ${esc(v.notat)}</p>` : ''}
       ${v.historikk.length ? `<details class="hist noprint"><summary>Endringshistorikk</summary><ul>${v.historikk.map(h => `<li>${esc(tidTxt(h.tid))}: ${esc(h.endring)}${h.grunn ? ` – <i>${esc(h.grunn)}</i>` : ''}</li>`).join('')}</ul></details>` : ''}</article>`).join('')}</div>`;
   }
@@ -689,6 +699,278 @@
     S.data.yffMaal.push({ kode: 'YFF' + nr, tekst: t, kilde: $('#yKilde').value.trim() }); oppdaterYff(); endret('La til YFF-mål YFF' + nr); tegnFil();
   });
   document.addEventListener('click', e => { const y = S.data && e.target.closest('[data-slettyff]'); if (y) { S.data.yffMaal = S.data.yffMaal.filter(m => m.kode !== y.dataset.slettyff); oppdaterYff(); endret('Fjernet YFF-mål ' + y.dataset.slettyff); tegnFil(); } });
+
+  /* ---------- Fremdrift fra TLLfluenseren ----------
+     Elevenes fremdriftsrapporter (PDF, JSON eller tekstkode fra kapitlene) leses inn her, kobles til eleven i registeret
+     og lagres kryptert sammen med resten av registeret. Bare innholdet lagres (resultater, skrivesvar og prøver), ikke selve PDF-en.
+     Gradering per tema: Mestrer ≥ 80 % · På vei 50–79 % · Sliter 30–49 % · Sliter mye < 30 % (snitt av beste resultat).
+     Resultatene gir aldri karakter automatisk. Læreren setter karakteren selv. */
+  const GRAD = [['mestrer', 'Mestrer', 80], ['paavei', 'På vei', 50], ['sliter', 'Sliter', 30], ['sliterMye', 'Sliter mye', 0]];
+  const gradAv = p => p == null ? null : GRAD.find(g => p >= g[2])[0];
+  const GRAD_NAVN = Object.fromEntries(GRAD.map(g => [g[0], g[1]]));
+  const normNavn = n => String(n || '').normalize('NFC').toLocaleLowerCase('nb').replace(/\s+/g, ' ').trim();
+  const kapListe = () => S.kapRekke || [];
+  const fremdriftFor = id => (S.data.fremdrift || {})[id];
+  const tekstAktivitet = a => ['reflect', 'case', 'voks', 'check'].includes(a.type);
+
+  function temaStat(kd, t) {
+    const res = (kd && kd.resultater) || {}, tek = (kd && kd.tekster) || {};
+    const acts = t.aktiviteter.filter(a => a.type !== 'voks' && a.type !== 'flash');
+    const gjort = acts.filter(a => res[a.id]);
+    const snitt = gjort.length ? Math.round(gjort.reduce((s, a) => s + (+res[a.id].best || 0), 0) / gjort.length) : null;
+    const svar = Object.keys(tek).filter(k => t.aktiviteter.some(a => k === a.id || k.startsWith(a.id + '-') || k.startsWith(a.id + '#'))).length;
+    return { gjort: gjort.length, total: acts.length, snitt, grad: gradAv(snitt), igjen: acts.length - gjort.length, svar, igjenListe: acts.filter(a => !res[a.id]) };
+  }
+  function kapStat(elevId, kapId) {
+    const K = (S.kap || {})[kapId], F = fremdriftFor(elevId); if (!K) return null;
+    const kd = F && F.kap[kapId];
+    const temaer = K.temaer.filter(t => !t.ovelsesbank).map(t => ({ t, ...temaStat(kd, t) }));
+    const g = temaer.reduce((s, x) => s + x.gjort, 0), n = temaer.reduce((s, x) => s + x.total, 0);
+    const v = temaer.filter(x => x.snitt != null).reduce((s, x) => ({ sum: s.sum + x.snitt * x.gjort, n: s.n + x.gjort }), { sum: 0, n: 0 });
+    const snitt = v.n ? Math.round(v.sum / v.n) : null;
+    const prover = ((F && F.prover) || []).filter(p => (p.kap || []).includes(kapId));
+    return { K, kd, temaer, gjort: g, total: n, pst: n ? Math.round(g / n * 100) : 0, snitt, grad: gradAv(snitt), levert: kd && kd.levert, endret: kd && kd.endret, prover, svar: kd ? Object.keys(kd.tekster || {}).length : 0 };
+  }
+
+  /* Innlesing: rapporter → forslag til elev → lagring */
+  let ventende = [];
+  function foreslaElev(navn) {
+    const n = normNavn(navn), el = S.data.elever;
+    let e = el.find(x => (x.rapportNavn || []).includes(n)); if (e) return { id: e.id, sikker: true };
+    e = el.find(x => normNavn(x.navn) === n); if (e) return { id: e.id, sikker: true };
+    const forn = n.split(' ')[0], kand = el.filter(x => x.aktiv && normNavn(x.navn).split(' ')[0] === forn);
+    if (kand.length === 1) return { id: kand[0].id, sikker: false };
+    return { id: '', sikker: false };
+  }
+  function lesInn(liste) {
+    const ok = liste.filter(r => !r.feil && r.data && typeof r.data.navn === 'string' && r.data.kapitler && typeof r.data.laget === 'string');
+    const feil = liste.length - ok.length;
+    ok.forEach(r => { ventende.push({ nr: uid(), data: r.data, endret: !!r.endret, forslag: foreslaElev(r.data.navn) }); });
+    tegnFremdrift(feil ? `${feil} ${feil === 1 ? 'fil eller kode' : 'filer eller koder'} kunne ikke leses som fremdriftsrapport.` : '');
+  }
+  function lagreVentende() {
+    const valg = [...document.querySelectorAll('#fKobling select[data-nr]')];
+    const mangler = valg.filter(s => !s.value);
+    if (mangler.length) { $('#koblErr').textContent = `Velg elev for ${mangler.length} ${mangler.length === 1 ? 'rapport' : 'rapporter'}, eller velg «Hopp over».`; mangler[0].focus(); return; }
+    S.data.fremdrift = S.data.fremdrift || {};
+    let lagret = 0, kapN = 0;
+    valg.forEach(sel => {
+      const r = ventende.find(x => x.nr === sel.dataset.nr); if (!r || sel.value === 'hopp') return;
+      const e = S.data.elever.find(x => x.id === sel.value); if (!e) return;
+      const n = normNavn(r.data.navn); e.rapportNavn = e.rapportNavn || []; if (!e.rapportNavn.includes(n) && normNavn(e.navn) !== n) e.rapportNavn.push(n);
+      const F = S.data.fremdrift[e.id] = S.data.fremdrift[e.id] || { kap: {}, prover: [], innlest: [] };
+      Object.entries(r.data.kapitler).forEach(([kapId, kd]) => {
+        const gml = F.kap[kapId];
+        if (gml && gml.levert > r.data.laget) return;
+        F.kap[kapId] = { resultater: kd.resultater || {}, tekster: kd.tekster || {}, paabegynt: kd.paabegynt || [], levert: r.data.laget, endret: r.endret, innlest: naa() };
+        kapN++;
+      });
+      const sett = new Set(F.prover.map(p => JSON.stringify(p)));
+      (r.data.prover || []).forEach(p => { const k = JSON.stringify(p); if (!sett.has(k)) { sett.add(k); F.prover.push(p); } });
+      F.innlest.unshift({ tid: naa(), laget: r.data.laget, navnIRapport: r.data.navn.slice(0, 60), endret: r.endret });
+      F.innlest.length = Math.min(F.innlest.length, 100);
+      lagret++;
+    });
+    ventende = [];
+    if (lagret) endret(`Leste inn ${lagret} ${lagret === 1 ? 'fremdriftsrapport' : 'fremdriftsrapporter'} (${kapN} kapitler)`);
+    tegnFremdrift(lagret ? '' : 'Ingen rapporter ble lagret.', lagret ? `Lagret ${lagret} ${lagret === 1 ? 'rapport' : 'rapporter'} i registeret.` : '');
+  }
+
+  const gradChip = (grad, tekst, tittel) => `<span class="gChip g-${grad || 'ingen'}" ${tittel ? `title="${esc(tittel)}"` : ''}>${tekst}</span>`;
+  const kapCelle = st => {
+    if (!st || (!st.gjort && !st.svar)) return `<td class="g-celle">${gradChip('ingen', '–', 'Ikke påbegynt')}</td>`;
+    return `<td class="g-celle">${gradChip(st.grad, `${st.pst} %${st.snitt != null ? ' · ' + st.snitt : ''}`, `${st.gjort} av ${st.total} aktiviteter gjort${st.snitt != null ? ', snitt ' + st.snitt + ' % (' + GRAD_NAVN[st.grad] + ')' : ''}`)}${st.endret ? ' <span title="Rapporten kan være endret etter at den ble laget">⚠</span>' : ''}</td>`;
+  };
+
+  function tegnFremdrift(feilMelding, okMelding) {
+    const V = $('#view'), el = S.data.elever.filter(e => e.aktiv);
+    S.fFag = S.fFag || 'TLL';
+    const kap = kapListe().filter(k => S.fFag === 'alle' || k.fag === S.fFag);
+    const harData = id => { const F = fremdriftFor(id); return F && Object.keys(F.kap).length; };
+    /* Hva sliter klassen med? Temaer der flest elever ligger på Sliter/Sliter mye */
+    const sliter = [];
+    if (S.kap) kap.forEach(k => k.temaer.filter(t => !t.ovelsesbank).forEach(t => {
+      const g = el.map(e => { const F = fremdriftFor(e.id); return F && F.kap[k.id] ? temaStat(F.kap[k.id], t) : null; }).filter(x => x && x.gjort);
+      const lav = g.filter(x => x.grad === 'sliter' || x.grad === 'sliterMye').length;
+      if (lav) sliter.push({ k, t, lav, av: g.length, mye: g.filter(x => x.grad === 'sliterMye').length });
+    }));
+    sliter.sort((a, b) => b.lav - a.lav || b.mye - a.mye);
+    V.innerHTML = `<h2>Fremdrift fra TLLfluenseren</h2>
+      <p class="muted">Les inn fremdriftsrapportene elevene leverer i Teams. Rapportene kobles til eleven og lagres kryptert i registeret, med resultater, skrivesvar og prøver – så du finner besvarelsen igjen senere. Selve PDF-filen lagres ikke. Resultatene gir aldri karakter automatisk.</p>
+      ${feilMelding ? `<p class="status bad">${esc(feilMelding)}</p>` : ''}${okMelding ? `<p class="status ok">${esc(okMelding)}</p>` : ''}
+      ${!S.kap ? '<p class="status warn">Henter kapitlene fra TLLfluenseren …</p>' : ''}
+      <section class="card noprint"><h3>Les inn rapporter</h3>
+        <div class="drop" id="fDrop"><p><b>Dra rapportfilene hit</b> (PDF eller JSON) – gjerne mange samtidig, fra alle fag.</p>
+          <button type="button" class="btn sec" id="fVelg">Velg filer …</button><input type="file" id="fFiler" accept=".pdf,.json,application/pdf,application/json" multiple hidden></div>
+        <details><summary>Har eleven levert en tekstkode?</summary><label for="fKoder">Lim inn én eller flere koder som starter med «TLLRAPPORT:»</label><textarea id="fKoder" rows="3"></textarea><button type="button" class="btn sec small" id="fLesKoder">Les inn kodene</button></details>
+        ${ventende.length ? `<form id="fKobling"><h4>Koble rapportene til elever</h4><p class="muted">Siden foreslår eleven ut fra navnet i rapporten. Sjekk forslagene. Koblingen huskes til neste gang.</p>
+          <div class="tblWrap"><table class="regTbl"><thead><tr><th>Navn i rapporten</th><th>Laget</th><th>Kapitler</th><th>Elev i registeret</th></tr></thead><tbody>
+          ${ventende.map(r => `<tr class="${r.forslag.id && !r.forslag.sikker ? 'sjekk' : ''}"><th scope="row">${esc(r.data.navn)} <span class="muted">${esc(r.data.klasse || '')}</span>${r.endret ? ' <span class="gChip g-sliterMye" title="Kontrollsummen stemmer ikke">Kan være endret</span>' : ''}</th><td>${esc(tidTxt(r.data.laget))}</td>
+            <td>${Object.keys(r.data.kapitler).map(id => esc((S.kap && S.kap[id] && S.kap[id].navn) || id)).join(', ')}</td>
+            <td><select data-nr="${r.nr}" aria-label="Elev for ${esc(r.data.navn)}"><option value="">– Velg elev –</option>${S.data.elever.map(e => `<option value="${e.id}" ${r.forslag.id === e.id ? 'selected' : ''}>${esc(e.navn)}${e.aktiv ? '' : ' (deaktivert)'}</option>`).join('')}<option value="hopp">Hopp over</option></select>${r.forslag.id && !r.forslag.sikker ? '<div class="muted small">Forslag – sjekk</div>' : ''}</td></tr>`).join('')}
+          </tbody></table></div>
+          <div class="actions"><button class="btn" type="submit">Lagre i registeret</button><button class="btn sec" type="button" id="fAvbryt">Avbryt</button><p class="err" role="alert" id="koblErr"></p></div></form>` : ''}
+      </section>
+      ${!el.length ? `<p class="status warn">Du har ingen aktive elever ennå. <button type="button" class="linkBtn" data-fane="elever">Legg til elever →</button></p>` : `
+      <section class="card"><div class="fkHead"><h3>Samlet oversikt</h3>
+        <label class="inline">Fag <select id="fFag">${[['alle', 'Alle fag'], ['TLL', 'Transport, logistikk og løfteoperasjoner'], ['BL', 'Bransjelære'], ['BT', 'Bransjeteknikk – ADR']].map(([v, t]) => `<option value="${v}" ${S.fFag === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+        <p class="muted small">Hver celle: andel aktiviteter gjort i kapitlet · snitt av beste resultat. Farge: ${GRAD.map(g => gradChip(g[0], g[1])).join(' ')} ${gradChip('ingen', 'Ikke påbegynt')}. Trykk på en elev for detaljer.</p>
+        <div class="tblWrap"><table class="regTbl fTbl"><thead><tr><th>Elev</th>${kap.map(k => `<th title="${esc(k.tittel)}">${esc(k.navn)}</th>`).join('')}<th>Sist levert</th></tr></thead><tbody>
+        ${el.map(e => { const F = fremdriftFor(e.id); const sist = F && F.innlest[0];
+          return `<tr><th scope="row"><button type="button" class="linkBtn" data-fane="elevkort" data-elev="${e.id}" data-tilfremdrift="1">${esc(e.navn)}</button></th>${kap.map(k => kapCelle(harData(e.id) ? kapStat(e.id, k.id) : null)).join('')}<td>${sist ? datoTxt(sist.laget.slice(0, 10)) : '<span class="muted">Ingen rapport</span>'}</td></tr>`; }).join('')}
+        </tbody></table></div></section>
+      <section class="card"><h3>Dette sliter klassen mest med</h3>
+        ${sliter.length ? `<ol class="sliterListe">${sliter.slice(0, 10).map(x => `<li><b>${esc(x.k.navn)} ${esc(x.t.lok)} ${esc(x.t.tittel)}</b> – ${x.lav} av ${x.av} elever sliter${x.mye ? ` (${x.mye} sliter mye)` : ''}</li>`).join('')}</ol>` : '<p class="muted">Ingen temaer der elever sliter ennå, eller ingen rapporter er lest inn.</p>'}
+      </section>`}`;
+    const fil = $('#fFiler');
+    $('#fVelg').addEventListener('click', () => fil.click());
+    fil.addEventListener('change', e => { lesFiler(e.target.files); e.target.value = ''; });
+    const d = $('#fDrop');
+    ['dragenter', 'dragover'].forEach(t => d.addEventListener(t, ev => { ev.preventDefault(); d.classList.add('on'); }));
+    ['dragleave', 'drop'].forEach(t => d.addEventListener(t, ev => { ev.preventDefault(); d.classList.remove('on'); }));
+    d.addEventListener('drop', ev => lesFiler(ev.dataTransfer.files));
+    $('#fLesKoder').addEventListener('click', () => { lesInn(window.TLL.lesRapporter($('#fKoder').value)); });
+    if ($('#fKobling')) { $('#fKobling').addEventListener('submit', e => { e.preventDefault(); lagreVentende(); }); $('#fAvbryt').addEventListener('click', () => { ventende = []; tegnFremdrift(); }); }
+    if ($('#fFag')) $('#fFag').addEventListener('change', e => { S.fFag = e.target.value; tegnFremdrift(); });
+  }
+  function lesFiler(files) {
+    Promise.all([...files].map(f => f.text().then(t => window.TLL.lesRapporter(t)).catch(() => [{ feil: 'fil' }]))).then(r => lesInn(r.flat()));
+  }
+
+  /* Elevkortet: fremdrift per fag og kapittel, gjenstår, sliter, besvarelser og karakter */
+  function fremdriftSeksjon(e) {
+    const F = fremdriftFor(e.id);
+    if (!S.kap) return '<section class="card"><h3>Fremdrift i kapitlene</h3><p class="muted">Henter kapitlene fra TLLfluenseren …</p></section>';
+    if (!F || !Object.keys(F.kap).length) return `<section class="card" id="ekFremdrift"><h3>Fremdrift i kapitlene</h3><p class="muted">Ingen fremdriftsrapporter er lest inn for ${esc(e.navn)}. <button type="button" class="linkBtn noprint" data-fane="fremdrift">Les inn rapporter →</button></p></section>`;
+    const fag = [['TLL', FAG.TLL], ['BL', FAG.BL], ['BT', 'Bransjeteknikk – ADR']];
+    return `<section class="card" id="ekFremdrift"><h3>Fremdrift i kapitlene</h3>
+      <p class="muted small">Fra fremdriftsrapportene på TLLfluenseren. Gradering per tema: ${GRAD.map(g => gradChip(g[0], g[1] + (g[2] ? ' ≥ ' + g[2] + ' %' : ''))).join(' ')}</p>
+      ${fag.map(([f, navn]) => {
+        const kap = kapListe().filter(k => k.fag === f).map(k => kapStat(e.id, k.id));
+        const startet = kap.filter(st => st.gjort || st.svar);
+        if (!startet.length && f !== 'TLL') return '';
+        const sliter = [], gjenstar = [], mestrer = [];
+        kap.forEach(st => st.temaer.forEach(x => {
+          const lbl = `${st.K.navn} ${x.t.lok} ${x.t.tittel}`;
+          if (x.grad === 'sliterMye' || x.grad === 'sliter') sliter.push({ lbl, x });
+          if (x.grad === 'mestrer') mestrer.push(lbl);
+        }));
+        kap.filter(st => st.gjort || st.svar).forEach(st => { const t = st.temaer.filter(x => x.igjen); if (t.length) gjenstar.push({ st, t, n: t.reduce((a, x) => a + x.igjen, 0) }); });
+        sliter.sort((a, b) => a.x.snitt - b.x.snitt);
+        const ikkeStartet = kap.filter(st => !st.gjort && !st.svar).map(st => st.K.navn);
+        return `<div class="fFag"><h4>${esc(navn)}</h4>
+          <div class="tblWrap"><table class="regTbl"><thead><tr><th>Kapittel</th><th>Gjort</th><th title="Snitt av beste resultat i aktivitetene eleven har gjort">Mestring (av det som er gjort)</th><th>Prøver</th><th>Skrivesvar</th><th>Levert</th><th class="noprint"></th></tr></thead><tbody>
+          ${kap.map(st => `<tr><th scope="row" class="kapNavn"><b>${esc(st.K.navn)}</b><span class="muted">${esc(st.K.tittel)}</span></th><td class="nw">${st.gjort}/${st.total} · ${st.pst} %</td>
+            <td>${st.snitt != null ? gradChip(st.grad, `${GRAD_NAVN[st.grad]} · ${st.snitt} %`) : gradChip('ingen', 'Ikke påbegynt')}${st.endret ? ' <span title="Rapporten kan være endret">⚠</span>' : ''}</td>
+            <td>${st.prover.length ? st.prover.map(p => `${esc(p.pct)} %`).join(', ') : '–'}</td><td>${st.svar || '–'}</td><td>${st.levert ? datoTxt(st.levert.slice(0, 10)) : '–'}</td>
+            <td class="noprint">${st.gjort || st.svar ? `<span class="vKnapper"><button type="button" class="btn sec small" data-besvarelse="${esc(st.K.id)}">Besvarelse</button><button type="button" class="btn sec small" data-kapkarakter="${esc(st.K.id)}">Sett karakter</button></span>` : ''}</td></tr>`).join('')}
+          </tbody></table></div>
+          <div class="grid3 fLister">
+            <div><h5>Sliter med</h5>${sliter.length ? `<ul>${sliter.map(s => `<li>${gradChip(s.x.grad, s.x.snitt + ' %')} ${esc(s.lbl)}</li>`).join('')}</ul>` : '<p class="muted">Ingen temaer under 50 %.</p>'}</div>
+            <div><h5>Gjenstår</h5>${gjenstar.length || ikkeStartet.length ? `<ul>${gjenstar.map(g => `<li><b>${esc(g.st.K.navn)}:</b> ${g.n} ${g.n === 1 ? 'aktivitet' : 'aktiviteter'} igjen i ${g.t.length} ${g.t.length === 1 ? 'tema' : 'temaer'} <span class="muted">(${g.t.map(x => esc(x.t.lok)).join(', ')})</span></li>`).join('')}${ikkeStartet.length ? `<li><b>Ikke påbegynt:</b> ${ikkeStartet.map(esc).join(', ')}</li>` : ''}</ul>` : '<p class="muted">Alt er gjort.</p>'}</div>
+            <div><h5>Mestrer</h5>${mestrer.length ? `<ul>${mestrer.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '<p class="muted">Ingen temaer over 80 % ennå.</p>'}</div>
+          </div></div>`;
+      }).join('')}
+      <details class="noprint"><summary>Innleste rapporter (${F.innlest.length})</summary><ul class="small">${F.innlest.map(i => `<li>${esc(tidTxt(i.tid))}: rapport laget ${esc(tidTxt(i.laget))}, navn i rapporten «${esc(i.navnIRapport)}»${i.endret ? ' – <b>kontrollsummen stemmer ikke</b>' : ''}</li>`).join('')}</ul></details>
+    </section>`;
+  }
+
+  /* Besvarelsen: resultater og skrivesvar per tema. Fra lagret fremdrift eller fra kopien i en vurdering. */
+  function besvarelseHtml(K, kd) {
+    const res = (kd && kd.resultater) || {}, tek = (kd && kd.tekster) || {};
+    const brukt = new Set();
+    const html = K.temaer.map(t => {
+      const st = temaStat(kd, t);
+      const svar = t.aktiviteter.map(a => {
+        const nokler = Object.keys(tek).filter(k => k === a.id || k.startsWith(a.id + '-') || k.startsWith(a.id + '#'));
+        nokler.forEach(k => brukt.add(k));
+        return nokler.map(k => `<div class="svar"><b>${esc(a.tittel)}</b>${a.q ? ` <span class="muted">– ${esc(a.q)}</span>` : ''}<div class="svarTekst">${esc(tek[k])}</div></div>`).join('');
+      }).join('');
+      const rader = t.aktiviteter.filter(a => res[a.id]).map(a => `<li>${esc(a.tittel)}: <b>${esc(res[a.id].best)} %</b>${res[a.id].n > 1 ? ` <span class="muted">(${esc(res[a.id].n)} forsøk)</span>` : ''}</li>`).join('');
+      if (!rader && !svar) return '';
+      return `<h4>${esc(t.lok)} ${esc(t.tittel)} ${st.snitt != null ? gradChip(st.grad, st.snitt + ' %') : ''}</h4>${rader ? `<ul class="small">${rader}</ul>` : ''}${svar}`;
+    }).join('');
+    const rest = Object.keys(tek).filter(k => !brukt.has(k)).map(k => `<div class="svar"><b>${esc(k)}</b><div class="svarTekst">${esc(tek[k])}</div></div>`).join('');
+    return (html + rest) || '<p class="muted">Ingen resultater eller skrivesvar i rapporten for dette kapitlet.</p>';
+  }
+  function visBesvarelse(elevId, kapId, kopi) {
+    const K = S.kap && S.kap[kapId]; if (!K) return;
+    const kd = kopi || (fremdriftFor(elevId) || { kap: {} }).kap[kapId];
+    modal(`<h2>Besvarelse – ${esc(K.navn)}</h2><p class="muted">${esc(elevNavn(elevId))} · ${esc(K.tittel)}${kd && kd.levert ? ' · rapport laget ' + esc(tidTxt(kd.levert)) : ''}${kopi ? ' · kopi lagret da karakteren ble satt' : ''}</p>
+      <div class="besvarelse">${besvarelseHtml(K, kd)}</div>
+      <div class="actions"><button class="btn" value="avbryt" formnovalidate>Lukk</button></div>`, () => { });
+  }
+
+  /* Forslag til tilbakemelding og fremovermelding, ut fra resultatene (uten KI). Læreren redigerer før lagring. */
+  function lagMeldinger(elevId, kapId) {
+    const st = kapStat(elevId, kapId); if (!st) return { tb: '', fm: '' };
+    const fornavn = elevNavn(elevId).split(' ')[0];
+    const navn = x => `${x.t.lok} ${x.t.tittel.charAt(0).toLowerCase()}${x.t.tittel.slice(1)}`;
+    const liste = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' og ' + a[a.length - 1];
+    const mestrer = st.temaer.filter(x => x.grad === 'mestrer'), paavei = st.temaer.filter(x => x.grad === 'paavei');
+    const sliter = st.temaer.filter(x => x.grad === 'sliter' || x.grad === 'sliterMye').sort((a, b) => a.snitt - b.snitt);
+    const ikke = st.temaer.filter(x => !x.gjort), igjen = st.temaer.filter(x => x.gjort && x.igjen);
+    const tb = [];
+    tb.push(`${fornavn}, du har gjort ${st.gjort} av ${st.total} aktiviteter i ${st.K.navn.replace(/^Kap/, 'kapittel')} «${st.K.tittel}» (${st.pst} %).`);
+    if (mestrer.length) tb.push(`Du viser god forståelse i ${liste(mestrer.map(navn))}.`);
+    if (paavei.length) tb.push(`I ${liste(paavei.map(navn))} er du godt i gang, men har noe igjen før du er helt trygg.`);
+    if (sliter.length) tb.push(`${liste(sliter.map(navn)).replace(/^./, c => c.toUpperCase())} ${sliter.length === 1 ? 'er' : 'er'} området der du har lavest resultat så langt.`);
+    if (st.svar) tb.push(`Du har levert ${st.svar} ${st.svar === 1 ? 'skrivesvar' : 'skrivesvar'}.`);
+    if (st.prover.length) { const b = Math.max(...st.prover.map(p => +p.pct || 0)); tb.push(`Beste prøveresultat i kapitlet er ${b} %.`); }
+    const fm = [];
+    if (sliter.length) fm.push(`Gå tilbake til ${liste(sliter.slice(0, 2).map(navn))}. Start med begrepskortene (Lær) og ta oppgavene på nivå Nybegynner eller Trygg på nytt til du får over 80 %.`);
+    if (igjen.length) fm.push(`Fullfør aktivitetene som gjenstår i ${liste(igjen.slice(0, 3).map(navn))}.`);
+    if (ikke.length) fm.push(`Du har ikke startet på ${liste(ikke.slice(0, 3).map(navn))}${ikke.length > 3 ? ` (og ${ikke.length - 3} til)` : ''}. Ta dem i rekkefølge.`);
+    if (!sliter.length && !igjen.length && !ikke.length) fm.push(`Du har gjort alt i kapitlet med godt resultat. Neste steg er å bruke kunnskapen: ta Ekspert-oppgavene og Voks-oppgaven, og forklar en medelev hvordan du løser en av casene.`);
+    else if (!sliter.length && mestrer.length) fm.push(`Når du er ferdig, kan du utfordre deg med Ekspert-oppgavene i ${navn(mestrer[0])}.`);
+    if (!st.svar && st.temaer.some(x => x.t.aktiviteter.some(tekstAktivitet))) fm.push('Skriv svar på Tenk- og Voks-oppgavene også, så viser du hvordan du tenker – ikke bare hva du husker.');
+    return { tb: tb.join(' '), fm: fm.join(' ') };
+  }
+
+  function kapKarakter(elevId, kapId) {
+    const st = kapStat(elevId, kapId); if (!st) return;
+    const m = lagMeldinger(elevId, kapId);
+    const tittel = `${st.K.navn} ${st.K.tittel}`;
+    const f = modal(`<h2>Sett karakter – ${esc(st.K.navn)}</h2><p class="muted">${esc(elevNavn(elevId))} · ${esc(st.K.tittel)} · ${st.gjort}/${st.total} aktiviteter${st.snitt != null ? ' · snitt ' + st.snitt + ' % (' + GRAD_NAVN[st.grad] + ')' : ''}</p>
+      <p class="scale">Resultatene er grunnlag, ikke fasit. Les besvarelsen og sett karakteren ut fra kompetansen eleven viser. <button type="button" class="linkBtn" id="kVis">Les besvarelsen</button></p>
+      <div class="grid3"><div><label>Karakter</label><div class="kar">${karSel('k', '')}${tendSel('t', '')}</div></div><div><label for="kDato">Dato</label><input id="kDato" name="dato" type="date" value="${idag()}" required></div><div><label>Status</label>${statSel('st', 'vurdert')}</div></div>
+      <label for="kTit">Tittel</label><input id="kTit" name="tit" value="${esc(tittel)}" maxlength="140" required>
+      <details class="maalBox" ${st.K.maal.length ? '' : 'open'}><summary>Kompetansemål: <b>${st.K.maal.join(', ') || 'velg'}</b></summary>${maalVelger(st.K.maal, 'kMaal')}</details>
+      <label for="kTb">Faglig tilbakemelding <span class="muted">(forslag – rediger)</span></label><textarea id="kTb" name="tb" rows="4" maxlength="2000">${esc(m.tb)}</textarea>
+      <label for="kFm">Fremovermelding <span class="muted">(forslag – rediger)</span></label><textarea id="kFm" name="fm" rows="4" maxlength="2000">${esc(m.fm)}</textarea>
+      <button type="button" class="linkBtn" id="kNytt">Lag nytt forslag ut fra resultatene</button>
+      <label for="kNo">Internt notat</label><textarea id="kNo" name="no" rows="2" maxlength="1000" placeholder="Bare for deg"></textarea>
+      <p class="err" role="alert"></p>
+      <div class="actions"><button class="btn" type="submit">Lagre vurderingen</button><button class="btn sec" value="avbryt" formnovalidate>Avbryt</button></div>`, f => {
+      const g = n => f.elements[n].value.trim(), stat = g('st'), k = g('k'), err = f.querySelector('.err');
+      const maal = [...f.querySelectorAll('input[name=kMaal]:checked')].map(c => c.value);
+      if (stat === 'vurdert' && !k) { err.textContent = 'Velg karakter, eller endre status.'; return false; }
+      if (!maal.length) { err.textContent = 'Velg minst ett kompetansemål.'; return false; }
+      if (!g('tit')) { err.textContent = 'Skriv en tittel.'; return false; }
+      if (g('dato') > idag()) { err.textContent = 'Datoen kan ikke være fram i tid.'; return false; }
+      const oppId = 'kapittel:' + kapId;
+      if (aktiveVurd().some(v => v.elev === elevId && v.dato === g('dato') && v.oppgave.id === oppId)) { err.textContent = 'Eleven har allerede en vurdering av dette kapitlet i dag. Endre den i elevkortet.'; return false; }
+      const kd = st.kd || {};
+      S.data.vurderinger.push({ id: uid(), elev: elevId, dato: g('dato'), maal, oppgave: { id: oppId, tittel: g('tit'), url: st.K.url }, type: 'Rapport fra TLLfluenseren', status: stat, karakter: stat === 'vurdert' && k ? +k : null, tendens: stat === 'vurdert' && k ? g('t') : '', tilbakemelding: g('tb'), fremover: g('fm'), notat: g('no'), batch: null, opprettet: naa(), historikk: [],
+        besvarelse: { kap: kapId, levert: kd.levert || null, resultater: kd.resultater || {}, tekster: kd.tekster || {}, gjort: st.gjort, total: st.total, snitt: st.snitt } });
+      endret(`Vurderte ${st.K.navn} for ${elevNavn(elevId)}${k ? ' (' + k + ')' : ''}`); tegn();
+    });
+    f.querySelector('#kVis').addEventListener('click', () => visBesvarelseInline(f, st));
+    f.querySelector('#kNytt').addEventListener('click', () => { const n = lagMeldinger(elevId, kapId); f.elements.tb.value = n.tb; f.elements.fm.value = n.fm; });
+  }
+  function visBesvarelseInline(f, st) {
+    let d = f.querySelector('.besvarelse');
+    if (d) { d.remove(); return; }
+    d = document.createElement('div'); d.className = 'besvarelse'; d.innerHTML = besvarelseHtml(st.K, st.kd);
+    f.querySelector('.scale').after(d);
+  }
+  document.addEventListener('click', e => {
+    if (!S.data) return;
+    const b = e.target.closest('[data-besvarelse]'); if (b) { visBesvarelse(S.elev, b.dataset.besvarelse); return; }
+    const k = e.target.closest('[data-kapkarakter]'); if (k) { kapKarakter(S.elev, k.dataset.kapkarakter); return; }
+    const v = e.target.closest('[data-vbesv]'); if (v) { const x = S.data.vurderinger.find(y => y.id === v.dataset.vbesv); if (x && x.besvarelse) visBesvarelse(x.elev, x.besvarelse.kap, x.besvarelse); return; }
+    if (e.target.closest('[data-tilfremdrift]')) setTimeout(() => { const s = $('#ekFremdrift'); if (s) s.scrollIntoView(); }, 0);
+  });
 
   /* ---------- Start ---------- */
   if (!window.crypto || !crypto.subtle || !window.indexedDB) { $('#lock').innerHTML = '<p class="status bad">Nettleseren støtter ikke kryptering her. Bruk en oppdatert Edge eller Chrome, på https://tllfluenseren.no.</p>'; return; }
