@@ -1,0 +1,131 @@
+/* Truckkort – felles utseende for temakortene i Lær-fasen.
+   Et kort = ett tema: startspørsmål, tegning/simulator, fire bokser, HUSK,
+   «Hvorfor?», kontrollspørsmål, praktisk oppgave og lærerdel.
+   To visninger: «Les selv» (hele kortet) og «Gjennomgang i klassen» (ett steg om gangen). */
+:root{--tk-y:#f2b84b;--tk-ink:#f5f7f9;--tk-zone:#0e1820;--tk-bad:#ff6b5e;--tk-warn:#f0a63a;--tk-good:#8cd6ae;--tk-dark:#10161c}
+.tk-wrap{max-width:1080px;margin:0 auto;padding:8px 0 120px}
+.tk{background:linear-gradient(180deg,var(--panel),#0f1820);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.tk-stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--tk-y) 0 18px,var(--tk-dark) 18px 36px)}
+.tk-head{padding:22px clamp(16px,3vw,34px) 10px;display:grid;gap:12px}
+.tk-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk-num{background:var(--tk-y);color:var(--tk-dark);border-radius:50%;min-width:38px;height:38px;padding:0 6px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.tk-tag{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px;color:var(--muted)}
+.tk-tag.laer{background:var(--tk-y);border-color:var(--tk-y);color:var(--tk-dark)}
+.tk h1{font-size:clamp(36px,6vw,56px);line-height:1;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.tk-rule{font-size:clamp(17px,2vw,20px);line-height:1.5;margin:0;color:var(--muted);max-width:62ch}
+.tk-modes{display:flex;gap:8px;flex-wrap:wrap}
+.tk-modes button,.tk-seg button,.tk-btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tk-modes button[aria-pressed=true],.tk-seg button[aria-pressed=true]{background:var(--tk-y);border-color:var(--tk-y);color:var(--tk-dark)}
+.tk button:focus-visible,.tk a:focus-visible,.tk summary:focus-visible,.tk input:focus-visible,.tk-bar button:focus-visible,.tk-nav a:focus-visible{outline:3px solid var(--tk-y);outline-offset:3px}
+
+.tk-st{padding:22px clamp(16px,3vw,34px);border-top:1px solid var(--line)}
+.tk-st h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;margin:0 0 12px}
+.tk-q{font-size:clamp(26px,4.4vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
+.tk-q small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:10px}
+.tk p,.tk li{line-height:1.6}
+
+/* Tegning + kontroller */
+.tk-sim{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.tk-sim{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.tk-fig{position:relative;background:var(--tk-zone);border:1px solid var(--line);border-radius:16px;width:100%;margin:0 auto}
+.tk-fig svg{display:block;width:100%;height:auto}
+.tk-fig text{fill:var(--muted);font:600 13px Inter,system-ui,sans-serif}
+.tk-status{font-size:clamp(22px,3vw,28px);font-weight:900;padding:10px 14px;border-radius:12px;border:2px solid currentColor;margin:0 0 14px;color:var(--tk-good)}
+.tk-status.warn{color:var(--tk-warn)}.tk-status.bad{color:var(--tk-bad)}
+.tk-ctl{display:grid;gap:14px}
+.tk-ctl label{display:grid;gap:2px;font-weight:700}
+.tk-ctl output{font-weight:600;color:var(--muted)}
+.tk-ctl input[type=range]{width:100%;height:44px;accent-color:var(--tk-y)}
+.tk-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tk-hint{font-size:15px;color:var(--muted);margin:2px 0 0}
+.tk-try{font-size:15px;margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.tk-readout{display:grid;gap:8px}
+.tk-meter{display:grid;gap:4px;font-size:15px}
+.tk-meter .bar{height:16px;border-radius:8px;background:#1b2935;overflow:hidden}
+.tk-meter .bar i{display:block;height:100%;width:0;background:var(--tk-y);transition:width .2s}
+.tk-meter .bar i.mot{background:var(--tk-good)}
+.tk-meter b{font-variant-numeric:tabular-nums}
+
+/* Fire bokser og HUSK */
+.tk-boxes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tk-box{border:2px solid var(--tk-y);border-radius:14px;overflow:hidden;background:var(--bg)}
+.tk-box h3{background:var(--tk-y);color:var(--tk-dark);font-size:18px;margin:0;padding:7px 12px;text-align:center}
+.tk-box p{margin:0;padding:12px;display:flex;gap:12px;align-items:flex-start}
+.tk-box svg{flex:none;width:34px;height:34px;color:var(--tk-ink)}
+.tk-husk{display:flex;gap:14px;align-items:center;background:#1f1a0d;border:2px solid var(--tk-y);border-left-width:10px;border-radius:14px;padding:14px 18px;font-size:clamp(17px,2vw,20px);line-height:1.45}
+.tk-husk b{color:var(--tk-y);font-weight:900;letter-spacing:.06em}
+
+/* Utfellbare deler */
+.tk details{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg)}
+.tk summary{min-height:52px;display:flex;align-items:center;font-weight:850;font-size:20px;cursor:pointer}
+.tk details p,.tk details li{max-width:70ch;color:var(--text)}
+.tk details ul{padding-left:20px}
+
+/* Kontrollspørsmål */
+.tk-quiz{display:grid;gap:16px}
+.tk-quiz fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0}
+.tk-quiz legend{font-weight:750;padding:0 4px}
+.tk-quiz button{display:block;width:100%;text-align:left;min-height:44px;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 16px/1.4 inherit;font-family:inherit;cursor:pointer}
+.tk-quiz button.r{border-color:var(--tk-good);background:#173326}
+.tk-quiz button.w{border-color:var(--tk-bad);background:#3a1c1a}
+.tk-fb{margin:8px 0 0;font-size:15px}
+
+/* Praktisk oppgave */
+.tk-task{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tk-task ol{margin:8px 0 0;padding-left:22px}
+.tk-hms{border-left:6px solid var(--tk-bad);background:#2a1716;padding:12px 16px;border-radius:10px}
+.tk-hms b{color:var(--tk-bad)}
+
+/* Velg-riktige (kort 3.7) */
+.tk-pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tk-pick button{min-height:56px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:700 16px/1.35 inherit;font-family:inherit;cursor:pointer}
+.tk-pick button.r{border-color:var(--tk-good);background:#173326}
+.tk-pick button.w{border-color:var(--tk-bad);background:#3a1c1a}
+
+/* Forrige/neste kort */
+.tk-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tk-nav a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;min-height:64px}
+.tk-nav a:hover{border-color:rgba(242,184,75,.6)}
+.tk-nav small{color:var(--muted);font-weight:700}
+.tk-nav .neste{text-align:right;grid-column:2}
+.tk-nav strong{font-size:17px}
+
+/* Gjennomgangsmodus */
+.tk-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:8px;align-items:center;background:var(--tk-dark);border:1px solid var(--line);color:#fff;padding:8px;border-radius:16px;box-shadow:0 8px 24px #0008;z-index:50}
+.tk-bar button{min-height:48px;min-width:100px;border-radius:12px;border:0;background:var(--tk-y);color:var(--tk-dark);font-weight:850;font-size:16px;font-family:inherit;cursor:pointer}
+.tk-bar button:disabled{opacity:.35;cursor:default}
+.tk-bar span{padding:0 8px;font-variant-numeric:tabular-nums;font-weight:700}
+body.tk-pres .tk-bar{display:flex}
+body.tk-pres .tk-st.skjult{display:none}
+body.tk-pres .tk{font-size:19px}
+body.tk-pres .tk-nav{display:none}
+body.tk-pres .tk-st.na{animation:tkInn .35s ease-out}
+@keyframes tkInn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.tk *,.tk-bar{animation:none!important;transition:none!important}}
+
+/* Oversiktssiden */
+.tk-deler{display:grid;gap:14px;padding-bottom:80px}
+.tk-del{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px clamp(14px,3vw,26px)}
+.tk-del>div:first-child{display:flex;gap:14px;align-items:center}
+.tk-del h2{margin:0;font-size:clamp(22px,3vw,28px)}
+.tk-del .delnr{background:var(--panel2);border:1px solid var(--line);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.tk-del.aktiv .delnr{background:var(--tk-y);color:var(--tk-dark);border-color:var(--tk-y)}
+.tk-del p{color:var(--muted);margin:10px 0 0}
+.tk-kortliste{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tk-kortliste a{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;font-weight:750}
+.tk-kortliste a:hover{border-color:rgba(242,184,75,.6)}
+.tk-kortliste a:focus-visible{outline:3px solid var(--tk-y);outline-offset:3px}
+.tk-kortliste span{color:var(--tk-y);font-variant-numeric:tabular-nums;font-weight:900;min-width:2.4em}
+.tk-kommer{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .tk-modes,.tk-bar,.tk-nav,.tk-ctl,.tk-try,.homeFooter,.topbar{display:none!important}
+  .tk{border:0;box-shadow:none;background:#fff}
+  .tk *{color:#000!important}
+  .tk-st{break-inside:avoid;border-color:#ccc}
+  .tk details{border:0}
+}
+.tk-wrap>.truckHero{padding:40px 0 28px;max-width:760px}
+.tk-wrap>.truckHero h1{font-size:clamp(44px,7vw,72px);margin:10px 0 16px}
+.tk-wrap>.truckHero p{color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.6;margin:0}

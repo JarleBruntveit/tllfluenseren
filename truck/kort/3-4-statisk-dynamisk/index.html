@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="no">
+<head>
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4 Statisk og dynamisk stabilitet – Truckkort – TLLfluenseren</title>
+<meta name="description" content="Truckkort 3.4: forskjellen på en truck som står stille og en truck i bevegelse. Hvordan start, brems, sving, ujevnt gulv og helling flytter tyngdepunktet.">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/truck/kort/felles/kort.css?v=1">
+<meta property="og:title" content="3.4 Statisk og dynamisk stabilitet – Truckkort – TLLfluenseren">
+<meta property="og:description" content="Truckkort 3.4: forskjellen på en truck som står stille og en truck i bevegelse. Hvordan start, brems, sving, ujevnt gulv og helling flytter tyngdepunktet.">
+<meta property="og:url" content="https://tllfluenseren.no/truck/kort/3-4-statisk-dynamisk/">
+<meta property="og:type" content="website">
+</head>
+<body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+  <header class="topbar homeTopbar">
+    <a class="brand" href="/" aria-label="TLLfluenseren forside">
+      <span class="brandmark">TLL</span>
+      <span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span>
+    </a>
+    <nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/spill/">Spill</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav>
+  </header><div class="tll-return"><a href="/truck/kort/">← Alle truckkort</a></div>
+  <main id="tll-main" tabindex="-1" class="tk-wrap">
+<article class="tk" data-slug="3-4-statisk-dynamisk">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.4</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T1 · T2 · T4</span></div>
+  <h1>Statisk og dynamisk stabilitet</h1>
+  <p class="tk-rule">En truck som står stille, er mest stabil. Hver gang den starter, bremser eller svinger, dytter treghetskreftene tyngdepunktet mot kanten.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<section class="tk-st">
+  <p class="tk-q">Du står i en full buss som bråbremser. Hvilken vei faller du, og hva har det med truck å gjøre?<small>Tenk på det samme med en pall på gaflene.</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: velg situasjon</h2>
+  <div class="tk-sim">
+    <div class="tk-fig"><svg id="svg" viewBox="0 0 400 400" role="img" aria-label="Stabilitetstrekanten sett ovenfra med en pil som viser hvor tyngdepunktet presses"></svg></div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite">Statisk</p>
+      <div class="tk-ctl">
+        <div><b>Situasjon</b><div class="tk-seg" id="sit" role="group" aria-label="Situasjon"></div></div>
+        <div class="tk-seg"><button type="button" id="hoy" aria-pressed="false">Lasten løftet høyt</button></div>
+        <p id="forkl" style="margin:0;font-size:17px"></p>
+        <p class="tk-hint">Pilen viser hvilken vei tyngdepunktet presses. Tegningen viser retning og omtrentlig styrke, ikke nøyaktige tall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>Statisk</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="10" width="20" height="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 30h26" stroke="currentColor" stroke-width="2.5"/></svg>Trucken står i ro. Bare tyngdekraften virker, rett ned.</p></div>
+    <div class="tk-box"><h3>Dynamisk</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="10" width="20" height="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M27 14h5M27 19h5M27 24h4" stroke="currentColor" stroke-width="2"/></svg>Trucken er i bevegelse. Da kommer det krefter i tillegg til tyngdekraften.</p></div>
+    <div class="tk-box"><h3>Treghet</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 17h20m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 6v22" stroke="#ff6b5e" stroke-width="3"/></svg>Lasten vil fortsette slik den holdt på. Bremser du, vil den videre fram. Svinger du, vil den rett fram ut av svingen.</p></div>
+    <div class="tk-box"><h3>Lastskiltet</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="7" width="26" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 13h18M8 18h18M8 23h12" stroke="currentColor" stroke-width="1.5"/></svg>Kapasiteten gjelder på plant, fast gulv. Fart, helling og humper spiser av sikkerhetsmarginen.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Myke bevegelser: rolig start, rolig brems, rolig sving. Og aldri kjør på tvers av en helling.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Alt som beveger seg, vil fortsette i samme fart og retning. Det kaller vi treghet. Når trucken bremser, vil lasten fortsette framover. Når trucken svinger, vil lasten fortsette rett fram, altså ut av svingen. Disse treghetskreftene virker i tyngdepunktet og dytter det mot kanten av stabilitetstrekanten.</p>
+    <p>Jo høyere tyngdepunktet ligger, desto lenger blir det dyttet ut. Derfor er det så farlig å kjøre med lasten løftet. Og jo brattere du bremser eller svinger, desto større blir kreftene. På en helling har tyngdepunktet allerede flyttet seg mot den lave siden før du har begynt å kjøre.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Kjenn kreftene selv</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.4 · Brettet</b> (makkerarbeid, ca. 10 min)
+      <ol><li>Sett en plastkopp halvfull med vann midt på et brett.</li>
+      <li>Gå en kort runde i klasserommet: rolig start, rolig stopp, en sving. Makkeren ser på vannet.</li>
+      <li>Gjør det samme med litt raskere start og stopp, men uten å søle.</li>
+      <li>Makkeren forteller hvilken vei vannet beveget seg i hver situasjon. Sammenlign med pilene i tegningen. Bytt roller.</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Bare vann i plastkopp, og gå, ikke løp. Tørk opp søl med en gang så ingen sklir.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10 min:</b> Start med bussen. Gå så gjennom situasjonene i tegningen, først uten og så med «Lasten løftet høyt».</li>
+      <li><b>Snakkespørsmål:</b> Hvorfor skal du ikke snu på en rampe? Hvorfor er det farligere å bråbremse med lasten høyt enn lavt?</li>
+      <li><b>Vanlige misforståelser:</b> At trucken er like stabil i fart som i ro. At sakte fart alltid er nok, også med lasten høyt.</li>
+      <li><b>Videre:</b> Ramper og helling kommer igjen i Del 5 Kjøring.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 5 (treghetskrefter) og kap. 9. Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+  </main>
+  <footer class="homeFooter">
+    <div class="brand footerBrand"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Mer enn truck og logistikk.</small></span></div>
+    <div>© TLLfluenseren.no · laget for undervisning</div>
+  </footer>
+</div>
+<script src="/truck/kort/felles/kort-liste.js?v=1"></script>
+<script>
+window.TK_QUIZ=[
+ {q:'Hva betyr statisk stabilitet?',a:['Stabiliteten når trucken står i ro','Stabiliteten når trucken kjører fort','Stabiliteten med lasten løftet'],r:0,f:'Statisk betyr i ro. Da virker bare tyngdekraften.'},
+ {q:'Du bråbremser med lasten løftet høyt. Hva skjer med tyngdepunktet?',a:['Det presses bakover','Det presses framover, mot forakselen','Ingenting, trucken står jo stille etterpå'],r:1,f:'Lasten vil fortsette framover. Med lasten høyt blir utslaget stort, og trucken kan tippe forover eller miste lasten.'},
+ {q:'Hvorfor skal du ikke kjøre på tvers av en helling?',a:['Det sliter på dekkene','Tyngdepunktet flytter seg mot den lave siden, der trekanten er smal','Det er bare forbudt med last'],r:1,f:'På tvers av hellingen ligger tyngdepunktet allerede nær kanten før du svinger eller bremser.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ {n:'Står stille',dx:0,dy:0,s:'Statisk',t:'Trucken står i ro på plant gulv. Bare tyngdekraften virker, og tyngdepunktet ligger trygt inne i trekanten.'},
+ {n:'Starter',dx:0,dy:14,s:'Dynamisk',t:'Lasten vil bli stående igjen, så tyngdepunktet presses bakover. Rykker du i gang, kan lasten skli mot masten.'},
+ {n:'Bråbrems',dx:0,dy:-48,s:'Dynamisk',t:'Lasten vil fortsette framover. Tyngdepunktet presses mot forakselen, og lasten kan skli av gaflene.'},
+ {n:'Krapp sving',dx:30,dy:0,s:'Dynamisk',t:'Lasten vil fortsette rett fram, ut av svingen. Tyngdepunktet presses ut til siden, der trekanten er smal.'},
+ {n:'Hump eller hull',dx:-18,dy:-8,s:'Dynamisk',t:'Ett hjul går opp eller ned. Trucken rister, og tyngdepunktet slenges fra side til side.'},
+ {n:'På tvers av helling',dx:26,dy:0,s:'Dynamisk',t:'Tyngdepunktet ligger mot den lave siden før du har gjort noe. En liten sving eller hump kan være nok.'}];
+let k=0,hoy=false;
+$('sit').innerHTML=S.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${o.n}</button>`).join('');
+function draw(){
+  const o=S[k],f=hoy?2.1:1,Y0=230,cx=200;
+  const y=Y0+o.dy*f,x=cx+o.dx*f;
+  const hw=y<120?95:95*(320-y)/200;
+  const ut=y<120||Math.abs(x-cx)>hw,naer=!ut&&(hw-Math.abs(x-cx)<14||y<132);
+  const st=$('status');st.textContent=ut?'Velter':(o.s+(naer?': nær grensen':''));
+  st.className='tk-status '+(ut?'bad':(naer?'warn':''));
+  $('forkl').textContent=o.t+(hoy&&k>0?' Med lasten løftet høyt blir utslaget mer enn dobbelt så stort.':'');
+  const c=ut?'#ff6b5e':(naer?'#f0a63a':'#8cd6ae');
+  const pil=(o.dx||o.dy)?`<line x1="${cx}" y1="${Y0}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="5" marker-end="url(#ph)"/>`:'';
+  $('svg').innerHTML=`<defs><marker id="ph" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>
+  ${k===5?'<path d="M20 380L380 340" stroke="#6b7a8a" stroke-width="2" stroke-dasharray="6 6"/><text x="250" y="375">lav side →</text>':''}
+  <rect x="130" y="100" width="140" height="250" rx="20" fill="#f2b84b" opacity=".22" stroke="#f2b84b" stroke-width="2"/>
+  <path d="M105 120L295 120L200 320Z" fill="rgba(255,107,94,.14)" stroke="#ff6b5e" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="105" cy="120" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/><circle cx="295" cy="120" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/><circle cx="200" cy="320" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/>
+  <rect x="170" y="30" width="10" height="70" fill="#6b7a8a"/><rect x="220" y="30" width="10" height="70" fill="#6b7a8a"/>
+  ${pil}
+  <circle cx="${cx}" cy="${Y0}" r="6" fill="none" stroke="#aab7c4" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#fff" stroke-width="3"/>
+  <text x="14" y="24">Gafler ↑ kjøreretning</text><text x="14" y="390">○ tyngdepunkt i ro  ● nå</text>`;
+}
+$('sit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.i;$('sit').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('hoy').addEventListener('click',()=>{hoy=!hoy;$('hoy').setAttribute('aria-pressed',hoy);draw()});
+draw();
+}
+</script>
+</body>
+</html>

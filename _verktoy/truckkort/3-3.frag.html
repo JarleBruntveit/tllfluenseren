@@ -1,0 +1,146 @@
+<!-- slug: 3-3-stabilitetstrekanten -->
+<!-- title: 3.3 Stabilitetstrekanten -->
+<!-- desc: Truckkort 3.3: de tre støttepunktene på en motvektstruck, og hvorfor trucken velter når tyngdepunktet havner utenfor trekanten. Med simulator. -->
+<article class="tk" data-slug="3-3-stabilitetstrekanten">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.3</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T4 motvektstruck</span></div>
+  <h1>Stabilitetstrekanten</h1>
+  <p class="tk-rule">Trucken står så lenge det felles tyngdepunktet for truck og last er innenfor trekanten mellom de tre støttepunktene.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<section class="tk-st">
+  <p class="tk-q">Hvorfor velter en truck, og hvorfor skjer det oftest sidelengs i en sving?<small>Gjett før du prøver tegningen.</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: flytt tyngdepunktet</h2>
+  <div class="tk-sim">
+    <div class="tk-fig"><svg id="svg" viewBox="0 0 400 430" role="img" aria-label="Motvektstruck sett ovenfra med stabilitetstrekanten og det felles tyngdepunktet"></svg></div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite">Står stødig</p>
+      <div class="tk-ctl">
+        <label for="m">Last på gaflene <output id="oM">0 kg</output></label><input type="range" id="m" min="0" max="3500" step="100" value="0">
+        <label for="h">Løftehøyde <output id="oH">0,2 m</output></label><input type="range" id="h" min="0.2" max="4" step="0.2" value="0.2">
+        <div><b>Kjøring</b><div class="tk-seg" id="turn" role="group" aria-label="Sving">
+          <button type="button" data-v="0" aria-pressed="true">Rett fram</button><button type="button" data-v="1" aria-pressed="false">Slak sving</button><button type="button" data-v="2.2" aria-pressed="false">Krapp sving</button></div></div>
+        <div class="tk-seg"><button type="button" id="brake" aria-pressed="false">Bråbrems</button><button type="button" id="reset">Nullstill</button></div>
+        <p class="tk-hint">Lastskiltet på denne tenkte trucken sier 2 000 kg ved 500 mm lastsenter. Tegningen er forenklet og viser prinsippet, ikke ekte truckdata.</p>
+        <ul class="tk-try"><li>Krapp sving med tom truck: hvor nær kanten kommer du?</li><li>1 000 kg løftet til 3 m, så krapp sving.</li><li>2 000 kg løftet høyt, så bråbrems.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>De tre støttepunktene</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 8h22L17 30Z" fill="none" stroke="#ff6b5e" stroke-width="2.5"/><circle cx="6" cy="8" r="3.5" fill="currentColor"/><circle cx="28" cy="8" r="3.5" fill="currentColor"/><circle cx="17" cy="30" r="3.5" fill="currentColor"/></svg>De to forhjulene og midtpunktet på bakakselen. Bakakselen er en pendelaksel som vipper i midten.</p></div>
+    <div class="tk-box"><h3>Forover</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 30V5m-8 8 8-8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>Tung last langt ut på gaflene flytter tyngdepunktet fram mot forakselen. Går det over, tipper trucken forover.</p></div>
+    <div class="tk-box"><h3>Sidelengs</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 17h25m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>Trekanten er smalest bak. Fart i sving presser tyngdepunktet ut til siden, og der er marginen liten.</p></div>
+    <div class="tk-box"><h3>Høyde og fart</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4v26M11 10l6-6 6 6M11 24l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3"/></svg>Jo høyere lasten er, desto mindre skal til før tyngdepunktet går utenfor. Bråbrems og krappe svinger gjør det verre.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Last lavt, mast bakover, rolig i svingene. Da holder du tyngdepunktet inne i trekanten.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Bakakselen på en motvektstruck er festet i ett punkt på midten, slik at alle fire hjul holder kontakt med ujevnt gulv. Derfor støtter trucken seg bare på tre punkter: de to forhjulene og festepunktet bak. Trekanten mellom dem er bred foran og smal bak.</p>
+    <p>En tom truck har tyngdepunktet nokså langt bak, fordi motvekten er tung. Der er trekanten smalest. Derfor kan også en tom truck velte i en krapp sving. Med last flytter tyngdepunktet seg framover, der trekanten er bredere, men løfter du lasten, flytter det seg også oppover. Da skal det mindre sidekraft til før det havner utenfor.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Gjør det på trucken</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.3 · Finn trekanten på skolens T4</b> (makkerarbeid, ca. 15 min)
+      <ol><li>Finn de to forhjulene og festepunktet for bakakselen. Vis makkeren din hvor de er.</li>
+      <li>Legg tape eller kritt på gulvet ved hvert støttepunkt, og trekk trekanten mellom dem.</li>
+      <li>Les lastskiltet. Skriv ned kapasiteten ved 500 mm lastsenter og ved største løftehøyde.</li>
+      <li>Forklar med egne ord til makkeren hvorfor trucken kan velte sidelengs selv uten last. Bytt roller.</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Trucken står parkert: gaflene nede, parkeringsbrems på, nøkkelen hos læreren. Ingen kjøring og ingen løft i denne oppgaven.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10–15 min:</b> Bruk «Gjennomgang i klassen» på storskjerm (piltastene blar). Still startspørsmålet og la elevene gjette i par. Vis de tre forsøkene i tegningen, og la gjerne en elev styre.</li>
+      <li><b>Snakkespørsmål:</b> Hvor er trekanten smalest? Hva skjer med tyngdepunktet når lasten løftes? Hvorfor står det flere linjer på lastskiltet?</li>
+      <li><b>Vanlige misforståelser:</b> At trucken står på fire punkter. At bare tung last er farlig. At det største tallet på lastskiltet alltid gjelder.</li>
+      <li><b>Videre:</b> Kontrollspørsmålene kan brukes som exit ticket. Mer praksis finner du i <a href="/truck/praksis/">Praktiske truckøvelser</a>.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 9 og forskrift om utførelse av arbeid (truck). Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+<!--SCRIPTS-->
+<script>
+window.TK_QUIZ=[
+ {q:'Hvilke tre punkter danner stabilitetstrekanten på en motvektstruck?',a:['De to forhjulene og midtpunktet på bakakselen','Alle fire hjulene','De to bakhjulene og gaflene'],r:0,f:'Bakakselen er en pendelaksel festet på midten. Derfor er det tre støttepunkter, ikke fire.'},
+ {q:'Du kjører med lasten løftet høyt og tar en krapp sving. Hva skjer?',a:['Tyngdepunktet flyttes bakover, og trucken blir mer stabil','Tyngdepunktet presses ut til siden og kan havne utenfor trekanten','Ingenting, så lenge lasten er under kapasiteten'],r:1,f:'Høy last og sidekraft i svingen gir stort utslag. Lasten skal være lav under kjøring, uansett vekt.'},
+ {q:'Hvorfor kan en tom truck velte sidelengs?',a:['Den har ingen motvekt','Tyngdepunktet ligger langt bak, der trekanten er smalest','Gaflene er for lette'],r:1,f:'Uten last ligger tyngdepunktet nær motvekten, der det er minst margin til siden.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('svg'),st=$('status');
+let turn=0,brake=false;
+const MT=3000,YT=220,YL=-20;
+function calc(){
+  const m=+$('m').value,h=+$('h').value;
+  let y=(MT*YT+m*YL)/(MT+m);
+  if(brake)y-=10+h*m/300;
+  const dx=turn*(11+h*m/120);
+  const hw=y<100?70:(y>300?0:70*(300-y)/200);
+  let s='',txt='Står stødig';
+  if(y<100){s='bad';txt='Velter forover'}
+  else if(Math.abs(dx)>hw){s='bad';txt='Velter sidelengs'}
+  else if(y<108||hw-Math.abs(dx)<8){s='warn';txt='Nær grensen'}
+  return {m,h,y,dx,s,txt};
+}
+function draw(){
+  const r=calc(),Y=v=>v+60,c={'':'#8cd6ae',warn:'#f0a63a',bad:'#ff6b5e'}[r.s];
+  $('oM').textContent=r.m.toLocaleString('nb-NO')+' kg';
+  $('oH').textContent=r.h.toLocaleString('nb-NO',{minimumFractionDigits:1})+' m';
+  st.textContent=r.txt;st.className='tk-status '+r.s;
+  const px=Math.max(20,Math.min(380,200+r.dx)),py=Math.max(14,Math.min(416,Y(r.y)));
+  const load=r.m>0?`<rect x="160" y="${Y(-55)}" width="80" height="70" rx="4" fill="#c8955a" stroke="#7a5228" stroke-width="2"/><path d="M160 ${Y(-20)}h80M200 ${Y(-55)}v70" stroke="#7a5228" stroke-width="1.5" opacity=".6"/>`:'';
+  const W='fill="#3a4552" stroke="#6b7a8a" stroke-width="1.5"';
+  svg.innerHTML=`
+  <rect x="172" y="${Y(-60)}" width="12" height="130" rx="2" fill="#6b7a8a"/><rect x="216" y="${Y(-60)}" width="12" height="130" rx="2" fill="#6b7a8a"/>
+  ${load}
+  <rect x="150" y="${Y(68)}" width="100" height="16" rx="3" fill="#4a5664"/>
+  <rect x="135" y="${Y(84)}" width="130" height="250" rx="18" fill="#f2b84b" stroke="#10161c" stroke-width="3"/>
+  <rect x="135" y="${Y(262)}" width="130" height="72" rx="18" fill="#3a4552"/>
+  <rect x="160" y="${Y(150)}" width="80" height="70" rx="10" fill="#10161c" opacity=".8"/>
+  <rect x="112" y="${Y(76)}" width="26" height="48" rx="6" ${W}/><rect x="262" y="${Y(76)}" width="26" height="48" rx="6" ${W}/>
+  <rect x="116" y="${Y(278)}" width="22" height="42" rx="6" ${W}/><rect x="262" y="${Y(278)}" width="22" height="42" rx="6" ${W}/>
+  <line x1="138" y1="${Y(300)}" x2="262" y2="${Y(300)}" stroke="#10161c" stroke-width="4"/>
+  <path d="M130 ${Y(100)}L270 ${Y(100)}L200 ${Y(300)}Z" fill="rgba(255,107,94,.16)" stroke="#ff6b5e" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="130" cy="${Y(100)}" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/><circle cx="270" cy="${Y(100)}" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/><circle cx="200" cy="${Y(300)}" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/>
+  <circle cx="${px}" cy="${py}" r="13" fill="${c}" stroke="#fff" stroke-width="3"/>
+  <path d="M${px-8} ${py}h16M${px} ${py-8}v16" stroke="#10161c" stroke-width="2.5"/>
+  <text x="14" y="${Y(100)+4}">Støttepunkt</text><text x="300" y="${Y(100)+4}">Støttepunkt</text>
+  <text x="14" y="${Y(300)+4}">Pendelaksel</text><text x="300" y="${Y(300)+4}">Motvekt</text>
+  <text x="14" y="22">Gafler</text>
+  <text x="300" y="${Y(190)}">● Felles</text><text x="300" y="${Y(190)+16}">tyngdepunkt</text>`;
+}
+['m','h'].forEach(id=>$(id).addEventListener('input',draw));
+$('turn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;turn=+b.dataset.v;$('turn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('brake').addEventListener('click',()=>{brake=!brake;$('brake').setAttribute('aria-pressed',brake);draw()});
+$('reset').addEventListener('click',()=>{$('m').value=0;$('h').value=.2;turn=0;brake=false;$('brake').setAttribute('aria-pressed',false);$('turn').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));draw()});
+draw();
+}
+</script>

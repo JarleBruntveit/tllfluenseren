@@ -1,0 +1,19 @@
+/* Liste over alle truckkort. Oversiktssiden og forrige/neste-lenkene leser denne.
+   Nytt kort: legg det til i riktig del med nr, tittel og mappe (slug). */
+window.TK_DELER = [
+  { nr: 1, tittel: 'Regler og ansvar', tekst: 'Forskriften, arbeidsgiverens ansvar, dokumentert opplæring, truckklassene og kompetansebevis.', kort: [] },
+  { nr: 2, tittel: 'Trucktypene', tekst: 'T1, T2 og T4: hvordan de er bygd, masten, gafler og aggregater.', kort: [] },
+  { nr: 3, tittel: 'Stabilitet', tekst: 'Hvorfor trucken står, og hva som får den til å velte.', kort: [
+    { nr: '3.1', tittel: 'Tyngdepunkt', slug: '3-1-tyngdepunkt' },
+    { nr: '3.2', tittel: 'Trucken som vektstang', slug: '3-2-vektstang' },
+    { nr: '3.3', tittel: 'Stabilitetstrekanten', slug: '3-3-stabilitetstrekanten' },
+    { nr: '3.4', tittel: 'Statisk og dynamisk stabilitet', slug: '3-4-statisk-dynamisk' },
+    { nr: '3.5', tittel: 'Lastsenter', slug: '3-5-lastsenter' },
+    { nr: '3.6', tittel: 'Lastskilt og lastdiagram', slug: '3-6-lastskilt' },
+    { nr: '3.7', tittel: 'Når trucken velter', slug: '3-7-velting' }
+  ] },
+  { nr: 4, tittel: 'Kontroll før bruk', tekst: 'Daglig kontroll, funksjonstest og når trucken skal settes ut av drift.', kort: [] },
+  { nr: 5, tittel: 'Kjøring', tekst: 'Sikt og rygging, svinger, ramper, fotgjengere og parkering.', kort: [] },
+  { nr: 6, tittel: 'Last', tekst: 'Ta opp, flytte og sette ned last, pallreoler, klemkraft og personer på trucken.', kort: [] },
+  { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, skilt og signaler, ulykker og nødsituasjoner.', kort: [] }
+];
