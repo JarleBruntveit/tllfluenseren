@@ -18,7 +18,14 @@ window.TK_DELER = [
     { nr: '4.3', tittel: 'Feil: ut av drift', slug: '4-3-ut-av-drift' },
     { nr: '4.4', tittel: 'Vedlikehold og sakkyndig kontroll', slug: '4-4-vedlikehold' }
   ] },
-  { nr: 5, tittel: 'Kjøring', tekst: 'Sikt og rygging, svinger, ramper, fotgjengere og parkering.', kort: [] },
+  { nr: 5, tittel: 'Kjøring', tekst: 'Sikt og rygging, svinger, ramper, fotgjengere, parkering og lasterampe.', kort: [
+    { nr: '5.1', tittel: 'Sikt og rygging', slug: '5-1-sikt-og-rygging' },
+    { nr: '5.2', tittel: 'Hekkutslag i svinger', slug: '5-2-hekkutslag' },
+    { nr: '5.3', tittel: 'Ramper og helling', slug: '5-3-ramper' },
+    { nr: '5.4', tittel: 'Trafikk og fotgjengere', slug: '5-4-fotgjengere' },
+    { nr: '5.5', tittel: 'Parkering', slug: '5-5-parkering' },
+    { nr: '5.6', tittel: 'Lasterampe og lastebil', slug: '5-6-lasterampe' }
+  ] },
   { nr: 6, tittel: 'Last', tekst: 'Ta opp, flytte og sette ned last, pallreoler, klemkraft og personer på trucken.', kort: [] },
   { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, skilt og signaler, ulykker og nødsituasjoner.', kort: [] }
 ];
