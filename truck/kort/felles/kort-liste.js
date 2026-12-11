@@ -12,7 +12,12 @@ window.TK_DELER = [
     { nr: '3.6', tittel: 'Lastskilt og lastdiagram', slug: '3-6-lastskilt' },
     { nr: '3.7', tittel: 'Når trucken velter', slug: '3-7-velting' }
   ] },
-  { nr: 4, tittel: 'Kontroll før bruk', tekst: 'Daglig kontroll, funksjonstest og når trucken skal settes ut av drift.', kort: [] },
+  { nr: 4, tittel: 'Kontroll før bruk', tekst: 'Daglig kontroll, funksjonstest, når trucken skal settes ut av drift, og hvem som gjør hva.', kort: [
+    { nr: '4.1', tittel: 'Daglig kontroll før skiftet', slug: '4-1-daglig-kontroll' },
+    { nr: '4.2', tittel: 'Funksjonstest', slug: '4-2-funksjonstest' },
+    { nr: '4.3', tittel: 'Feil: ut av drift', slug: '4-3-ut-av-drift' },
+    { nr: '4.4', tittel: 'Vedlikehold og sakkyndig kontroll', slug: '4-4-vedlikehold' }
+  ] },
   { nr: 5, tittel: 'Kjøring', tekst: 'Sikt og rygging, svinger, ramper, fotgjengere og parkering.', kort: [] },
   { nr: 6, tittel: 'Last', tekst: 'Ta opp, flytte og sette ned last, pallreoler, klemkraft og personer på trucken.', kort: [] },
   { nr: 7, tittel: 'Sikkerhet og miljø', tekst: 'Batterilading, verneutstyr, skilt og signaler, ulykker og nødsituasjoner.', kort: [] }
