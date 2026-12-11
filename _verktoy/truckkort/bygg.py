@@ -37,7 +37,7 @@ FOOT = '''  </main>
     <div>© TLLfluenseren.no · laget for undervisning</div>
   </footer>
 </div>
-<script src="/truck/kort/felles/kort-liste.js?v=5"></script>
+<script src="/truck/kort/felles/kort-liste.js?v=6"></script>
 {scripts}
 </body>
 </html>

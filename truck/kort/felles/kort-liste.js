@@ -1,8 +1,17 @@
 /* Liste over alle truckkort. Oversiktssiden og forrige/neste-lenkene leser denne.
    Nytt kort: legg det til i riktig del med nr, tittel og mappe (slug). */
 window.TK_DELER = [
-  { nr: 1, tittel: 'Regler og ansvar', tekst: 'Forskriften, arbeidsgiverens ansvar, dokumentert opplæring, truckklassene og kompetansebevis.', kort: [] },
-  { nr: 2, tittel: 'Trucktypene', tekst: 'T1, T2 og T4: hvordan de er bygd, masten, gafler og aggregater.', kort: [] },
+  { nr: 1, tittel: 'Regler og ansvar', tekst: 'Hvem som kan kjøre, hvem som har ansvar for hva, og hvordan opplæringen foregår.', kort: [
+    { nr: '1.1', tittel: 'Hvem kan kjøre truck?', slug: '1-1-hvem-kan-kjore' },
+    { nr: '1.2', tittel: 'Hvem har ansvar for hva?', slug: '1-2-ansvar' },
+    { nr: '1.3', tittel: 'Slik foregår opplæringen', slug: '1-3-opplaeringen' }
+  ] },
+  { nr: 2, tittel: 'Trucktypene', tekst: 'Truckklassene, motvektstruckens deler, masten og freeløft, drivlinje og aggregater.', kort: [
+    { nr: '2.1', tittel: 'Truckklassene', slug: '2-1-truckklassene' },
+    { nr: '2.2', tittel: 'Motvektstruckens deler', slug: '2-2-truckens-deler' },
+    { nr: '2.3', tittel: 'Masten og freeløft', slug: '2-3-masten' },
+    { nr: '2.4', tittel: 'El, diesel eller gass, og aggregater', slug: '2-4-drift-og-aggregater' }
+  ] },
   { nr: 3, tittel: 'Stabilitet', tekst: 'Hvorfor trucken står, og hva som får den til å velte.', kort: [
     { nr: '3.1', tittel: 'Tyngdepunkt', slug: '3-1-tyngdepunkt' },
     { nr: '3.2', tittel: 'Trucken som vektstang', slug: '3-2-vektstang' },
