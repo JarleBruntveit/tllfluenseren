@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="no">
+<head>
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Trucken som vektstang – Truckkort – TLLfluenseren</title>
+<meta name="description" content="Truckkort 3.2: motvektstrucken som en vippehuske med forakselen som vippepunkt. Lastens vekt og arm mot motvekten. Med simulator.">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/truck/kort/felles/kort.css?v=1">
+<meta property="og:title" content="3.2 Trucken som vektstang – Truckkort – TLLfluenseren">
+<meta property="og:description" content="Truckkort 3.2: motvektstrucken som en vippehuske med forakselen som vippepunkt. Lastens vekt og arm mot motvekten. Med simulator.">
+<meta property="og:url" content="https://tllfluenseren.no/truck/kort/3-2-vektstang/">
+<meta property="og:type" content="website">
+</head>
+<body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+  <header class="topbar homeTopbar">
+    <a class="brand" href="/" aria-label="TLLfluenseren forside">
+      <span class="brandmark">TLL</span>
+      <span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span>
+    </a>
+    <nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/spill/">Spill</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav>
+  </header><div class="tll-return"><a href="/truck/kort/">← Alle truckkort</a></div>
+  <main id="tll-main" tabindex="-1" class="tk-wrap">
+<article class="tk" data-slug="3-2-vektstang">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.2</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T4 motvektstruck</span></div>
+  <h1>Trucken som vektstang</h1>
+  <p class="tk-rule">En motvektstruck er en vippehuske med forakselen som vippepunkt. Lasten på gaflene skal aldri vinne over motvekten.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<section class="tk-st">
+  <p class="tk-q">Trucken løfter en pall på 1 500 kg trygt når pallen ligger helt inn. Langt ute på gaflene kan den samme pallen få bakhjulene til å lette. Hvordan?<small>Tenk på en vippehuske på lekeplassen.</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: last mot motvekt</h2>
+  <div class="tk-sim">
+    <div class="tk-fig"><svg id="svg" viewBox="0 0 440 300" role="img" aria-label="Vippehuske med last på den ene siden, motvekt på den andre og forakselen som vippepunkt"></svg></div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite">Innenfor lastskiltet</p>
+      <div class="tk-ctl">
+        <label for="m">Lastens vekt <output id="oM"></output></label><input type="range" id="m" min="0" max="3000" step="100" value="1500">
+        <label for="c">Lastsenter (fra gaffelryggen) <output id="oC"></output></label><input type="range" id="c" min="300" max="1200" step="50" value="500">
+        <div class="tk-readout">
+          <div class="tk-meter"><span>Lastens moment: <b id="vL"></b></span><div class="bar"><i id="bL"></i></div></div>
+          <div class="tk-meter"><span>Motvektens moment: <b>2 400 kg·m</b></span><div class="bar"><i class="mot" style="width:80%"></i></div></div>
+        </div>
+        <p class="tk-hint">Tenkt truck: 2 000 kg ved 500 mm lastsenter, altså opp til 1 800 kg·m. Fra forakselen til gaffelryggen er det 0,4 m. Tallene er forenklet og viser prinsippet.</p>
+        <ul class="tk-try"><li>1 500 kg ved 500 mm. Skyv så lastsenteret sakte ut til 1 200 mm.</li><li>Hvor tung last tåler trucken ved 1 000 mm før den er over lastskiltet?</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>Vippepunktet</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 14h28" stroke="currentColor" stroke-width="3"/><path d="M17 15l-7 14h14z" fill="#f2b84b"/></svg>Forakselen. Lasten er på den ene siden, motvekten på den andre.</p></div>
+    <div class="tk-box"><h3>Vekt × arm</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26h26M4 22v8M30 22v8" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="6" width="12" height="12" fill="currentColor"/></svg>Hvor hardt lasten vipper, avhenger av vekten og hvor langt fra forakselen den er. Det kalles moment.</p></div>
+    <div class="tk-box"><h3>Lang arm</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 17h26m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>Jo lenger ut på gaflene lasten ligger, desto mindre vekt tåler trucken.</p></div>
+    <div class="tk-box"><h3>Marginen</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 10h26M4 24h26" stroke="currentColor" stroke-width="2.5"/><path d="M17 12v10" stroke="#ff6b5e" stroke-width="3"/></svg>Lastskiltet ligger under tippegrensen. Marginen er til bevegelser og ujevnt gulv, ikke til mer last.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Lengre ut på gaflene betyr mindre trucken tåler. Kjør gaflene helt inn under lasten.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Moment er vekt ganget med arm, altså avstanden fra vippepunktet. En last på 1 000 kg med armen 0,9 m gir 1 000 × 0,9 = 900 kg·m. Flytter du den samme lasten slik at armen blir 1,6 m, blir momentet 1 600 kg·m. Lasten er like tung, men den vipper trucken nesten dobbelt så hardt.</p>
+    <p>Motvekten bak i trucken gir et moment den andre veien. Produsenten har regnet ut hvor mye last trucken kan ha på et bestemt lastsenter, med god margin til tippegrensen. Derfor er det forbudt å legge på ekstra motvekt eller sette en person bak på trucken for å løfte mer: da forsvinner marginen, og bremser, styring og mast belastes mer enn de er bygd for.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Gjør det på trucken</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.2 · Mål armen på skolens T4</b> (makkerarbeid, ca. 15 min)
+      <ol><li>Finn midten av forhjulet. Mål med målebånd langs gulvet fra midten av forhjulet til gaffelryggen (den loddrette delen av gaffelen).</li>
+      <li>Legg til 500 mm for lastsenteret. Da har du armen for en vanlig last.</li>
+      <li>Regn ut momentet for en pall på 800 kg med den armen.</li>
+      <li>Regn ut momentet igjen hvis pallen bare er skjøvet halvveis inn, slik at lastsenteret blir 800 mm. Hva sier svaret om hvorfor gaflene skal helt inn?</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Trucken står parkert: gaflene nede, parkeringsbrems på, nøkkelen hos læreren. Ikke stå eller sitt på gaflene.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10 min:</b> Bruk vippehuske-bildet fra lekeplassen: en liten person langt ut kan vippe en stor person nær midten. Vis så 1 500 kg ved 500 mm, og skyv lastsenteret ut.</li>
+      <li><b>Snakkespørsmål:</b> Hvorfor står motvekten så langt bak? Hva skjer med styringen når bakhjulene nesten letter?</li>
+      <li><b>Vanlige misforståelser:</b> At bare vekten teller. At marginen under tippegrensen kan brukes til mer last.</li>
+      <li><b>Regning:</b> Klassen regner i kg og meter (kg·m). Newton trengs ikke her.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 9. Tallene i simulatoren er forenklet. Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+  </main>
+  <footer class="homeFooter">
+    <div class="brand footerBrand"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Mer enn truck og logistikk.</small></span></div>
+    <div>© TLLfluenseren.no · laget for undervisning</div>
+  </footer>
+</div>
+<script src="/truck/kort/felles/kort-liste.js?v=1"></script>
+<script>
+window.TK_QUIZ=[
+ {q:'Hva er vippepunktet på en motvektstruck når den tipper forover?',a:['Bakakselen','Forakselen','Toppen av masten'],r:1,f:'Trucken tipper over forhjulene. Derfor måles armen fra forakselen.'},
+ {q:'En last på 1 000 kg har armen 1,2 m fra forakselen. Hvor stort er momentet?',a:['1 000 kg·m','1 200 kg·m','833 kg·m'],r:1,f:'Moment = vekt × arm = 1 000 kg × 1,2 m = 1 200 kg·m.'},
+ {q:'En kollega vil sette seg bak på trucken for å få løftet en tung last. Hva svarer du?',a:['Greit, hvis lasten bare er litt for tung','Nei. Lastskiltet gjelder trucken slik den er bygd, og passasjerer er ikke lov','Greit, hvis han holder seg godt fast'],r:1,f:'Ekstra motvekt fjerner sikkerhetsmarginen og belaster bremser, styring og mast. Personer skal heller aldri sitte på trucken utenom førerplassen.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('svg'),st=$('status');
+const OFF=0.4,TIP=2400,LOV=2000*(OFF+0.5),PX=250,PY=200,S=110;
+const nb=v=>v.toLocaleString('nb-NO');
+function draw(){
+  const m=+$('m').value,c=+$('c').value,arm=OFF+c/1000,M=m*arm;
+  $('oM').textContent=nb(m)+' kg';$('oC').textContent=nb(c)+' mm';
+  $('vL').textContent=nb(Math.round(M))+' kg·m';
+  const bl=$('bL');bl.style.width=Math.min(100,M/3000*100)+'%';
+  let s='',t='Innenfor lastskiltet';
+  if(M>=TIP){s='bad';t='Tipper forover'}else if(M>LOV){s='warn';t='Over lastskiltet: ikke lov'}
+  st.textContent=t;st.className='tk-status '+s;
+  bl.style.background=s==='bad'?'#ff6b5e':(s==='warn'?'#f0a63a':'#f2b84b');
+  const ang=M>=TIP?-11:Math.max(-3,(M/TIP-1)*6);
+  const lx=-arm*S,cw=1.0*S;
+  svg.innerHTML=`
+  <line x1="10" y1="${PY+46}" x2="430" y2="${PY+46}" stroke="#6b7a8a" stroke-width="3"/>
+  <g transform="translate(${PX} ${PY}) rotate(${-ang})">
+    <rect x="${lx-6}" y="-6" width="${-lx+cw+40}" height="12" rx="4" fill="#4a5664"/>
+    ${m>0?`<rect x="${lx-34}" y="-${20+m/40}" width="68" height="${14+m/40}" rx="3" fill="#c8955a" stroke="#7a5228" stroke-width="2"/>`:''}
+    <rect x="${cw-26}" y="-70" width="64" height="64" rx="6" fill="#3a4552" stroke="#8a97a6" stroke-width="2"/>
+    <line x1="${lx}" y1="22" x2="0" y2="22" stroke="#f2b84b" stroke-width="2"/><path d="M${lx} 16v12M0 16v12" stroke="#f2b84b" stroke-width="2"/>
+  </g>
+  <path d="M${PX} ${PY+8}l-20 38h40z" fill="#f2b84b"/>
+  <text x="${PX+28}" y="${PY+40}">Forakselen</text>
+  <text x="${PX+cw-30}" y="${PY-86}">Motvekt</text>
+  <text x="14" y="28">Lastens arm: ${nb(Math.round(arm*100)/100)} m</text>
+  <text x="14" y="48">Lasten: ${nb(m)} kg</text>`;
+}
+['m','c'].forEach(id=>$(id).addEventListener('input',draw));
+draw();
+}
+</script>
+</body>
+</html>

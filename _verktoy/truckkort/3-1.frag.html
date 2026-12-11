@@ -1,0 +1,131 @@
+<!-- slug: 3-1-tyngdepunkt -->
+<!-- title: 3.1 Tyngdepunkt -->
+<!-- desc: Truckkort 3.1: hva et tyngdepunkt er, hvordan loddlinjen avgjør om en last velter, og hvorfor tunge varer skal ligge nederst. Med simulator. -->
+<article class="tk" data-slug="3-1-tyngdepunkt">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.1</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T1 · T2 · T4</span></div>
+  <h1>Tyngdepunkt</h1>
+  <p class="tk-rule">En last står så lenge den loddrette linjen ned fra tyngdepunktet treffer innenfor det lasten står på.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<section class="tk-st">
+  <p class="tk-q">To like paller med de samme varene. Den ene velter når du vipper den litt, den andre tåler mye mer. Hva er forskjellen?<small>Gjett før du prøver tegningen.</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: vipp pallen</h2>
+  <div class="tk-sim">
+    <div class="tk-fig"><svg id="svg" viewBox="0 0 420 400" role="img" aria-label="Pall med varer som vippes over den ene kanten, med tyngdepunkt og loddlinje"></svg></div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite">Vipper tilbake</p>
+      <div class="tk-ctl">
+        <label for="a">Vipp pallen <output id="oA">0°</output></label><input type="range" id="a" min="0" max="50" step="1" value="0">
+        <div><b>Hvor ligger de tunge varene?</b><div class="tk-seg" id="pos" role="group" aria-label="Plassering av tunge varer">
+          <button type="button" data-v="0.3" aria-pressed="true">Nederst</button><button type="button" data-v="0.5" aria-pressed="false">Jevnt fordelt</button><button type="button" data-v="0.75" aria-pressed="false">Øverst</button></div></div>
+        <p class="tk-hint" id="krit"></p>
+        <ul class="tk-try"><li>Vipp sakte til pallen velter. Hvor mange grader tålte den?</li><li>Flytt de tunge varene øverst, og prøv igjen.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>Hva det er</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 6v22M6 17h22" stroke="currentColor" stroke-width="2"/></svg>Punktet der vi kan tenke oss at all vekten i en gjenstand er samlet.</p></div>
+    <div class="tk-box"><h3>Loddlinjen</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v22" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M11 25h12l-6 7z" fill="currentColor"/></svg>En tenkt linje rett ned fra tyngdepunktet. Treffer den utenfor kanten lasten står på, velter lasten.</p></div>
+    <div class="tk-box"><h3>Høyt eller lavt</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="4" width="18" height="26" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="22" width="18" height="8" fill="currentColor"/></svg>Lavt tyngdepunkt tåler mye skjevhet. Høyt tyngdepunkt velter mye lettere.</p></div>
+    <div class="tk-box"><h3>Truck og last</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="25" cy="13" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="17" r="3" fill="#f2b84b"/></svg>Når trucken tar en last, får truck og last ett felles tyngdepunkt. Det flytter seg når du løfter.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Tungt nederst og lett øverst på pallen. Og hold lasten lavt når du kjører.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Tyngdekraften drar i tyngdepunktet, rett nedover. Så lenge loddlinjen treffer innenfor kanten, drar vekten pallen tilbake på plass. Passerer loddlinjen kanten, drar den samme vekten pallen over ende.</p>
+    <p>Ligger tyngdepunktet høyt, flytter det seg langt til siden selv om du bare vipper litt. Derfor tåler en pall med tunge varer øverst mye mindre før den velter. Det samme gjelder trucken: når du løfter lasten, flytter det felles tyngdepunktet seg oppover.</p>
+    <p>Noen kolli har tyngdepunktet langt fra midten, for eksempel en maskin med motoren i den ene enden. De er ofte merket med et eget symbol for tyngdepunkt. Plasser da gaflene slik at tyngdepunktet havner midt mellom dem.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Gjør det selv</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.1 · Vippetesten</b> (makkerarbeid, ca. 15 min)
+      <ol><li>Ta to like pappesker. Legg noe tungt (for eksempel bøker) nederst i den ene og øverst i den andre. Lukk eskene.</li>
+      <li>Still en eske på et bord. Den ene av dere vipper den sakte over den ene kanten. Den andre måler vinkelen der esken velter, med en vaterpass- eller vinkelapp på mobilen.</li>
+      <li>Gjør det samme med den andre esken. Skriv ned begge vinklene.</li>
+      <li>Forklar med ordet «loddlinje» hvorfor vinklene ble forskjellige. Bytt roller.</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Bruk lette esker, under 5 kg. Hold hendene unna under esken når den velter.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10 min:</b> Still startspørsmålet. Vis vippingen i tegningen med «Nederst», og så med «Øverst». La elevene si hva de tror før du vipper.</li>
+      <li><b>Snakkespørsmål:</b> Hvor ligger tyngdepunktet på en tom truck? Hva skjer med det felles tyngdepunktet når du løfter en pall?</li>
+      <li><b>Vanlige misforståelser:</b> At tyngdepunktet alltid er midt i gjenstanden. At tung last alltid er farligere enn høy last.</li>
+      <li><b>Videre:</b> Neste kort, 3.2, viser hvordan tyngdepunktet til lasten virker på trucken som en vektstang.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 6 (paller med høyt og lavt tyngdepunkt) og kap. 9. Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+<!--SCRIPTS-->
+<script>
+window.TK_QUIZ=[
+ {q:'Hva er tyngdepunktet til en gjenstand?',a:['Det tyngste hjørnet','Punktet der vi kan tenke oss at all vekten er samlet','Midten av undersiden'],r:1,f:'Tyngdepunktet er punktet der hele vekten kan tenkes samlet. Det ligger ikke alltid midt i gjenstanden.'},
+ {q:'Når velter en pall som vippes?',a:['Når loddlinjen fra tyngdepunktet passerer kanten pallen vipper over','Når pallen er vippet 45 grader','Når pallen er tyngre enn 1 000 kg'],r:0,f:'Det er loddlinjen som avgjør. Hvor mange grader som skal til, avhenger av hvor høyt tyngdepunktet ligger.'},
+ {q:'Du pakker en pall med tunge og lette varer. Hvordan får du den mest stabil?',a:['Lette varer nederst, tunge øverst','Tunge varer nederst, lette øverst','Det spiller ingen rolle'],r:1,f:'Tunge varer nederst gir lavt tyngdepunkt. Da tåler pallen mer før den velter.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('svg'),st=$('status');
+const W=120,H=190,PX=270,PY=340;
+let p=0.3;
+function draw(){
+  const a=+$('a').value,r=a*Math.PI/180;
+  const crit=Math.atan((W/2)/(p*H))*180/Math.PI;
+  const tx=PX+(-W/2)*Math.cos(r)-(-p*H)*Math.sin(r), ty=PY+(-W/2)*Math.sin(r)+(-p*H)*Math.cos(r);
+  const over=tx>=PX, naer=!over&&crit-a<4;
+  st.textContent=over?'Velter':(naer?'Nær grensen':'Vipper tilbake');
+  st.className='tk-status '+(over?'bad':(naer?'warn':''));
+  $('oA').textContent=a+'°';
+  $('krit').textContent='Denne pallen velter ved omtrent '+Math.round(crit)+'°.';
+  const c=over?'#ff6b5e':(naer?'#f0a63a':'#8cd6ae');
+  const LY=i=>-54-i*42, heavyY=p<0.4?LY(0):(p>0.6?LY(3):null);
+  const lag=[0,1,2,3].map(i=>`<rect x="${-W+6}" y="${LY(i)}" width="${W-12}" height="38" rx="3" fill="#c8955a" stroke="#7a5228" stroke-width="1.5"/>`).join('');
+  const tung=heavyY===null?[0,1,2,3].map(i=>`<rect x="${-W+6}" y="${LY(i)+12}" width="${W-12}" height="14" fill="#d9773f"/>`).join(''):`<rect x="${-W+6}" y="${heavyY+(p<0.4?0:0)}" width="${W-12}" height="${p<0.4?38:38}" rx="3" fill="#d9773f"/>`;
+  svg.innerHTML=`
+  <line x1="20" y1="${PY}" x2="400" y2="${PY}" stroke="#6b7a8a" stroke-width="3"/>
+  <g transform="translate(${PX} ${PY}) rotate(${a})">
+    <rect x="${-W}" y="-14" width="${W}" height="14" fill="#8a6a44"/>
+    ${lag}${tung}
+    <rect x="${-W}" y="${-H}" width="${W}" height="${H}" fill="none" stroke="#f5f7f9" stroke-width="2"/>
+  </g>
+  <line x1="${tx}" y1="${ty}" x2="${tx}" y2="${PY}" stroke="${c}" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="${tx}" cy="${ty}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/>
+  <circle cx="${PX}" cy="${PY}" r="7" fill="#fff" stroke="#ff6b5e" stroke-width="3"/>
+  <text x="${PX+14}" y="${PY+24}">Vippekant</text>
+  <text x="20" y="30">● Tyngdepunkt</text><text x="20" y="50">┆ Loddlinje</text>
+  <text x="20" y="72" style="fill:#d9773f">■ Tunge varer</text>`;
+}
+$('a').addEventListener('input',draw);
+$('pos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p=+b.dataset.v;$('pos').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+}
+</script>

@@ -1,0 +1,20 @@
+<!-- slug:  -->
+<!-- title: Truckkort -->
+<!-- desc: Truckkort: ett tema per kort med tegning, fire bokser og en huskeregel. Til gjennomgang i klassen og til å lese selv. -->
+    <section class="truckHero">
+      <div class="kicker">Lær · Truckteori</div>
+      <h1>Truckkort</h1>
+      <p>Ett tema per kort: en tegning du kan prøve deg fram med, fire ting du må kunne og én regel å huske. Læreren bruker kortene i gjennomgangen. Du kan lese dem selv etterpå eller hvis du var borte.</p>
+    </section>
+    <section class="tk-deler" id="tkDeler" aria-label="Truckkort etter del"></section>
+<!--SCRIPTS-->
+<script>
+(function(){
+  var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  document.getElementById('tkDeler').innerHTML=(window.TK_DELER||[]).map(function(d){
+    var har=d.kort.length>0;
+    return '<div class="tk-del'+(har?' aktiv':'')+'"><div><span class="delnr">'+d.nr+'</span><h2>'+esc(d.tittel)+'</h2></div><p>'+esc(d.tekst)+'</p>'+
+      (har?'<ul class="tk-kortliste">'+d.kort.map(function(k){return '<li><a href="'+k.slug+'/"><span>'+esc(k.nr)+'</span>'+esc(k.tittel)+'</a></li>'}).join('')+'</ul>':'<span class="tk-kommer">Kommer</span>')+'</div>';
+  }).join('');
+})();
+</script>

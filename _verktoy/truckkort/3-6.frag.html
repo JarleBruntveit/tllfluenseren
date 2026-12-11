@@ -1,0 +1,143 @@
+<!-- slug: 3-6-lastskilt -->
+<!-- title: 3.6 Lastskilt og lastdiagram -->
+<!-- desc: Truckkort 3.6: slik leser du lastskiltet og lastdiagrammet på trucken, med løftehøyde, lastsenter og kapasitet. Med interaktivt lastdiagram. -->
+<article class="tk" data-slug="3-6-lastskilt">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.6</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T2 · T4</span></div>
+  <h1>Lastskilt og lastdiagram</h1>
+  <p class="tk-rule">Lastskiltet sier hvor mye trucken kan løfte, til hvilken høyde og med hvilket lastsenter. Du må finne raden som passer løftet ditt.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<style>
+.skilt{background:#d9dde2;color:#10161c;border:5px solid #6b7a8a;border-radius:10px;padding:12px 14px;max-width:460px;box-shadow:inset 0 0 0 2px #fff}
+.skilt h3{margin:0 0 8px;font-size:15px;text-transform:none;display:flex;justify-content:space-between;gap:10px}
+.skilt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.skilt th,.skilt td{padding:6px 8px;text-align:right;border-bottom:1px solid #aab3bd}
+.skilt th{background:#f2b84b;font-size:13px}
+.skilt th:first-child,.skilt td:first-child{text-align:left}
+.skilt td.valgt{background:#10161c;color:#f2b84b;font-weight:900;border-radius:4px}
+</style>
+<section class="tk-st">
+  <p class="tk-q">Det står 2 000 kg på trucken. Kan du løfte en pall på 1 700 kg til øverste reolhylle?<small>Svaret er: det kommer an på. Men på hva?</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: les diagrammet</h2>
+  <div class="tk-sim">
+    <div>
+      <div class="skilt" aria-label="Eksempel på lastskilt">
+        <h3><span>LASTSKILT · eksempel</span><span>T4 motvektstruck</span></h3>
+        <table><thead><tr><th>Løftehøyde</th><th>500 mm</th><th>600 mm</th><th>700 mm</th></tr></thead><tbody id="skiltRader"></tbody></table>
+      </div>
+      <div class="tk-fig" style="margin-top:14px"><svg id="svg" viewBox="0 0 440 300" role="img" aria-label="Lastdiagram med kapasitet mot lastsenter for to løftehøyder"></svg></div>
+    </div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite"></p>
+      <div class="tk-ctl">
+        <div><b>Løftehøyde</b><div class="tk-seg" id="hoyde" role="group" aria-label="Løftehøyde">
+          <button type="button" data-h="0" aria-pressed="true">Opp til 3,0 m</button><button type="button" data-h="1" aria-pressed="false">Opp til 4,5 m</button></div></div>
+        <label for="c">Lastsenter <output id="oC"></output></label><input type="range" id="c" min="400" max="1000" step="50" value="500">
+        <label for="m">Lastens vekt <output id="oM"></output></label><input type="range" id="m" min="0" max="2500" step="50" value="1700">
+        <p id="forkl" style="margin:0;font-size:17px"></p>
+        <p class="tk-hint">Tallene er et eksempel. Les alltid skiltet på trucken du skal kjøre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>Finn riktig rad</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="5" width="26" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="15" width="26" height="6" fill="#f2b84b"/></svg>Gå til raden for høyden du skal løfte til, og kolonnen for lastsenteret ditt. Det tallet gjelder.</p></div>
+    <div class="tk-box"><h3>Høyere og lenger ut</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29V5M5 29h25" stroke="currentColor" stroke-width="2.5"/><path d="M7 9c8 2 14 9 21 17" fill="none" stroke="#f2b84b" stroke-width="2.5"/></svg>Kapasiteten går ned når løftehøyden og lastsenteret går opp. Det største tallet gjelder bare i beste fall.</p></div>
+    <div class="tk-box"><h3>Med aggregat</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 5v24h22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="14" y="12" width="12" height="10" fill="none" stroke="#f2b84b" stroke-width="2.5"/></svg>Et aggregat, for eksempel sideforskyver eller klemme, veier noe og flytter lasten ut. Da gjelder skiltet for trucken med aggregatet på.</p></div>
+    <div class="tk-box"><h3>Ikke lesbart</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#ff6b5e" stroke-width="3"/><path d="M9 25 25 9" stroke="#ff6b5e" stroke-width="3"/></svg>Mangler skiltet, eller kan du ikke lese det, skal trucken ikke brukes. Si fra til den som har ansvaret.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Først høyden, så lastsenteret, så vekten. Er vekten større enn tallet i ruten, løfter du ikke.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Kapasiteten på skiltet er regnet ut fra trucken som en vektstang (kort 3.2). Når lastsenteret øker, øker armen, og trucken tåler mindre vekt.</p>
+    <p>Når masten løftes høyt, er det ikke bare tyngdepunktet som går opp. Masten bøyer seg litt og vipper litt framover, slik at lasten flytter seg ut. Derfor har høye løft egne, lavere tall. Et lastdiagram viser det samme som skiltet, men som kurver, slik at du også kan lese av lastsentre som ikke står i tabellen.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <p style="margin-top:0;color:var(--muted)">Bruk eksempelskiltet over.</p>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Gjør det på trucken</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.6 · Les skiltene på skolens trucker</b> (makkerarbeid, ca. 20 min)
+      <ol><li>Finn lastskiltet på skolens T2 og T4. Skriv ned største kapasitet, lastsenteret den gjelder for, og største løftehøyde.</li>
+      <li>Finn kapasiteten ved største løftehøyde. Hvor mye lavere er den enn det største tallet?</li>
+      <li>Velg en pall på lageret. Finn vekten på følgeseddelen eller merkelappen, og mål lastsenteret (kort 3.5).</li>
+      <li>Avgjør sammen: kan T4 sette pallen på øverste hylle i reolen? Vis læreren hvordan dere kom fram til svaret.</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Dette er en vurdering, ikke et løft. Trucken står parkert med nøkkelen hos læreren. Løftet gjøres bare i en praktisk øvelse med lærer til stede.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10–15 min:</b> Still startspørsmålet. Vis så 1 700 kg ved 500 mm og 3,0 m, bytt til 4,5 m, og skyv lastsenteret til 600 mm. Samme pall, tre ulike svar.</li>
+      <li><b>Snakkespørsmål:</b> Hvorfor er tallene lavere høyt oppe? Hva gjør du hvis lasten er akkurat på grensen?</li>
+      <li><b>Vanlige misforståelser:</b> At det største tallet på skiltet alltid gjelder. At litt over grensen er greit fordi det finnes margin.</li>
+      <li><b>Videre:</b> Teoriprøven har oppgaver med lastdiagram. Se <a href="/truck/prove/">teoriprøven</a>.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 9. Eksempelskiltet er laget for kortet og gjelder ingen bestemt truckmodell. Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+<!--SCRIPTS-->
+<script>
+window.TK_QUIZ=[
+ {q:'Kan trucken på eksempelskiltet løfte 1 700 kg til 4,5 m med lastsenter 500 mm?',a:['Ja, grensen er 1 800 kg','Nei, grensen er 1 450 kg','Ja, grensen er 2 000 kg'],r:0,f:'Raden for 4,5 m og kolonnen for 500 mm gir 1 800 kg. 1 700 kg er under.'},
+ {q:'Den samme pallen har lastsenter 600 mm. Kan den løftes til 4,5 m?',a:['Ja, grensen er 1 800 kg','Nei, grensen er 1 600 kg','Ja, hvis du kjører forsiktig'],r:1,f:'Raden for 4,5 m og kolonnen for 600 mm gir 1 600 kg. 1 700 kg er for mye.'},
+ {q:'Lastskiltet er borte etter en reparasjon. Hva gjør du?',a:['Bruker trucken som før, du husker tallene','Bruker ikke trucken og sier fra til den som har ansvaret','Kjører bare med lette laster'],r:1,f:'Uten lesbart lastskilt skal trucken ikke brukes. Det kan være byttet deler som endrer kapasiteten.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const Q5=[2000,1800],HN=['3,0 m','4,5 m'];
+const nb=v=>v.toLocaleString('nb-NO');
+const kap=(h,c)=>Math.floor(Q5[h]*900/(c+400)/50)*50;
+const kont=(h,c)=>Q5[h]*900/(c+400);
+let h=0;
+function draw(){
+  const c=+$('c').value,m=+$('m').value,K=kap(h,c);
+  $('oC').textContent=nb(c)+' mm';$('oM').textContent=nb(m)+' kg';
+  $('skiltRader').innerHTML=[0,1].map(i=>'<tr><td>'+HN[i]+'</td>'+[500,600,700].map(cc=>'<td'+(i===h&&cc===c?' class="valgt"':'')+'>'+nb(kap(i,cc))+' kg</td>').join('')+'</tr>').join('');
+  const ok=m<=K,st=$('status');
+  st.textContent=ok?'Lov å løfte':'For tungt: ikke løft';st.className='tk-status '+(ok?(K-m<100?'warn':''):'bad');
+  $('forkl').textContent=`Opp til ${HN[h]} med ${nb(c)} mm lastsenter tåler trucken ${nb(K)} kg. Lasten veier ${nb(m)} kg.`;
+  const X=v=>50+(v-400)/600*370,Y=v=>260-v/2500*240;
+  const kurve=i=>{let d='';for(let v=400;v<=1000;v+=25)d+=(v===400?'M':'L')+X(v).toFixed(1)+' '+Y(kont(i,v)).toFixed(1);return d};
+  let grid='';for(let v=0;v<=2500;v+=500)grid+=`<line x1="50" x2="420" y1="${Y(v)}" y2="${Y(v)}" stroke="#2b3a48"/><text x="44" y="${Y(v)+4}" text-anchor="end">${nb(v)}</text>`;
+  for(let v=400;v<=1000;v+=200)grid+=`<text x="${X(v)}" y="280" text-anchor="middle">${v}</text>`;
+  const pc=ok?'#8cd6ae':'#ff6b5e';
+  $('svg').innerHTML=`${grid}
+  <path d="${kurve(0)}" fill="none" stroke="${h===0?'#f2b84b':'#6b7a8a'}" stroke-width="${h===0?4:2}"/>
+  <path d="${kurve(1)}" fill="none" stroke="${h===1?'#f2b84b':'#6b7a8a'}" stroke-width="${h===1?4:2}"/>
+  <text x="${X(410)}" y="${Y(kont(0,410))-10}" style="fill:${h===0?'#f2b84b':'#aab7c4'}">3,0 m</text>
+  <text x="${X(410)}" y="${Y(kont(1,410))+20}" style="fill:${h===1?'#f2b84b':'#aab7c4'}">4,5 m</text>
+  <line x1="${X(c)}" x2="${X(c)}" y1="20" y2="260" stroke="#aab7c4" stroke-dasharray="4 4"/>
+  <circle cx="${X(c)}" cy="${Y(m)}" r="10" fill="${pc}" stroke="#fff" stroke-width="3"/>
+  <text x="420" y="296" text-anchor="end">Lastsenter (mm)</text><text x="50" y="14">Kapasitet (kg)</text>`;
+}
+$('hoyde').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;h=+b.dataset.h;$('hoyde').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+['c','m'].forEach(id=>$(id).addEventListener('input',draw));
+draw();
+}
+</script>

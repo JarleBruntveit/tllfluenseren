@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="no">
+<head>
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5 Lastsenter – Truckkort – TLLfluenseren</title>
+<meta name="description" content="Truckkort 3.5: hva lastsenteret er, hvordan du finner det, og hvorfor en pall som ikke er kjørt helt inn gir lavere kapasitet. Med simulator.">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/truck/kort/felles/kort.css?v=1">
+<meta property="og:title" content="3.5 Lastsenter – Truckkort – TLLfluenseren">
+<meta property="og:description" content="Truckkort 3.5: hva lastsenteret er, hvordan du finner det, og hvorfor en pall som ikke er kjørt helt inn gir lavere kapasitet. Med simulator.">
+<meta property="og:url" content="https://tllfluenseren.no/truck/kort/3-5-lastsenter/">
+<meta property="og:type" content="website">
+</head>
+<body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+  <header class="topbar homeTopbar">
+    <a class="brand" href="/" aria-label="TLLfluenseren forside">
+      <span class="brandmark">TLL</span>
+      <span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span>
+    </a>
+    <nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/spill/">Spill</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav>
+  </header><div class="tll-return"><a href="/truck/kort/">← Alle truckkort</a></div>
+  <main id="tll-main" tabindex="-1" class="tk-wrap">
+<article class="tk" data-slug="3-5-lastsenter">
+<div class="tk-stripe"></div>
+<header class="tk-head">
+  <div class="tk-tags"><span class="tk-num">3.5</span><span class="tk-tag laer">Lær</span><span class="tk-tag">Del 3 · Stabilitet</span><span class="tk-tag">T2 · T4</span></div>
+  <h1>Lastsenter</h1>
+  <p class="tk-rule">Lastsenteret er avstanden fra gaffelryggen til lastens tyngdepunkt. Lastskiltet gjelder bare for det lastsenteret som står på skiltet.</p>
+  <div class="tk-modes" id="tkModes" role="group" aria-label="Visning"></div>
+</header>
+
+<section class="tk-st">
+  <p class="tk-q">En europall på 1 900 kg og en truck med 2 000 kg på lastskiltet. Likevel kan løftet være over grensen. Hvordan kan det ha seg?<small>Se på hvordan pallen ligger på gaflene.</small></p>
+</section>
+
+<section class="tk-st">
+  <h2>Prøv selv: finn lastsenteret</h2>
+  <div class="tk-sim">
+    <div class="tk-fig"><svg id="svg" viewBox="0 0 460 300" role="img" aria-label="Gaffel sett fra siden med en last og målet fra gaffelryggen til lastens tyngdepunkt"></svg></div>
+    <div>
+      <p class="tk-status" id="status" aria-live="polite"></p>
+      <div class="tk-ctl">
+        <div><b>Last</b><div class="tk-seg" id="last" role="group" aria-label="Last">
+          <button type="button" data-l="1200" aria-pressed="true">Europall, 1 200 mm langs gaflene</button>
+          <button type="button" data-l="800" aria-pressed="false">Europall, 800 mm langs gaflene</button>
+          <button type="button" data-l="2000" aria-pressed="false">Lang kasse, 2 000 mm</button></div></div>
+        <label for="gap">Avstand fra gaffelryggen <output id="oG"></output></label><input type="range" id="gap" min="0" max="400" step="50" value="0">
+        <div><b>Hvor er det tyngst?</b><div class="tk-seg" id="ford" role="group" aria-label="Vektfordeling">
+          <button type="button" data-f="0" aria-pressed="true">Jevnt</button><button type="button" data-f="-1" aria-pressed="false">Innerst</button><button type="button" data-f="1" aria-pressed="false">Ytterst</button></div></div>
+        <p class="tk-hint">Den tenkte trucken har lastskilt med 500 mm lastsenter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <h2>Det du må kunne</h2>
+  <div class="tk-boxes">
+    <div class="tk-box"><h3>Hva det er</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 4v24h26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 16h14" stroke="#f2b84b" stroke-width="2.5"/><circle cx="19" cy="16" r="3.5" fill="#f2b84b"/></svg>Avstanden langs gaflene fra gaffelryggen til tyngdepunktet i lasten.</p></div>
+    <div class="tk-box"><h3>Jevn last</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="10" width="26" height="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 6v22" stroke="#f2b84b" stroke-width="2" stroke-dasharray="3 2"/></svg>Er lasten jevnt fordelt og ligger helt inn, er lastsenteret halve lengden langs gaflene.</p></div>
+    <div class="tk-box"><h3>Helt inn</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M30 17H8m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 5v24" stroke="currentColor" stroke-width="3"/></svg>Kjør gaflene helt inn, så lasten ligger an mot gaffelryggen. Hver centimeter ut øker lastsenteret.</p></div>
+    <div class="tk-box"><h3>Over skiltet</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 31 29H3z" fill="none" stroke="#f0a63a" stroke-width="2.5"/><path d="M17 13v8M17 24v2" stroke="#f0a63a" stroke-width="2.5"/></svg>Er lastsenteret større enn på lastskiltet, tåler trucken mindre. Sjekk lastdiagrammet.</p></div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <div class="tk-husk"><b>HUSK</b><span>Gaflene helt inn, og den tunge enden inn mot masten. Da holder du lastsenteret lite.</span></div>
+</section>
+
+<section class="tk-st">
+  <details class="apnes"><summary>Hvorfor er det slik?</summary>
+    <p>Fra kort 3.2 vet du at det er vekt ganget med arm som vipper trucken. Lastsenteret er den delen av armen du selv bestemmer: hvor langt ut lasten ligger. Resten av armen, fra forakselen til gaffelryggen, er bygd inn i trucken.</p>
+    <p>Produsenten oppgir kapasiteten ved et bestemt lastsenter, ofte 500 mm på vanlige motvektstrucker. Det passer med en jevnt fordelt last som er 1 000 mm lang langs gaflene, for eksempel en industripall på 1 000 × 1 200 mm med 1 000 mm langs gaflene. En europall med 1 200 mm langs gaflene gir 600 mm lastsenter, og da tåler trucken mindre enn det som står øverst på skiltet.</p>
+    <p>Er lasten ujevnt fordelt, ligger tyngdepunktet ikke på midten. Er kolliet merket med symbol for tyngdepunkt, bruker du det. Ellers vurderer du hvor det tyngste er, og legger den enden inn mot masten.</p>
+  </details>
+</section>
+
+<section class="tk-st">
+  <h2>Sjekk deg selv</h2>
+  <div class="tk-quiz" id="tkQuiz"></div>
+</section>
+
+<section class="tk-st">
+  <h2>Gjør det i verkstedet</h2>
+  <div class="tk-task">
+    <div><b>Oppgave 3.5 · Mål tre laster</b> (makkerarbeid, ca. 20 min)
+      <ol><li>Velg tre ulike laster på lageret, for eksempel en full pall, en lang pakke og en kasse med det tyngste i den ene enden.</li>
+      <li>Bestem hvilken vei gaflene skal inn. Mål lengden langs gaflene med målebånd.</li>
+      <li>Finn lastsenteret for hver last. Skriv ned hvordan du tenkte for lasten som ikke er jevnt fordelt.</li>
+      <li>Sammenlign med lastskiltet på skolens T4. Hvilke laster har større lastsenter enn skiltet?</li></ol></div>
+    <div class="tk-hms"><b>HMS</b><br>Mål på lasten mens den står på gulvet. Ingen løft og ingen kjøring i denne oppgaven. Vernesko på lageret.</div>
+  </div>
+</section>
+
+<section class="tk-st">
+  <details><summary>For læreren</summary>
+    <ul>
+      <li><b>Gjennomgang, 10 min:</b> Vis europallen begge veier, og trekk den 200 mm ut fra gaffelryggen. La elevene regne ut lastsenteret før du viser svaret.</li>
+      <li><b>Snakkespørsmål:</b> Hvorfor ligger 1 200 mm langs gaflene når du tar pallen fra kortsiden? Hvordan finner du tyngdepunktet på en ujevn last?</li>
+      <li><b>Vanlige misforståelser:</b> At lastsenteret måles fra forakselen eller fra gaffeltuppen. At pallen alltid gir 500 mm.</li>
+      <li><b>Videre:</b> Kort 3.6 bruker lastsenteret til å lese lastskilt og lastdiagram.</li>
+      <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 9. Tekst og tegninger er egenprodusert.</li>
+    </ul>
+  </details>
+</section>
+</article>
+<nav class="tk-nav" id="tkNav" aria-label="Forrige og neste kort"></nav>
+  </main>
+  <footer class="homeFooter">
+    <div class="brand footerBrand"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Mer enn truck og logistikk.</small></span></div>
+    <div>© TLLfluenseren.no · laget for undervisning</div>
+  </footer>
+</div>
+<script src="/truck/kort/felles/kort-liste.js?v=1"></script>
+<script>
+window.TK_QUIZ=[
+ {q:'Hvor måler du lastsenteret fra?',a:['Fra gaffeltuppen','Fra gaffelryggen','Fra forakselen'],r:1,f:'Lastsenteret måles langs gaflene fra gaffelryggen, den loddrette delen av gaffelen, til lastens tyngdepunkt.'},
+ {q:'En jevnt lastet europall ligger helt inn med 1 200 mm langs gaflene. Hva er lastsenteret?',a:['500 mm','600 mm','1 200 mm'],r:1,f:'Jevn last som ligger helt inn: halve lengden. 1 200 / 2 = 600 mm.'},
+ {q:'Den samme pallen ligger 200 mm ut fra gaffelryggen. Hva blir lastsenteret nå?',a:['600 mm','700 mm','800 mm'],r:2,f:'200 mm luft + 600 mm til midten av pallen = 800 mm. Kjør gaflene helt inn.'}];
+</script>
+<script src="/truck/kort/felles/kort.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let L=1200,F=0;const SK=0.15,X0=70,GY=220,FL=1150;
+const nb=v=>v.toLocaleString('nb-NO');
+function draw(){
+  const g=+$('gap').value,c=g+L/2+F*L/6;
+  $('oG').textContent=nb(g)+' mm';
+  const st=$('status');
+  st.textContent='Lastsenter: '+nb(c)+' mm'+(c<=500?' · innenfor skiltet':' · over skiltets 500 mm');
+  st.className='tk-status '+(c<=500?'':(c<=700?'warn':'bad'));
+  const lx=X0+g*SK,lw=L*SK,cx=X0+c*SK,hh=110;
+  const tung=F===0?'':`<rect x="${F<0?lx:lx+lw*2/3}" y="${GY-hh}" width="${lw/3}" height="${hh-14}" fill="#d9773f" opacity=".85"/>`;
+  $('svg').innerHTML=`
+  <rect x="${X0-16}" y="40" width="16" height="${GY-28}" fill="#6b7a8a"/>
+  <rect x="${X0-16}" y="${GY+0}" width="${FL*SK+16}" height="12" rx="2" fill="#6b7a8a"/>
+  <rect x="${lx}" y="${GY-14}" width="${lw}" height="14" fill="#8a6a44"/>
+  <rect x="${lx}" y="${GY-hh}" width="${lw}" height="${hh-14}" fill="#c8955a" stroke="#7a5228" stroke-width="2"/>
+  ${tung}
+  <line x1="${X0+500*SK}" y1="30" x2="${X0+500*SK}" y2="${GY+40}" stroke="#8cd6ae" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="${X0+500*SK+6}" y="34" style="fill:#8cd6ae">Lastskilt: 500 mm</text>
+  <line x1="${cx}" y1="${GY-hh-10}" x2="${cx}" y2="${GY+6}" stroke="#f2b84b" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="${cx}" cy="${GY-hh/2-6}" r="10" fill="#f2b84b" stroke="#fff" stroke-width="3"/>
+  <line x1="${X0}" y1="${GY+30}" x2="${cx}" y2="${GY+30}" stroke="#f2b84b" stroke-width="3"/>
+  <path d="M${X0} ${GY+22}v16M${cx} ${GY+22}v16" stroke="#f2b84b" stroke-width="3"/>
+  <text x="${X0}" y="${GY+58}" style="fill:#f2b84b">Lastsenter ${nb(c)} mm</text>
+  <text x="${X0-12}" y="28">Gaffelrygg</text>`;
+}
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn(b);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+seg('last',b=>L=+b.dataset.l);seg('ford',b=>F=+b.dataset.f);
+$('gap').addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>
