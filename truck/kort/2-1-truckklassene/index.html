@@ -59,7 +59,7 @@
 <section class="tk-st">
   <h2>Det du må kunne</h2>
   <div class="tk-boxes">
-    <div class="tk-box"><h3>T1 Palletruck</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="12" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 24h16" stroke="currentColor" stroke-width="3"/></svg>Lavtløftende truck for paller på gulvnivå, ofte med ståplattform eller gående fører.</p></div>
+    <div class="tk-box"><h3>T1 Palletruck</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="12" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 24h16" stroke="currentColor" stroke-width="3"/></svg>Lavtløftende truck med fast førerplass, ståplattform eller sete, for paller på gulvnivå. Krever sertifisert opplæring.</p></div>
     <div class="tk-box"><h3>T2 Skyvemast og støtteben</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="14" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 26h18M18 4v22" stroke="currentColor" stroke-width="2.5"/></svg>Har støtteben foran og mast som kan skyves fram. Løfter høyt i reoler på lite plass.</p></div>
     <div class="tk-box"><h3>T3 Smalgang og høytløft</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 30V4M24 30V4" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="8" width="10" height="8" fill="#f2b84b"/></svg>Svinggaffel, høytløftende plukk- og førerløftende trucker. Brukes i smale ganger og store høyder.</p></div>
     <div class="tk-box"><h3>T4 og T5</h3><p><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="14" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M23 6v20M23 24h8" stroke="currentColor" stroke-width="2.5"/></svg>T4 er motvektstrucken, den vanligste. T5 er sidelaster, som tar lang last fra siden.</p></div>
@@ -74,6 +74,7 @@
   <details class="apnes"><summary>Hvorfor er det slik?</summary>
     <p>Ulike jobber trenger ulike maskiner. En palletruck er perfekt for å flytte paller på gulvet og inn i en bil, men kan ikke løfte høyt. En skyvemasttruck snur på liten plass og løfter høyt i reoler. En motvektstruck tåler tunge løft og ujevnt underlag ute. En sidelaster tar lange planker eller rør uten å trenge en bred kjørevei.</p>
     <p>Fordi trucker i ulike klasser oppfører seg ulikt, gjelder sikkerhetsopplæringen for bestemte klasser. Den som har opplæring i T2, har lært om støtteben og skyvemast, men ikke nødvendigvis hvordan en motvektstruck oppfører seg i svinger.</p>
+    <p>En ledetruck uten fast førerplass, der føreren går ved siden av eller bak, er ikke T1. Den krever dokumentert opplæring, men ikke sertifisert opplæring.</p>
     <p>Det finnes også andre klasser og egne trucker for spesielle formål, for eksempel trucker med svært stor løftekapasitet og teleskoptrucker. De har egne opplæringskrav.</p>
   </details>
 </section>
@@ -100,7 +101,7 @@
     <ul>
       <li><b>Gjennomgang, 10 min:</b> Still startspørsmålet. Kjør gjenkjenningsøvelsen og la elevene peke på kjennetegnet før de svarer.</li>
       <li><b>Snakkespørsmål:</b> Hvilken truck ville du valgt i et smalt reollager? Og på en trelasttomt?</li>
-      <li><b>Vanlige misforståelser:</b> At alle trucker kjøres likt. At en palletruck ikke krever opplæring.</li>
+      <li><b>Vanlige misforståelser:</b> At alle trucker kjøres likt. At T1 ikke krever sertifisert opplæring. At en ledetruck er T1.</li>
       <li><b>Kontroller:</b> Klasseinndelingen står i opplæringsplanene fra Arbeidstilsynet. Tegningene er forenklede.</li>
       <li><b>Faglig grunnlag:</b> TLL-læreboka kap. 9 (truckklassene i yrkesopplæringen). Tekst og tegninger er egenprodusert.</li>
     </ul>
@@ -118,7 +119,7 @@
 <script>
 window.TK_QUIZ=[
  {q:'Hvilke truckklasser får du opplæring i på skolen?',a:['T1, T2 og T4','T3 og T5','Bare T4'],r:0,f:'I yrkesopplæringen inngår T1, T2 og T4.'},
- {q:'Hvilken klasse er en motvektstruck?',a:['T2','T4','T5'],r:1,f:'Motvektstrucken er T4.'},
+ {q:'Hva slags opplæring krever en T1 palletruck med ståplattform?',a:['Ingen opplæring','Sertifisert opplæring','Bare en kort instruks'],r:1,f:'T1 krever sertifisert opplæring. En ledetruck uten fast førerplass krever dokumentert opplæring.'},
  {q:'Hva kjennetegner en T2 skyvemasttruck?',a:['Motvekt bak og mast foran','Støtteben foran og mast som skyves fram','Lasten tas fra siden'],r:1,f:'Støttebena bærer lasten, og masten skyves fram for å hente og sette fra seg.'}];
 </script>
 <script src="/truck/kort/felles/kort.js?v=2"></script>
@@ -133,7 +134,7 @@ const D={
  t4:`<circle cx="100" cy="${G-16}" r="16" ${W}/><circle cx="210" cy="${G-18}" r="18" ${W}/><rect x="70" y="${G-64}" width="170" height="40" rx="8" fill="#f2b84b" stroke="#10161c" stroke-width="3"/><rect x="70" y="${G-64}" width="40" height="40" fill="#3a4552"/><path d="M120 ${G-64}v-60h90v60" fill="none" stroke="#aab7c4" stroke-width="5"/><rect x="244" y="${G-200}" width="10" height="196" fill="#6b7a8a"/><path d="M258 ${G-50}v40h70" fill="none" stroke="#aab7c4" stroke-width="6"/>`,
  t5:`<rect x="40" y="${G-60}" width="320" height="30" rx="6" fill="#f2b84b" stroke="#10161c" stroke-width="3"/><rect x="50" y="${G-110}" width="60" height="50" rx="6" fill="#3a4552" stroke="#aab7c4" stroke-width="2"/><circle cx="80" cy="${G-16}" r="16" ${W}/><circle cx="320" cy="${G-16}" r="16" ${W}/><rect x="200" y="${G-170}" width="10" height="112" fill="#6b7a8a"/>${[0,1,2].map(r=>`<rect x="30" y="${G-84-r*10}" width="340" height="8" rx="3" fill="#c8955a"/>`).join('')}<text x="200" y="40" text-anchor="middle">Sett fra siden: lasten ligger på langs</text>`};
 const S=[
- {k:'t1',t:'Hvilken klasse er denne trucken?',r:'T1',f:'Lav truck med ståplattform og gafler nede ved gulvet: T1 palletruck.'},
+ {k:'t1',t:'Hvilken klasse er denne trucken?',r:'T1',f:'Lav truck med ståplattform og gafler nede ved gulvet: T1 palletruck. Den krever sertifisert opplæring.'},
  {k:'t2',t:'Hvilken klasse er denne trucken?',r:'T2',f:'Støtteben foran og en mast som skyves fram: T2 skyvemasttruck.'},
  {k:'t3',t:'Hvilken klasse er denne trucken?',r:'T3',f:'Føreren løftes opp sammen med lasten: T3 førerløftende, høytløftende truck.'},
  {k:'t4',t:'Hvilken klasse er denne trucken?',r:'T4',f:'Motvekt bak og mast foran: T4 motvektstruck.'},
