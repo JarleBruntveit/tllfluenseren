@@ -10,7 +10,7 @@
 <title>TLLfluenseren.no – lær, øv, tenk, voks</title>
 <meta name="description" content="Praktisk og interaktiv læring for VG2 Transport, logistikk og løfteoperasjoner – med verktøy, trening og litt livsvisdom på kjøpet.">
 <link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/footer-info.css">
-<style>.subjectGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.subjectCard{display:flex;flex-direction:column;min-height:220px;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#0e171f);text-decoration:none;color:var(--text)}.subjectCard:hover,.subjectCard:focus-visible{border-color:var(--accent)}.subjectCard h3{font-size:23px;margin:0 0 14px}.subjectCard p{color:var(--muted);line-height:1.5}.subjectCard span{color:var(--accent);font-weight:800;margin-top:auto}#fag .subjectGrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}#fag .subjectCard{padding:20px;min-height:200px}#fag .subjectCard h3{font-size:19px}#fag .subjectCard span{font-size:15px}.toolRowTitle{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:34px 0 12px}.toolRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.toolCard{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}.toolCard strong{font-size:17px}.toolCard span{color:var(--muted);font-size:14px;line-height:1.45}.toolCard:hover,.toolCard:focus-visible{border-color:var(--accent)}.subjectCard:focus-visible,.toolCard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}</style><link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1"><link rel="stylesheet" href="/assets/videos.css">
+<style>.subjectGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.subjectCard{display:flex;flex-direction:column;min-height:220px;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#0e171f);text-decoration:none;color:var(--text)}.subjectCard:hover,.subjectCard:focus-visible{border-color:var(--accent)}.subjectCard h3{font-size:23px;margin:0 0 14px}.subjectCard p{color:var(--muted);line-height:1.5}.subjectCard span{color:var(--accent);font-weight:800;margin-top:auto}#fag .subjectGrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}#fag .subjectCard{padding:20px;min-height:200px}#fag .subjectCard h3{font-size:19px}#fag .subjectCard span{font-size:15px}#homeFortsett[hidden]{display:none}.toolRowTitle{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:34px 0 12px}.toolRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.toolCard{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}.toolCard strong{font-size:17px}.toolCard span{color:var(--muted);font-size:14px;line-height:1.45}.toolCard:hover,.toolCard:focus-visible{border-color:var(--accent)}.subjectCard:focus-visible,.toolCard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}</style><link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1"><link rel="stylesheet" href="/assets/videos.css">
 <meta property="og:title" content="TLLfluenseren.no – lær, øv, tenk, voks">
 <meta property="og:description" content="Praktisk og interaktiv læring for VG2 Transport, logistikk og løfteoperasjoner – med verktøy, trening og litt livsvisdom på kjøpet.">
 <meta property="og:url" content="https://tllfluenseren.no/">
@@ -32,9 +32,8 @@
         <div class="kicker">Lær · Øv · Tenk · Voks</div>
         <h1>Fag som sitter.<br><span>Læring som virker.</span></h1>
         <p>En praktisk læringsplattform for VG2 Transport, logistikk og løfteoperasjoner. Her skal det være enkelt å øve, forstå og bli tryggere – både i faget og på vei inn i arbeidslivet.</p>
-        <div class="ctaRow">
-          <a class="btn primary homePrimary" href="#fag">Velg fag <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" id="homeSecondary" href="/yrkesretninger/">Hvilket yrke passer meg?</a>
+        <div class="ctaRow" id="homeFortsett" hidden>
+          <a class="btn primary homePrimary" id="homeSecondary" href="#fag">Fortsett</a>
         </div>
       </div>
       <div class="heroVisual" aria-hidden="true">
@@ -117,7 +116,7 @@
 <script>
 /* «Fortsett der du slapp»: leser bare elevens egen fremdrift i nettleseren (localStorage). Ingenting sendes noe sted. */
 (function(){try{var best=null;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^tll-(bl-)?kap(\d+)$/.exec(k||'');if(!m)continue;var d=JSON.parse(localStorage.getItem(k))||{},log=d.log||{},t='';for(var a in log){if(log[a]&&log[a].siste>t)t=log[a].siste;}if(t&&(!best||t>best.t))best={t:t,bl:!!m[1],nr:m[2]};}
-if(!best)return;var b=document.getElementById('homeSecondary');if(!b)return;b.href=(best.bl?'/bransjelaere/':'/transport-logistikk-lofteoperasjoner/')+'kap'+best.nr+'/';b.textContent='Fortsett: '+(best.bl?'Bransjelære':'TLL')+' kap '+best.nr+' →';}catch(e){}})();
+if(!best)return;var b=document.getElementById('homeSecondary');if(!b)return;b.href=(best.bl?'/bransjelaere/':'/transport-logistikk-lofteoperasjoner/')+'kap'+best.nr+'/';b.textContent='Fortsett: '+(best.bl?'Bransjelære':'TLL')+' kap '+best.nr+' →';document.getElementById('homeFortsett').hidden=false;}catch(e){}})();
 </script>
 </body>
 </html>
