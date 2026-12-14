@@ -32,7 +32,7 @@ TLL.registrer({
     { kode: 'SAK01-01 · Samfunnskunnskap', tekst: 'utforske hvordan interesser og ideologisk ståsted påvirker våre argumenter og valg av kilder, og reflektere over hvordan det gir seg utslag i forskjellige meninger' },
     { kode: 'TOL02-01 · Bransjelære', tekst: 'gjøre rede for sentrale lover og regler innenfor person- og godstransport, logistikk og løfteoperasjoner og beskrive forsikringsordninger i faget' }
   ],
-  fotnote: 'Tverrfaglig · Hvem bestemmer? Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. NRK-filmer er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a>.',
+  fotnote: 'Tverrfaglig · Hvem bestemmer? Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. NRK-filmer er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a> · <a href="/laererrom/tverrfaglig/#hvem-bestemmer">For lærere: lærerveiledning</a>.',
   ressurser: {
     presentasjon: '',
     ndlaEmne: N.nrkDemSam[1],
