@@ -12,9 +12,9 @@ const N = {
   nrkTemu:   ['NRK Skole: Vært på Temu i det siste? (filmer og opplegg)', 'https://www.nrk.no/skole/vaert-pa-temu-i-det-siste_-1.17127047', 'NRK Skole'],
   nrkBk:     ['NRK Skole forklarer: Hva er bærekraftig utvikling?', 'https://tv.nrk.no/serie/nrk-skole-forklarer-klima-og-energi/episode/IBOT12041415', 'NRK · Film'],
   nrkSkole:  ['NRK Skole på NRK TV', 'https://tv.nrk.no/programmer/nrk-skole', 'NRK Skole'],
-  bl8:       ['Bransjelære kap 8: Verdikjeder på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap8/', 'Bransjelære'],
-  tll1:      ['TLL kap 1: Sortering og postpakker på TLLfluenseren', 'https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/kap1/', 'TLL'],
-  bl3:       ['Bransjelære kap 3: Grønn logistikk på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap3/', 'Bransjelære']
+  bl8:       ['Bransjelære kap 8: Verdikjeder på TLLfluenseren', '/bransjelaere/kap8/', 'Bransjelære'],
+  tll1:      ['TLL kap 1: Sortering og postpakker på TLLfluenseren', '/transport-logistikk-lofteoperasjoner/kap1/', 'TLL'],
+  bl3:       ['Bransjelære kap 3: Grønn logistikk på TLLfluenseren', '/bransjelaere/kap3/', 'Bransjelære']
 };
 const KOBLING = (tekst, href, navn) => `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Dette henger sammen med programfagene.</b> ${tekst} <a href="${href}">${navn} →</a></div>`;
 

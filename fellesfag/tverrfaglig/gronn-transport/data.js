@@ -13,9 +13,9 @@ const N = {
   nrkGass:   ['NRK Skole forklarer: Hva er klimagasser?', 'https://tv.nrk.no/serie/nrk-skole-forklarer-klima-og-energi/episode/IBOT12040515', 'NRK · Film'],
   nrkCO2:    ['NRK Skole forklarer: Hva er CO₂?', 'https://tv.nrk.no/serie/nrk-skole-forklarer-klima-og-energi/episode/IBOT12040115', 'NRK · Film'],
   nrkKlima:  ['NRK Skole forklarer: Klima og energi (hele serien)', 'https://tv.nrk.no/serie/nrk-skole-forklarer-klima-og-energi', 'NRK · Serie'],
-  bl3:       ['Bransjelære kap 3: Grønn logistikk på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap3/', 'Bransjelære'],
-  bl6:       ['Bransjelære kap 6: Samferdselspolitikk på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap6/', 'Bransjelære'],
-  norsk:     ['Norsk på TLLfluenseren: Kommunikasjon i yrket', 'https://tllfluenseren.no/fellesfag/norsk/kommunikasjon/', 'Fellesfag']
+  bl3:       ['Bransjelære kap 3: Grønn logistikk på TLLfluenseren', '/bransjelaere/kap3/', 'Bransjelære'],
+  bl6:       ['Bransjelære kap 6: Samferdselspolitikk på TLLfluenseren', '/bransjelaere/kap6/', 'Bransjelære'],
+  norsk:     ['Norsk på TLLfluenseren: Kommunikasjon i yrket', '/fellesfag/norsk/kommunikasjon/', 'Fellesfag']
 };
 const KOBLING = (tekst, href, navn) => `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Dette henger sammen med programfagene.</b> ${tekst} <a href="${href}">${navn} →</a></div>`;
 

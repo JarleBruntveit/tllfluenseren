@@ -1015,7 +1015,7 @@ TLL.registrer({
       ['Logistikkløsninger (film fra Postens terminal)', 'logistikklosninger/a12f0becba', 'Film'],
       ['Hva skjer på en pakketerminal?', 'hva-skjer-pa-en-pakketerminal/d57c6a6094', 'Oppgave'],
       ['Terminaler', 'terminaler/6a8f025da7', 'Fagstoff'],
-      ['Tverrfaglig: Hvor reiser Temu-pakken din?', 'https://tllfluenseren.no/fellesfag/tverrfaglig/netthandel/', 'Tverrfaglig']
+      ['Tverrfaglig: Hvor reiser Temu-pakken din?', '/fellesfag/tverrfaglig/netthandel/', 'Tverrfaglig']
     ],
     arbeidsbok: '1.6, 1.9, 1.18, 1.20, 1.23, 1.28',
     aktiviteter: [

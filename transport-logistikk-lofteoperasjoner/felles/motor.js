@@ -8,6 +8,11 @@
 'use strict';
 const TLL = window.TLL;
 const NDLA = 'https://ndla.no/nb/r/transport-logistikk-og-lofteoperasjonar-tp-tol-vg2---ressurssamling/';
+/* Lenke i tema- og ressurslister: «/sti» = side på TLLfluenseren (samme fane), «https://…» = ekstern side (ny fane),
+   alt annet = sti i NDLA-ressurssamlingen (ny fane). */
+const ressursLenke = (u, tt) => /^\/(?!\/)/.test(u)
+  ? `<a href="${esc(u)}">${esc(tt)}</a>`
+  : `<a href="${/^https?:/.test(u) ? u : NDLA + u}" target="_blank" rel="noopener">${esc(tt)}</a>`;
 const NIVA = {0:'Alle nivåer',1:'Nybegynner',2:'Trygg',3:'Ekspert'};
 const NIVA_KORT = {1:'Nybegynner',2:'Trygg',3:'Ekspert'};
 const TYPE = {flash:'Begrepskort',quiz:'Quiz',tf:'Sant eller usant',fill:'Fyll inn',match:'Koble sammen',order:'Rekkefølge',sort:'Sorter',calc:'Regneoppgaver',check:'Avvikskontroll',hotspot:'Bildeoppgave',case:'Case',reflect:'Skriveoppgave',sim:'Simulering',voks:'60 sekunder',bank:'Oppgaveliste'};
@@ -1009,7 +1014,7 @@ function bootKapittel(){
     app.innerHTML = `<div class="stage">
       <div class="panel"><ul class="reslist"><li><span class="tag ndla">${esc(r.ndlaEmneTag || 'NDLA')}</span><a href="${r.ndlaEmne}" target="_blank" rel="noopener">${esc(r.ndlaEmneNavn || 'Emnet på NDLA')}</a></li></ul></div>
       ${K.temaer.filter(t => t.ndla && t.ndla.length).map(t => `<div class="panel" style="margin-top:14px"><h3 style="font-size:18px">${temaNavn(t)}</h3><ul class="reslist">
-        ${t.ndla.map(([tt,u,ty]) => `<li><span class="tag ndla">${esc(ty)}</span><a href="${/^https?:/.test(u) ? u : NDLA+u}" target="_blank" rel="noopener">${esc(tt)}</a></li>`).join('')}</ul></div>`).join('')}
+        ${t.ndla.map(([tt,u,ty]) => `<li><span class="tag ndla">${esc(ty)}</span>${ressursLenke(u, tt)}</li>`).join('')}</ul></div>`).join('')}
       <p style="margin-top:14px"><a class="btn ghost" href="#/">← Tilbake til kapitlet</a></p></div>`;
   }
 
@@ -1097,7 +1102,7 @@ function bootKapittel(){
           <div class="panel"><h3 style="font-size:22px">Les og se mer</h3>
             <ul class="reslist">
             ${t.bok ? `<li><span class="tag">Lærebok</span><span>${esc(t.bok)}</span></li>` : ''}
-            ${t.ndla.map(([tt,u,ty]) => `<li><span class="tag ndla">${esc(ty)}</span><a href="${/^https?:/.test(u) ? u : NDLA+u}" target="_blank" rel="noopener">${esc(tt)}</a></li>`).join('')}
+            ${t.ndla.map(([tt,u,ty]) => `<li><span class="tag ndla">${esc(ty)}</span>${ressursLenke(u, tt)}</li>`).join('')}
             ${t.arbeidsbok ? `<li><span class="tag">Arbeidsbok</span><span>Oppgave ${esc(t.arbeidsbok)}</span></li>` : ''}</ul></div>
         </div>
         ${figurer(t)}
