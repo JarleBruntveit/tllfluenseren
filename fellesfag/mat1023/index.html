@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>MAT1023 Matematikk 2P – øvingsbank</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/global-footer.css">
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.m-wrap{max-width:1040px;margin:0 auto;padding:40px 20px 100px}
+.m-intro{max-width:760px;line-height:1.6;color:var(--muted)}
+.m-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 8px}
+.m-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.m-box h3{margin:0 0 6px;font-size:1.05rem}.m-box p{margin:0;color:var(--muted);line-height:1.5}
+.m-del{margin-top:38px}
+.m-del>h2{margin:0 0 4px}.m-del>p{margin:0 0 16px;color:var(--muted)}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.m-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .15s,transform .15s}
+.m-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.m-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.m-card .nr{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.03em;text-transform:uppercase}
+.m-card b{font-size:1.05rem;color:var(--text)}
+.m-card span.d{color:var(--muted);font-size:.92rem;line-height:1.4}
+.m-card .st{font-size:.85rem;color:var(--ok);margin-top:auto}
+.m-mix{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.m-btn{font:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:11px 20px;min-height:44px;border:2px solid var(--accent);background:var(--accent);color:#111}
+.m-btn.sek{background:transparent;color:var(--accent)}
+.m-btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.m-btn:disabled{opacity:.45;cursor:not-allowed}
+/* øvingsvisning */
+#ov{display:none}
+.ov-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ov-tag{display:inline-block;font-size:.8rem;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ov-tag.d1{border-color:#e0a03a;color:#f2b84b}.ov-tag.d2{border-color:#4aa3c2;color:#71c5dc}
+.ov-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,32px)}
+.ov-card h2{margin:6px 0 14px;font-size:1.35rem}
+.ov-q{line-height:1.6;font-size:1.05rem}
+.ov-q p{margin:0 0 12px}
+.ov-q table{border-collapse:collapse;margin:8px 0 14px}
+.ov-q th,.ov-q td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.ov-q th{background:var(--panel2)}
+.ov-list{font-size:1.2rem;letter-spacing:.04em;word-spacing:.6em;background:var(--panel2);border-radius:12px;padding:12px 16px;margin:4px 0 14px}
+pre.code{background:#0a0f14;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:.95rem;line-height:1.55;margin:6px 0 14px}
+pre.code .ln{color:#5e7183;user-select:none;display:inline-block;width:2em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fig{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 14px;background:var(--panel2);border-radius:12px}
+.fields{display:grid;gap:14px;margin-top:18px}
+.fld label{display:block;font-weight:700;margin-bottom:6px}
+.fld .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fld input[type=text]{font:inherit;font-size:1.1rem;width:min(220px,100%);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#0a0f14;color:var(--text)}
+.fld input[type=text]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fld .unit{color:var(--muted)}
+.fld.ok input{border-color:var(--ok)}.fld.bad input{border-color:#ff8a80}
+.mark{font-weight:800}.mark.ok{color:var(--ok)}.mark.bad{color:#ff8a80}
+.opts{display:grid;gap:8px}
+.opt{font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;line-height:1.45}
+.opt input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{border-color:var(--ok)}.opt.bad{border-color:#ff8a80}
+.ov-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hint{margin-top:14px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--panel2);border-radius:8px;display:none;line-height:1.5}
+.fb{margin-top:20px;border-radius:14px;padding:16px 18px;display:none;line-height:1.6}
+.fb.ok{background:rgba(140,214,174,.12);border:2px solid var(--ok)}
+.fb.bad{background:rgba(255,138,128,.10);border:2px solid #ff8a80}
+.fb h3{margin:0 0 8px;font-size:1.2rem}
+.fb ol,.fb ul{margin:6px 0;padding-left:22px}.fb li{margin:3px 0}
+.fb .svar{margin:6px 0 10px}
+.plan{max-height:320px;overflow:auto;margin-top:10px}
+.plan table{border-collapse:collapse;font-size:.92rem;width:100%}
+.plan th,.plan td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.plan th{position:sticky;top:0;background:var(--panel2)}
+.prog{color:var(--muted);font-weight:700}
+.res{font-size:1.1rem;line-height:1.6}
+.m-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.m-links a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);text-decoration:none}
+.m-links a:hover{border-color:var(--accent)}.m-links a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.m-links a b{display:block;color:var(--accent)}.m-links a span{color:var(--muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.m-card{transition:none}.m-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a></header>
+<main class="m-wrap" id="tll-main">
+
+<section id="meny">
+  <div class="kicker">Fellesfag · Matematikk</div>
+  <h1>MAT1023 Matematikk 2P – øvingsbank</h1>
+  <p class="m-intro">Øv på de samme oppgavetypene som kommer på eksamen. Hver oppgave lages med nye tall hver gang, så du kan øve så mye du vil. Når du har svart, får du vite om det er riktig, og du får en forklaring steg for steg.</p>
+  <div class="m-info">
+    <div class="m-box"><h3>Del 1 – uten hjelpemidler</h3><p>Bare blyant, papir og linjal. Regn for hånd og skriv svaret her.</p></div>
+    <div class="m-box"><h3>Del 2 – med hjelpemidler</h3><p>Bruk kalkulator, regneark eller GeoGebra. Skriv svaret her.</p></div>
+    <div class="m-box"><h3>Slik skriver du svar</h3><p>Bruk komma eller punktum som desimaltegn. Du kan skrive π som «pi», for eksempel 3pi.</p></div>
+  </div>
+  <div class="m-mix">
+    <button class="m-btn" type="button" data-mix="1">Prøveeksamen del 1 (13 oppgaver)</button>
+    <button class="m-btn sek" type="button" data-mix="2">Prøveeksamen del 2 (5 oppgaver)</button>
+  </div>
+
+  <div class="m-del"><h2>Del 1 – uten hjelpemidler</h2><p>Velg et tema og øv på det.</p><div class="m-grid" id="grid1"></div></div>
+  <div class="m-del"><h2>Del 2 – med hjelpemidler</h2><p>Her bruker du digitale verktøy. Forklaringen viser hvordan du kan gjøre det i regneark eller GeoGebra.</p><div class="m-grid" id="grid2"></div></div>
+
+  <div class="m-del"><h2>Flere øvingsbanker</h2><p>Disse sidene har mer teori, flere oppgaver og tidligere eksamener med løsningsforslag.</p>
+    <div class="m-links">
+      <a href="https://ndla.no/subject:1:a45bba8f-61b7-4dc5-8609-126c4d9c7652/" target="_blank" rel="noopener"><b>NDLA Matematikk 2P</b><span>Teori og oppgaver: tall og algebra, geometri, statistikk, økonomi og datasett.</span></a>
+      <a href="https://ndla.no/e/mathematics-2p/blandede-oppgaver-om-statistikk/c5d55f7c50" target="_blank" rel="noopener"><b>NDLA – blandede oppgaver i statistikk</b><span>Mange statistikkoppgaver samlet på ett sted.</span></a>
+      <a href="https://ndla.no/e/matematikk-2p-y/prosent-og-prosentvis-vekst/cb4ad1bf11" target="_blank" rel="noopener"><b>NDLA – prosent og prosentvis vekst</b><span>Prosent, vekstfaktor og prosentpoeng forklart.</span></a>
+      <a href="https://matematikk.net/res/eksamen/2P/L20/2P-H2025.pdf" target="_blank" rel="noopener"><b>Matematikk.net – eksamen 2P høsten 2025</b><span>Et helt eksamenssett (PDF). Matematikk.net har også løsningsforslag i forumet.</span></a>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:28px">Oppgavene er laget for TLLfluenseren og følger samme oppgavetyper som eksamen i MAT1023. Resultatene lagres bare i nettleseren din.</p>
+</section>
+
+<section id="ov" aria-live="polite">
+  <div class="ov-top">
+    <button class="m-btn sek" type="button" id="tilbake">← Til oversikten</button>
+    <span class="prog" id="prog"></span>
+  </div>
+  <div class="ov-card" id="kort"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- verktøy ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const round=(x,d)=>Math.round(x*10**d)/10**d;
+function nf(x,d){ // norsk tallformat
+  if(d===undefined) d=4;
+  let v=round(x,d); const neg=v<0; v=Math.abs(v);
+  let [i,f]=v.toFixed(d).split('.'); f=(f||'').replace(/0+$/,'');
+  i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  return (neg?'−':'')+i+(f?','+f:'');
+}
+const kr=(x,d)=>nf(x,d===undefined?2:d)+' kr';
+const sgn=x=>(x>0?'+':'')+nf(x);
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+function parseNum(s){
+  if(s==null) return null;
+  s=String(s).trim().toLowerCase().replace(/[−–—]/g,'-').replace(/\s| /g,'').replace(/kr|kroner|%|år|tonn|mm|cm|km|m²|m2|m/g,'');
+  if(!s) return null;
+  let pi=false;
+  if(/π|pi/.test(s)){pi=true;s=s.replace(/·|\*/g,'').replace(/π|pi/g,'');if(s===''||s==='+')s='1';if(s==='-')s='-1';}
+  s=s.replace(/,/g,'.');
+  let v;
+  if(/^[-+]?\d*\.?\d+\/\d*\.?\d+$/.test(s)){const [a,b]=s.split('/');v=parseFloat(a)/parseFloat(b);}
+  else if(/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/.test(s)) v=parseFloat(s);
+  else return null;
+  if(!isFinite(v)) return null;
+  return pi?v*Math.PI:v;
+}
+function parseRatio(s){
+  s=String(s||'').replace(/\s| /g,'').replace(/,/g,'.');
+  const m=s.match(/^(\d*\.?\d+):(\d*\.?\d+)$/); if(!m) return null;
+  const a=parseFloat(m[1]),b=parseFloat(m[2]); return b?a/b:null;
+}
+const lagre={get(){try{return JSON.parse(localStorage.getItem('mat1023-v1')||'{}')}catch(e){return{}}},
+  set(o){try{localStorage.setItem('mat1023-v1',JSON.stringify(o))}catch(e){}}};
+
+/* ---------- koordinatsystem (SVG) ---------- */
+function plot(o){
+  const W=o.W||640,H=o.H||300,p=34;
+  const sx=x=>p+(x-o.x0)/(o.x1-o.x0)*(W-2*p), sy=y=>H-p-(y-o.y0)/(o.y1-o.y0)*(H-2*p);
+  let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'Koordinatsystem'}"><g stroke="#2b3a48" stroke-width="1">`;
+  for(let x=Math.ceil(o.x0/o.sx)*o.sx;x<=o.x1;x+=o.sx) s+=`<line x1="${sx(x)}" y1="${sy(o.y0)}" x2="${sx(x)}" y2="${sy(o.y1)}"/>`;
+  for(let y=Math.ceil(o.y0/o.sy)*o.sy;y<=o.y1;y+=o.sy) s+=`<line x1="${sx(o.x0)}" y1="${sy(y)}" x2="${sx(o.x1)}" y2="${sy(y)}"/>`;
+  s+=`</g><g stroke="#aab7c4" stroke-width="1.6"><line x1="${sx(o.x0)}" y1="${sy(0)}" x2="${sx(o.x1)}" y2="${sy(0)}"/><line x1="${sx(0)}" y1="${sy(o.y0)}" x2="${sx(0)}" y2="${sy(o.y1)}"/></g><g fill="#aab7c4" font-size="12" text-anchor="middle">`;
+  for(let x=Math.ceil(o.x0/o.lx)*o.lx;x<=o.x1;x+=o.lx) if(x!==0) s+=`<text x="${sx(x)}" y="${sy(0)+16}">${nf(x)}</text>`;
+  for(let y=Math.ceil(o.y0/o.ly)*o.ly;y<=o.y1;y+=o.ly) if(y!==0) s+=`<text x="${sx(0)-12}" y="${sy(y)+4}" text-anchor="end">${nf(y)}</text>`;
+  s+=`<text x="${sx(0)-8}" y="${sy(0)+16}">0</text><text x="${sx(o.x1)-6}" y="${sy(0)-6}" font-style="italic">${o.xl||'x'}</text><text x="${sx(0)+10}" y="${sy(o.y1)+12}" font-style="italic" text-anchor="start">${o.yl||'y'}</text></g>`;
+  return {sx,sy,start:s,end:'</svg>'};
+}
+const dot=(P,x,y,t,anchor,dy)=>`<circle cx="${P.sx(x)}" cy="${P.sy(y)}" r="4" fill="#f5f7f9"/>`+(t?`<text x="${P.sx(x)}" y="${P.sy(y)+(dy||-10)}" fill="#f5f7f9" font-size="13" text-anchor="${anchor||'middle'}">${t}</text>`:'');
+
+/* ---------- oppgavegeneratorer ----------
+   Hver generator gir {tittel, q (html), felt:[...], forkl (html), hint}
+   felt: {type:'num'|'valg'|'ratio', lbl, ans, tol, vis, enhet, alts, valg[], godta(v)} */
+const KONTEKST_STAT=[
+  {hvem:'Anita',hva:'hvor mange vogner det er på togene som passerer der hun bor',enh:'togene',ting:'vogner'},
+  {hvem:'Terminalsjefen',hva:'hvor mange paller hver lastebil leverer til terminalen',enh:'lastebilene',ting:'paller'},
+  {hvem:'Jonas',hva:'hvor mange kunder som står i kø ved kassen hvert kvarter',enh:'kvarterene',ting:'kunder'},
+  {hvem:'Lagerlederen',hva:'hvor mange pakker som blir plukket hver time',enh:'timene',ting:'pakker'}
+];
+function lagListe(n){ // tall med ett tydelig typetall
+  for(;;){
+    const m=R(2,8),a=[m,m,m],tell={};tell[m]=3;
+    while(a.length<n-R(1,2)){const v=R(1,10);if(v===m)continue;if((tell[v]||0)>=2)continue;tell[v]=(tell[v]||0)+1;a.push(v);}
+    while(a.length<n) a.push(pick([12,15,18,20,24,25,30]));
+    const t={};a.forEach(v=>t[v]=(t[v]||0)+1);
+    if(Object.values(t).filter(c=>c>=3).length===1) return {liste:shuffle(a),typetall:m};
+  }
+}
+const median=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+const snitt=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sdPop=a=>{const m=snitt(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/a.length);};
+const sdUtv=a=>{const m=snitt(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));};
+
+const G={};
+
+G.prosent={del:1,tittel:'Prosent av et tall',besk:'Finn hvor mye en prosentdel utgjør.',gen(){
+  const N=400*R(2,30),p=pick([5,10,15,20,25,30,40,50,75]);
+  const t=pick([
+    ()=>`En bonde leverer ${nf(N)} egg til et pakkeri. ${p} % av eggene er brune.<br>Hvor mange egg er brune?`,
+    ()=>`En terminal tar imot ${nf(N)} kolli en uke. ${p} % av kolliene skal videre med båt.<br>Hvor mange kolli skal videre med båt?`,
+    ()=>`Et lager har ${nf(N)} paller. ${p} % av pallene står i kjølerommet.<br>Hvor mange paller står i kjølerommet?`,
+    ()=>`En nettbutikk sender ${nf(N)} pakker i desember. ${p} % av pakkene blir returnert.<br>Hvor mange pakker blir returnert?`]);
+  const a=N*p/100,ti=N/10;
+  return {q:`<p>${t()}</p>`,felt:[{type:'num',lbl:'Svar',ans:a}],
+    hint:'Finn først 10 % ved å dele på 10. Hvor mange ganger 10 % er det du skal finne?',
+    forkl:`<ol><li>10 % av ${nf(N)} er ${nf(N)} : 10 = ${nf(ti)}.</li><li>${p} % er ${nf(p/10)} ganger så mye som 10 %.</li><li>${nf(p/10)} · ${nf(ti)} = <b>${nf(a)}</b></li></ol><p>Du kan også regne ${frac(p,100)} · ${nf(N)} = ${nf(a)}.</p>`};
+}};
+
+G.sentral={del:1,tittel:'Sentralmål og spredning',besk:'Median, gjennomsnitt, variasjonsbredde og typetall.',gen(){
+  const k=pick(KONTEKST_STAT),{liste,typetall}=lagListe(10),s=liste.slice().sort((a,b)=>a-b);
+  const sum=liste.reduce((a,b)=>a+b,0),med=median(liste),vb=s[9]-s[0];
+  return {q:`<p>En dag registrerer ${k.hvem} ${k.hva}. Resultatene ser du nedenfor.</p><div class="ov-list">${liste.join('  ')}</div><p>Bestem medianen, gjennomsnittet, variasjonsbredden og typetallet for antall ${k.ting}.</p>`,
+    felt:[{type:'num',lbl:'Median',ans:med},{type:'num',lbl:'Gjennomsnitt',ans:sum/10},{type:'num',lbl:'Variasjonsbredde',ans:vb},{type:'num',lbl:'Typetall',ans:typetall}],
+    hint:'Sorter tallene fra minst til størst først. Med 10 tall ligger medianen midt mellom tall nr. 5 og nr. 6.',
+    forkl:`<p>Sortert: ${s.join(', ')}</p><ul><li><b>Median:</b> 10 tall, så medianen er gjennomsnittet av tall nr. 5 og 6: (${s[4]} + ${s[5]}) : 2 = <b>${nf(med)}</b></li><li><b>Gjennomsnitt:</b> summen er ${sum}. ${sum} : 10 = <b>${nf(sum/10)}</b></li><li><b>Variasjonsbredde:</b> største minus minste: ${s[9]} − ${s[0]} = <b>${vb}</b></li><li><b>Typetall:</b> verdien som forekommer flest ganger: <b>${typetall}</b> (${s.filter(v=>v===typetall).length} ganger)</li></ul>`};
+}};
+
+G.relfrek={del:1,tittel:'Relativ frekvens',besk:'Regn ut og tolk relativ frekvens.',gen(){
+  const k=pick(KONTEKST_STAT),{liste}=lagListe(10);
+  const t={};liste.forEach(v=>t[v]=(t[v]||0)+1);
+  const v=+pick(Object.keys(t).filter(x=>t[x]>=2)),c=t[v],rf=c/10,pc=rf*100;
+  const valg=shuffle([
+    {t:`${nf(pc)} % av ${k.enh} hadde ${v} ${k.ting}.`,r:1},
+    {t:`${v} % av ${k.enh} hadde ${nf(pc)} ${k.ting}.`,r:0},
+    {t:`${nf(pc)} % av ${k.enh} hadde ${v} ${k.ting} eller færre.`,r:0},
+    {t:`${c} av ${k.enh} hadde mer enn ${v} ${k.ting}.`,r:0}]);
+  return {q:`<p>${k.hvem} registrerer ${k.hva}:</p><div class="ov-list">${liste.join('  ')}</div><p>a) Bestem den relative frekvensen for ${v} ${k.ting}.<br>b) Hva er en riktig praktisk tolkning av svaret?</p>`,
+    felt:[{type:'num',lbl:'a) Relativ frekvens (som desimaltall eller prosent)',ans:rf,vis:`${nf(rf)} = ${nf(pc)} %`,godta:(x,raw)=>Math.abs(x-rf)<1e-6||Math.abs(x-pc)<1e-6&&(/%/.test(raw)||x>1)},
+      {type:'valg',lbl:'b) Tolkning',valg:valg.map(x=>x.t),ans:valg.findIndex(x=>x.r)}],
+    hint:'Relativ frekvens = hvor mange ganger verdien forekommer, delt på hvor mange observasjoner det er totalt.',
+    forkl:`<ol><li>${v} forekommer ${c} ganger. Det er 10 observasjoner.</li><li>Relativ frekvens = ${frac(c,10)} = <b>${nf(rf)} = ${nf(pc)} %</b></li><li>Tolkning: <b>${nf(pc)} % av ${k.enh} hadde ${v} ${k.ting}.</b></li></ol><p>«Eller færre» ville vært kumulativ frekvens, ikke relativ frekvens.</p>`};
+}};
+
+G.vekst={del:1,tittel:'Vekstfaktor og prosentvis endring',besk:'Gå fra vekstfaktor til prosent og tilbake.',gen(){
+  const vf=shuffle([1.05,1.4,1.12,1.175,1.25,0.72,0.67,0.9,0.85,0.6,2,3,1.5,0.95,1.08,0.5,0.35,1.03]).slice(0,4);
+  const felt=[],rad=[];
+  vf.forEach((f,i)=>{const p=round((f-1)*100,4);
+    if(i%2===0){felt.push({type:'num',lbl:`Vekstfaktor ${nf(f)} → prosentvis endring`,enhet:'%',ans:p,vis:sgn(p)+' %'});rad.push(`${nf(f)} = 1 ${p>=0?'+':'−'} ${nf(Math.abs(p)/100)}, altså ${sgn(p)} %`);}
+    else{felt.push({type:'num',lbl:`Prosentvis endring ${sgn(p)} % → vekstfaktor`,ans:f});rad.push(`${sgn(p)} % gir 1 ${p>=0?'+':'−'} ${nf(Math.abs(p)/100)} = ${nf(f)}`);}
+  });
+  return {q:`<p>Fyll inn verdiene som mangler. Skriv minus foran når prisen eller mengden går ned.</p>`,felt,
+    hint:'Vekstfaktor = 1 + p/100 ved økning og 1 − p/100 ved nedgang. Vekstfaktor 1 betyr ingen endring.',
+    forkl:`<p>Vekstfaktoren forteller hva du ganger med. 1 betyr 100 %.</p><ul>${rad.map(r=>`<li>${r}</li>`).join('')}</ul><p>Husk: vekstfaktor 2 betyr dobling, altså +100 %.</p>`};
+}};
+
+G.nedopp={del:1,tittel:'Ned og opp med prosent',besk:'Koster varen mer, mindre eller det samme etterpå?',gen(){
+  const c=pick([['ned',20,'opp',20],['opp',20,'ned',20],['ned',10,'opp',10],['opp',25,'ned',25],['ned',50,'opp',50],['ned',20,'opp',25],['opp',25,'ned',20],['ned',50,'opp',100],['opp',10,'ned',20],['ned',10,'opp',15]]);
+  const f=(r,p)=>r==='ned'?1-p/100:1+p/100,tot=round(f(c[0],c[1])*f(c[2],c[3]),6);
+  const svar=tot>1?0:tot<1?1:2,ord=['mer enn før','mindre enn før','det samme som før'];
+  return {q:`<p>Prisen for en vare settes ${c[0]} med ${c[1]} %. Litt senere settes prisen ${c[2]} med ${c[3]} %.</p><p>Koster varen nå mer enn, mindre enn eller det samme som før de to prisendringene?</p>`,
+    felt:[{type:'valg',lbl:'Svar',valg:['Mer enn før','Mindre enn før','Det samme som før'],ans:svar}],
+    hint:'Gang sammen de to vekstfaktorene. Er produktet større enn, mindre enn eller lik 1?',
+    forkl:`<ol><li>Vekstfaktorene er ${nf(f(c[0],c[1]))} og ${nf(f(c[2],c[3]))}.</li><li>${nf(f(c[0],c[1]))} · ${nf(f(c[2],c[3]))} = ${nf(tot)}</li><li>${tot===1?'Produktet er 1, så prisen er <b>det samme som før</b>.':`${nf(tot)} er ${tot>1?'større':'mindre'} enn 1, så varen koster <b>${ord[svar]}</b> (${sgn(round((tot-1)*100,2))} %).`}</li></ol><p>Grunnen er at den andre endringen regnes av en ny pris, ikke av den opprinnelige.</p>`};
+}};
+
+G.uttrykk={del:1,tittel:'Tolke uttrykk med vekstfaktorer',besk:'Hva forteller et uttrykk om prisendringene?',gen(){
+  const K=pick([40000,25000,8000,12500,300000,60000]),f1=pick([1.05,1.1,1.2,0.9,0.95]);let f2=pick([0.85,0.8,1.1,1.05,0.9]);if(f2===f1)f2=0.85;
+  const dele=Math.random()<.5,d=f=>f>1?`økte med ${nf(round((f-1)*100,2))} %`:`ble satt ned med ${nf(round((1-f)*100,2))} %`;
+  const feil=f=>f>1?`økte med ${nf(f*100)} %`:`ble satt ned med ${nf(f*100)} %`;
+  const uttr=dele?`${frac(nf(K),`${nf(f1)} · ${nf(f2)}<sup>2</sup>`)}`:`${nf(K)} · ${nf(f1)} · ${nf(f2)}<sup>2</sup>`;
+  const nå=dele?`Prisen nå er ${nf(K)} kr, og uttrykket gir prisen før endringene.`:`Prisen før endringene var ${nf(K)} kr, og uttrykket gir prisen nå.`;
+  const omv=dele?`Prisen før endringene var ${nf(K)} kr, og uttrykket gir prisen nå.`:`Prisen nå er ${nf(K)} kr, og uttrykket gir prisen før endringene.`;
+  const valg=shuffle([{t:`Prisen ${d(f1)} én gang og ${d(f2)} to ganger. ${nå}`,r:1},{t:`Prisen ${d(f1)} én gang og ${d(f2)} to ganger. ${omv}`,r:0},{t:`Prisen ${feil(f1)} én gang og ${feil(f2)} to ganger. ${nå}`,r:0},{t:`Prisen endret seg to ganger: den ${d(f1)} og ${d(f2)}. ${nå}`,r:0}]);
+  return {q:`<p>Prisen for en vare har endret seg tre ganger det siste året. ${dele?'Uttrykket nedenfor viser prisen for varen <b>før</b> prisendringene.':'Uttrykket nedenfor viser prisen for varen <b>etter</b> prisendringene.'}</p><p style="font-size:1.25rem">${uttr}</p><p>Hva forteller uttrykket om prisendringene?</p>`,
+    felt:[{type:'valg',lbl:'Velg riktig beskrivelse',valg:valg.map(x=>x.t),ans:valg.findIndex(x=>x.r)}],
+    hint:'Vekstfaktoren 0,85 betyr at prisen går ned med 15 %. Opphøyd i 2 betyr at endringen skjer to ganger. Å dele på vekstfaktorer betyr å gå bakover i tid.',
+    forkl:`<ul><li>${nf(f1)} betyr at prisen ${d(f1)}.</li><li>${nf(f2)}<sup>2</sup> betyr at prisen ${d(f2)} <b>to</b> ganger.</li><li>${dele?`Vi <b>deler</b> ${nf(K)} på vekstfaktorene. Da går vi bakover i tid: ${nf(K)} kr er prisen <b>nå</b>, og svaret er prisen før.`:`Vi <b>ganger</b> ${nf(K)} med vekstfaktorene. Da går vi framover i tid: ${nf(K)} kr er prisen <b>før</b>, og svaret er prisen nå.`}</li></ul>`};
+}};
+
+G.indeks={del:1,tittel:'Indeks og pris',besk:'Regn med indekstall og basisår.',gen(){
+  let b,I;do{b=pick([80,120,160,200,240,400,60,300,500]);I=pick([110,120,125,150,75,90,175,200,80,130]);}while((b*I)%100);
+  const n=b*I/100,typ=R(0,2);
+  if(typ===0) return {q:`<p>En vare kostet ${b} kroner i basisåret. I dag er indeksen for varen ${I}.</p><p>Hvor mye koster varen i dag dersom prisen har fulgt indeksen?</p>`,felt:[{type:'num',lbl:'Pris i dag',enhet:'kr',ans:n}],
+    hint:'I basisåret er indeksen 100. Pris og indeks endrer seg i samme forhold.',
+    forkl:`<p>${frac('pris i dag','pris i basisåret')} = ${frac('indeks i dag',100)}</p><p>Pris i dag = ${b} · ${frac(I,100)} = ${b} · ${nf(I/100)} = <b>${nf(n)} kr</b></p>`};
+  if(typ===1) return {q:`<p>En vare koster ${nf(n)} kroner i dag. Indeksen for varen er ${I} i dag og 100 i basisåret.</p><p>Hva kostet varen i basisåret?</p>`,felt:[{type:'num',lbl:'Pris i basisåret',enhet:'kr',ans:b}],
+    hint:'Del dagens pris på indeksen og gang med 100.',
+    forkl:`<p>Pris i basisåret = ${nf(n)} · ${frac(100,I)} = <b>${b} kr</b></p><p>Sjekk: ${b} · ${nf(I/100)} = ${nf(n)}.</p>`};
+  return {q:`<p>En vare kostet ${b} kroner i basisåret og koster ${nf(n)} kroner i dag.</p><p>Hva er indeksen for varen i dag?</p>`,felt:[{type:'num',lbl:'Indeks i dag',ans:I}],
+    hint:'Indeks = (pris i dag : pris i basisåret) · 100',
+    forkl:`<p>Indeks = ${frac(nf(n),b)} · 100 = ${nf(n/b)} · 100 = <b>${I}</b></p><p>Prisen har ${I>100?'økt':'gått ned'} med ${Math.abs(I-100)} % siden basisåret.</p>`};
+}};
+
+G.kpi={del:1,tittel:'KPI, reallønn og kjøpekraft',besk:'Konsumprisindeks, nominell lønn og reallønn.',gen(){
+  const k25=pick([120,125,130,140,150,160]),k20=pick([105,108,110,112,115]),k10=pick([86,88,90,92,94]);
+  const tab=`<table><tr><th>År</th><th>2010</th><th>2015</th><th>2020</th><th>2025</th></tr><tr><th>KPI</th><td>${k10}</td><td>100</td><td>${k20}</td><td>${k25}</td></tr></table>`;
+  const typ=R(0,3);
+  if(typ===0){const v=shuffle([{t:'Fordi 2015 er basisåret. Prisene de andre årene sammenlignes med prisene i 2015.',r:1},{t:'Fordi prisene var 100 kroner i gjennomsnitt i 2015.',r:0},{t:'Fordi prisene økte med 100 % fram til 2015.',r:0},{t:'Fordi det var ingen prisstigning i 2015.',r:0}]);
+    return {q:`<p>Tabellen viser konsumprisindeksen (KPI).</p>${tab}<p>Hvorfor er konsumprisindeksen 100 i 2015?</p>`,felt:[{type:'valg',lbl:'Svar',valg:v.map(x=>x.t),ans:v.findIndex(x=>x.r)}],hint:'Hva kaller vi året som alle de andre årene blir sammenlignet med?',
+      forkl:`<p>2015 er <b>basisåret</b>. Indeksen settes til 100 i basisåret. KPI ${k25} i 2025 betyr at prisene i 2025 var ${k25-100} % høyere enn i 2015.</p>`};}
+  if(typ===1){const L=pick([400000,500000,600000]);
+    return {q:`<p>Tabellen viser konsumprisindeksen (KPI).</p>${tab}<p>I 2020 hadde Niklas en reallønn på ${nf(L)} kroner.</p><p>Hva måtte reallønnen hans være i 2025 for at han skulle ha like stor kjøpekraft i 2025 som i 2020?</p>`,felt:[{type:'num',lbl:'Reallønn 2025',enhet:'kr',ans:L}],
+      hint:'Reallønn måler kjøpekraft. Hva skjer med reallønnen når kjøpekraften er den samme?',
+      forkl:`<p>Reallønn er lønn målt i «basisårskroner». Den viser kjøpekraften direkte. Lik kjøpekraft betyr lik reallønn: <b>${nf(L)} kr</b>.</p><p>Det er den <i>nominelle</i> lønnen som må øke når prisene stiger.</p>`};}
+  if(typ===2){const L=pick([400000,500000,1000000,600000]),n=L*k25/100;
+    return {q:`<p>Tabellen viser konsumprisindeksen (KPI).</p>${tab}<p>I 2015 hadde Benjamin en nominell lønn på ${nf(L)} kroner.</p><p>Hva måtte den nominelle lønnen hans være i 2025 for at han skulle ha samme kjøpekraft som i 2015?</p>`,felt:[{type:'num',lbl:'Nominell lønn 2025',enhet:'kr',ans:n}],
+      hint:'Lønnen må øke like mye som KPI. Fra 100 til '+k25+'.',
+      forkl:`<p>Lønnen må øke i samme forhold som KPI:</p><p>${nf(L)} · ${frac(k25,100)} = ${nf(L)} · ${nf(k25/100)} = <b>${nf(n)} kr</b></p>`};}
+  const r=R(3,6)*100000,n=r*k25/100;
+  return {q:`<p>Tabellen viser konsumprisindeksen (KPI).</p>${tab}<p>I 2025 hadde Sara en nominell lønn på ${nf(n)} kroner.</p><p>Hva var reallønnen hennes i 2025 (målt i 2015-kroner)?</p>`,felt:[{type:'num',lbl:'Reallønn 2025',enhet:'kr',ans:r}],
+    hint:'Reallønn = nominell lønn · 100 : KPI',
+    forkl:`<p>Reallønn = ${frac('nominell lønn','KPI')} · 100 = ${frac(nf(n),k25)} · 100 = <b>${nf(r)} kr</b></p>`};
+}};
+
+G.malestokk={del:1,tittel:'Målestokk',besk:'Finn målestokk eller virkelig lengde.',gen(){
+  const typ=R(0,2);
+  if(typ===0){let mm,cm;do{mm=pick([2,4,5,8,1,2.5]);cm=pick([2,3,4,5,6,8,10]);}while((cm*10/mm)%1);const f=cm*10/mm;const ting=pick(['en skrue','en bolt','en mutter','en sikring']);
+    return {q:`<p>På en tegning er ${ting} ${nf(cm)} cm lang. I virkeligheten er ${ting.replace('en ','den ')} ${nf(mm)} mm lang.</p><p>Bestem målestokken til tegningen. Skriv svaret som for eksempel 10 : 1.</p>`,felt:[{type:'ratio',lbl:'Målestokk',ans:f,vis:`${f} : 1`}],
+      hint:'Gjør om til samme enhet først. Målestokk = lengde på tegningen : lengde i virkeligheten.',
+      forkl:`<ol><li>${nf(cm)} cm = ${nf(cm*10)} mm.</li><li>Tegning : virkelighet = ${nf(cm*10)} : ${nf(mm)} = <b>${f} : 1</b></li></ol><p>Tegningen er ${f} ganger større enn virkeligheten (forstørrelse).</p>`};}
+  if(typ===1){const cm=pick([2,4,5,8]),km=pick([1,2,4,5,10]);const x=km*100000/cm;
+    return {q:`<p>På et kart er avstanden mellom to terminaler ${cm} cm. I virkeligheten er avstanden ${km} km.</p><p>Bestem målestokken til kartet. Skriv svaret som for eksempel 1 : 10000.</p>`,felt:[{type:'ratio',lbl:'Målestokk',ans:1/x,vis:`1 : ${nf(x)}`}],
+      hint:'1 km = 1000 m = 100 000 cm.',
+      forkl:`<ol><li>${km} km = ${nf(km*100000)} cm.</li><li>${cm} : ${nf(km*100000)} = 1 : ${nf(x)}</li></ol><p>Målestokken er <b>1 : ${nf(x)}</b>. 1 cm på kartet er ${nf(x/100)} m i virkeligheten.</p>`};}
+  const x=pick([50,100,200,500,1000]),cm=pick([3,4,6,7.5,12,15]),m=cm*x/100;
+  return {q:`<p>En plantegning av et lager har målestokk 1 : ${nf(x)}. En reol er ${nf(cm)} cm lang på tegningen.</p><p>Hvor lang er reolen i virkeligheten? Svar i meter.</p>`,felt:[{type:'num',lbl:'Lengde',enhet:'m',ans:m}],
+    hint:`1 cm på tegningen er ${nf(x)} cm i virkeligheten.`,
+    forkl:`<ol><li>${nf(cm)} cm · ${nf(x)} = ${nf(cm*x)} cm</li><li>${nf(cm*x)} cm = <b>${nf(m)} m</b></li></ol>`};
+}};
+
+G.areal={del:1,tittel:'Areal i koordinatsystem',besk:'Trekant, parallellogram, trapes og sirkeldel.',gen(){
+  const typ=R(0,3);let svg,ans,forkl,vis,hint,navn;
+  if(typ===0){let b,h,a;do{b=R(3,8);h=R(2,6);a=R(0,b+2);}while((b*h)%2);
+    const P=plot({x0:-1,x1:12,y0:-1,y1:8,sx:1,sy:1,lx:2,ly:2,H:260,label:'Trekant i koordinatsystem'});
+    svg=P.start+`<polygon points="${P.sx(0)},${P.sy(0)} ${P.sx(b)},${P.sy(0)} ${P.sx(a)},${P.sy(h)}" fill="rgba(113,197,220,.35)" stroke="#71c5dc" stroke-width="2"/>`+dot(P,0,0,'(0, 0)','end',16)+dot(P,b,0,`(${b}, 0)`,'start',16)+dot(P,a,h,`(${a}, ${h})`)+P.end;
+    ans=b*h/2;navn='trekanten';hint='Areal av trekant = grunnlinje · høyde : 2. Høyden er avstanden fra toppunktet ned til x-aksen.';
+    forkl=`<p>Grunnlinjen går fra 0 til ${b}: g = ${b}. Høyden er y-verdien til toppunktet: h = ${h}.</p><p>A = ${frac(`${b} · ${h}`,2)} = <b>${nf(ans)}</b></p>`;}
+  else if(typ===1){const x0=R(0,3),b=R(3,7),h=R(2,5);let s=pick([-3,-2,2,3,4]);if(x0+s<0)s=-x0;if(s===0)s=2;
+    const P=plot({x0:-1,x1:14,y0:-1,y1:7,sx:1,sy:1,lx:2,ly:2,H:240,label:'Parallellogram i koordinatsystem'});
+    svg=P.start+`<polygon points="${P.sx(x0)},${P.sy(0)} ${P.sx(x0+b)},${P.sy(0)} ${P.sx(x0+b+s)},${P.sy(h)} ${P.sx(x0+s)},${P.sy(h)}" fill="rgba(113,197,220,.35)" stroke="#71c5dc" stroke-width="2"/>`+dot(P,x0,0,`(${x0}, 0)`,'middle',18)+dot(P,x0+b,0,`(${x0+b}, 0)`,'middle',18)+dot(P,x0+s,h,`(${x0+s}, ${h})`)+dot(P,x0+b+s,h,`(${x0+b+s}, ${h})`)+P.end;
+    ans=b*h;navn='parallellogrammet';hint='Areal av parallellogram = grunnlinje · høyde. Høyden står vinkelrett på grunnlinjen (ikke den skrå siden).';
+    forkl=`<p>Grunnlinje: fra ${x0} til ${x0+b}, altså g = ${b}. Høyde: h = ${h}.</p><p>A = ${b} · ${h} = <b>${ans}</b></p>`;}
+  else if(typ===2){let a,c,h,t;do{a=R(6,11);c=R(2,a-2);h=R(2,5);t=R(0,a-c);}while(((a+c)*h)%2);
+    const P=plot({x0:-1,x1:13,y0:-1,y1:7,sx:1,sy:1,lx:2,ly:2,H:240,label:'Trapes i koordinatsystem'});
+    svg=P.start+`<polygon points="${P.sx(0)},${P.sy(0)} ${P.sx(a)},${P.sy(0)} ${P.sx(t+c)},${P.sy(h)} ${P.sx(t)},${P.sy(h)}" fill="rgba(113,197,220,.35)" stroke="#71c5dc" stroke-width="2"/>`+dot(P,0,0,'(0, 0)','end',16)+dot(P,a,0,`(${a}, 0)`,'start',16)+dot(P,t,h,`(${t}, ${h})`,'end')+dot(P,t+c,h,`(${t+c}, ${h})`,'start')+P.end;
+    ans=(a+c)*h/2;navn='trapeset';hint='Areal av trapes = (a + b) · h : 2, der a og b er de to parallelle sidene.';
+    forkl=`<p>Parallelle sider: a = ${a} (nederst) og b = ${t+c} − ${t} = ${c} (øverst). Høyde: h = ${h}.</p><p>A = ${frac(`(${a} + ${c}) · ${h}`,2)} = <b>${nf(ans)}</b></p>`;}
+  else{const r=pick([2,3,4]),del=pick([[3,4,'tre firedeler av en sirkel'],[1,2,'en halvsirkel'],[1,4,'en firedels sirkel']]);
+    const P=plot({x0:-1,x1:10,y0:-1,y1:9,sx:1,sy:1,lx:2,ly:2,H:388,W:420,label:'Sirkeldel i koordinatsystem'});
+    const cx=5,cy=r,ang=2*Math.PI*del[0]/del[1],sxp=P.sx(cx),syp=P.sy(cy),rp=P.sx(cx+r)-P.sx(cx),rq=P.sy(cy)-P.sy(cy+r);
+    // start på positiv x-retning, gå mot klokka (oppover)
+    const ex=sxp+rp*Math.cos(ang),ey=syp-rq*Math.sin(ang),large=ang>Math.PI?1:0;
+    svg=P.start+`<path d="M${sxp},${syp} L${sxp+rp},${syp} A${rp},${rq} 0 ${large} 0 ${ex},${ey} Z" fill="rgba(113,197,220,.35)" stroke="#71c5dc" stroke-width="2"/>`+dot(P,cx,cy,`(${cx}, ${cy})`,'start',18)+dot(P,cx+r,cy,`(${cx+r}, ${cy})`,'start',-8)+P.end;
+    const k=del[0]*r*r/del[1];ans=k*Math.PI;navn='figuren';vis=`${nf(k)}π ≈ ${nf(ans,2)}`;
+    hint='Figuren er en del av en sirkel. Finn radius og hvor stor del av sirkelen som er farget. Areal av sirkel = π · r².';
+    forkl=`<p>Figuren er ${del[2]} med sentrum i (${cx}, ${cy}) og radius r = ${r}.</p><p>A = ${frac(del[0],del[1])} · π · ${r}<sup>2</sup> = ${frac(del[0]*r*r,del[1])}π = <b>${vis}</b></p><p>Uten kalkulator er det fint å svare ${nf(k)}π.</p>`;}
+  return {q:`<p>Bestem arealet av ${navn} som er tegnet i koordinatsystemet.</p>${svg}`,felt:[{type:'num',lbl:'Areal',ans,tol:typ===3?0.06:1e-6,vis}],hint,forkl};
+}};
+
+G.produkt={del:1,tittel:'Likning med produkt lik null',besk:'Løs likninger som (x − a)(x + b) = 0.',gen(){
+  const a=R(1,7),b=R(1,7),typ=R(0,2);let txt,l1,l2,f;
+  const p=(n)=>n<0?`− ${-n}`:`+ ${n}`;
+  if(typ===0){txt=`(x − ${a})(x + ${b}) = 0`;l1=a;l2=-b;f=[`x − ${a} = 0 gir x = ${a}`,`x + ${b} = 0 gir x = −${b}`];}
+  else if(typ===1){txt=`x(x − ${a}) = 0`;l1=0;l2=a;f=['x = 0',`x − ${a} = 0 gir x = ${a}`];}
+  else{const k=pick([2,3]);txt=`(${k}x − ${k*a})(x + ${b}) = 0`;l1=a;l2=-b;f=[`${k}x − ${k*a} = 0 gir ${k}x = ${k*a}, altså x = ${a}`,`x + ${b} = 0 gir x = −${b}`];}
+  return {q:`<p>Løs likningen</p><p style="font-size:1.3rem;text-align:center">${txt}</p><p>Skriv én løsning i hvert felt.</p>`,
+    felt:[{type:'num',lbl:'x =',ans:l1,par:'A'},{type:'num',lbl:'x =',ans:l2,par:'A'}],
+    hint:'Et produkt er null bare når minst én av faktorene er null. Sett hver parentes lik 0.',
+    forkl:`<p>Et produkt er 0 når en av faktorene er 0:</p><ul><li>${f[0]}</li><li>${f[1]}</li></ul><p>Løsning: <b>x = ${nf(l1)} eller x = ${nf(l2)}</b></p>`};
+}};
+
+function linjeTekst(m,k){ // likning på formen ax + by = c med heltall
+  let a=-m,b=1,c=k; if(m%1){a*=2;b=2;c*=2;}
+  if(a<0&&b>0&&Math.random()<.5){} // behold
+  const ax=a===0?'':(a===1?'x':a===-1?'−x':(a<0?'−':'')+Math.abs(a)+'x');
+  const by=(b===1?'y':b+'y');
+  return a===0?`${by} = ${nf(c)}`:`${ax} ${'+'} ${by} = ${nf(c)}`;
+}
+function kontroll(m,k,x,y){let a=-m,b=1,c=k;if(m%1){a*=2;b=2;c*=2;}const p=v=>v<0?'('+nf(v)+')':nf(v);return `${nf(a)}·${p(x)} + ${nf(b)}·${p(y)} = ${nf(a*x+b*y)}`+(Math.abs(a*x+b*y-c)<1e-9?'':' (!)');}
+function ylinje(m,k){const mm=m===1?'':m===-1?'−':nf(m);return `y = ${mm}x ${k<0?'− '+nf(-k):'+ '+nf(k)}`.replace(' + 0','');}
+
+G.sett={del:1,tittel:'Likningssett ved regning',besk:'Finn x og y som passer i begge likningene.',gen(){
+  const x=R(-3,5),y=R(-4,6),typ=R(0,1);
+  if(typ===0){const a=R(1,5),b=R(1,5),c1=a*x+y,c2=b*x-y;
+    return {q:`<p>Løs likningssettet ved regning.</p><p style="font-size:1.2rem;line-height:1.8">${a===1?'':a}x + y = ${nf(c1)}<br>${b===1?'':b}x − y = ${nf(c2)}</p>`,
+      felt:[{type:'num',lbl:'x =',ans:x},{type:'num',lbl:'y =',ans:y}],
+      hint:'Legg sammen de to likningene. Da forsvinner y.',
+      forkl:`<ol><li>Legg sammen likningene: ${a+b===1?'':a+b}x = ${nf(c1)} + ${c2<0?'('+nf(c2)+')':nf(c2)} = ${nf(c1+c2)}</li><li>x = ${frac(nf(c1+c2),a+b)} = <b>${x}</b></li><li>Sett inn i første likning: ${a}·${x<0?'('+x+')':x} + y = ${nf(c1)} gir y = ${nf(c1)} − ${a*x<0?'('+nf(a*x)+')':nf(a*x)} = <b>${y}</b></li><li>Kontroll i andre likning: ${b}·${x<0?'('+x+')':x} − ${y<0?'('+y+')':y} = ${nf(c2)} ✓</li></ol>`};}
+  const mm=shuffle([-3,-2,-1,1,2,3]),m1=mm[0],m2=mm[1];const k1=y-m1*x,k2=y-m2*x;
+  return {q:`<p>Løs likningssettet ved regning.</p><p style="font-size:1.2rem;line-height:1.8">${ylinje(m1,k1)}<br>${ylinje(m2,k2)}</p>`,
+    felt:[{type:'num',lbl:'x =',ans:x},{type:'num',lbl:'y =',ans:y}],
+    hint:'Begge likningene sier hva y er. Sett høyresidene lik hverandre (innsettingsmetoden).',
+    forkl:`<ol><li>Sett høyresidene lik hverandre: ${ylinje(m1,k1).slice(4)} = ${ylinje(m2,k2).slice(4)}</li><li>Samle x på venstre side og tall på høyre: ${nf(m1-m2)}x = ${nf(k2-k1)}</li><li>x = <b>${x}</b></li><li>Sett inn: y = ${nf(m1)}·${x<0?'('+x+')':x} ${k1<0?'− '+nf(-k1):'+ '+nf(k1)} = <b>${y}</b></li></ol>`};
+}};
+
+G.grafisk={del:1,tittel:'Likningssett grafisk',besk:'Les av skjæringspunktet mellom to linjer.',gen(){
+  const x=R(1,5),y=R(1,6),ms=shuffle([-2,-1,-0.5,0.5,1,2,3,-3]);let m1=ms[0],m2=ms[1];
+  const k1=y-m1*x,k2=y-m2*x;
+  const P=plot({x0:-2,x1:9,y0:-3,y1:10,sx:1,sy:1,lx:1,ly:1,H:360,W:520,label:'To rette linjer i koordinatsystem'});
+  const ln=(m,k,col)=>{const xa=-2,xb=9;return `<line x1="${P.sx(xa)}" y1="${P.sy(m*xa+k)}" x2="${P.sx(xb)}" y2="${P.sy(m*xb+k)}" stroke="${col}" stroke-width="2.5"/>`;};
+  const svg=P.start.replace('<svg ','<svg ')+`<defs><clipPath id="kl"><rect x="${P.sx(-2)}" y="${P.sy(10)}" width="${P.sx(9)-P.sx(-2)}" height="${P.sy(-3)-P.sy(10)}"/></clipPath></defs><g clip-path="url(#kl)">${ln(m1,k1,'#f2b84b')}${ln(m2,k2,'#71c5dc')}</g>`+P.end;
+  return {q:`<p>Linjene til likningene nedenfor er tegnet i koordinatsystemet. Den gule linja er likning I, og den blå er likning II.</p><p style="font-size:1.15rem;line-height:1.8">I: ${linjeTekst(m1,k1)}<br>II: ${linjeTekst(m2,k2)}</p>${svg}<p>Løs likningssettet grafisk. Les av skjæringspunktet.</p>`,
+    felt:[{type:'num',lbl:'x =',ans:x},{type:'num',lbl:'y =',ans:y}],
+    hint:'Finn punktet der linjene krysser hverandre. x-verdien leser du av vannrett, y-verdien loddrett.',
+    forkl:`<p>Linjene krysser hverandre i punktet <b>(${x}, ${y})</b>. Løsningen er <b>x = ${x} og y = ${y}</b>.</p><p>Kontroll: sett inn x = ${x} og y = ${y} i begge likningene. I: ${kontroll(m1,k1,x,y)} ✓ &nbsp; II: ${kontroll(m2,k2,x,y)} ✓</p><p>På eksamen tegner du linjene ved å finne to punkter på hver linje, for eksempel der x = 0 og der y = 0.</p>`};
+}};
+
+G.python={del:1,tittel:'Python: hva gjør programmet?',besk:'Les et program og forklar hva det regner ut.',gen(){
+  const n=pick([5,6,7]);let L=[];while(L.length<n)L.push(pick([2,3,4,5,6,8,10,12,14,15,16,20,24,30]));
+  if(n%2===0&&Math.random()<.5)L.pop();
+  const v=R(0,5);let kode,ut,bet;const Ls=`[${L.join(', ')}]`;
+  const MEN=['gjennomsnittet av tallene i listen','medianen til tallene i listen','summen av tallene i listen','variasjonsbredden til tallene i listen','hvor mange tall i listen som er større enn en grense','prisen etter flere år med prosentvis vekst'];
+  if(v===0){kode=[`L = ${Ls}`,'','a = len(L)','s = sum(L)','','g = s/a','','print(g)'];ut=snitt(L);bet=0;}
+  else if(v===1){kode=[`L = ${Ls}`,'','v = max(L) - min(L)','','print(v)'];ut=Math.max(...L)-Math.min(...L);bet=3;}
+  else if(v===2){if(L.length%2===0)L.pop();kode=[`L = [${L.join(', ')}]`,'','L.sort()','m = L[len(L)//2]','','print(m)'];ut=median(L);bet=1;}
+  else if(v===3){kode=[`L = ${Ls}`,'','s = 0','for t in L:','    s = s + t','','print(s)'];ut=L.reduce((a,b)=>a+b,0);bet=2;}
+  else if(v===4){const g=pick([5,8,10,12]);kode=[`L = ${Ls}`,'','a = 0','for t in L:',`    if t > ${g}:`,'        a = a + 1','','print(a)'];ut=L.filter(t=>t>g).length;bet=4;}
+  else{const p0=pick([100,200,500,1000]),r=pick([10,20,50]),ar=pick([2,3]);kode=[`p = ${p0}`,'',`for i in range(${ar}):`,`    p = p * ${(1+r/100).toFixed(1).replace(/\.0$/,'')}`,'','print(p)'];ut=p0*(1+r/100)**ar;bet=5;}
+  const andre=shuffle([0,1,2,3,4,5].filter(i=>i!==bet)).slice(0,3),valgIdx=shuffle([bet,...andre]);
+  const pre=`<pre class="code">${kode.map((l,i)=>`<span class="ln">${i+1}</span>${l.replace(/</g,'&lt;')}`).join('\n')}</pre>`;
+  const fork=[`Programmet regner ut summen ${L.reduce((a,b)=>a+b,0)} og antallet ${L.length}, og deler summen på antallet. Det er <b>gjennomsnittet</b>: ${nf(ut)}.`,
+    `Programmet regner ut størst minus minst: ${Math.max(...L)} − ${Math.min(...L)} = ${ut}. Det er <b>variasjonsbredden</b>.`,
+    `<code>L.sort()</code> sorterer listen: ${L.slice().sort((a,b)=>a-b).join(', ')}. <code>L[len(L)//2]</code> er tallet i midten (Python teller fra 0). Det er <b>medianen</b>: ${ut}.`,
+    `Løkka legger til ett og ett tall i s. Det er <b>summen</b>: ${ut}.`,
+    `Løkka teller (a = a + 1) hver gang et tall er større enn grensen. Programmet skriver ut <b>hvor mange</b> tall som er større: ${ut}.`,
+    `Hver runde i løkka ganges p med vekstfaktoren. Programmet regner ut <b>prisen etter flere år med prosentvis vekst</b>: ${nf(ut,2)}.`][v];
+  return {q:`<p>Kari har laget programmet nedenfor.</p>${pre}<p>a) Hva skrives ut når programmet kjøres?<br>b) Hva forteller verdien som skrives ut?</p>`,
+    felt:[{type:'num',lbl:'a) Verdien som skrives ut',ans:ut,tol:0.011,vis:nf(ut,2)},{type:'valg',lbl:'b) Verdien er …',valg:valgIdx.map(i=>MEN[i]),ans:valgIdx.indexOf(bet)}],
+    hint:'Gå gjennom programmet linje for linje. len(L) er antall tall, sum(L) er summen, max og min er største og minste tall.',
+    forkl:`<p>${fork}</p>`};
+}};
+
+G.kumulativ={del:1,tittel:'Kumulativ frekvens og median',besk:'Tolk et kumulativt diagram og finn medianen.',gen(){
+  const gr=[[0,10],[10,20],[20,30],[30,50],[50,60],[60,80]];let f;
+  do{f=gr.map(()=>10*R(1,7));}while(f.reduce((a,b)=>a+b,0)!==200);
+  const cum=[0];f.forEach(v=>cum.push(cum[cum.length-1]+v));const pct=cum.map(c=>c/2),xs=[0,10,20,30,50,60,80];
+  const P=plot({x0:0,x1:90,y0:0,y1:100,sx:5,sy:10,lx:10,ly:10,H:330,W:600,xl:'Alder (år)',yl:'Kumulativ frekvens (%)',label:'Kumulativt frekvensdiagram'});
+  const ai=R(2,5),A=[xs[ai],pct[ai]];
+  let svg=P.start+`<polyline points="${xs.map((x,i)=>P.sx(x)+','+P.sy(pct[i])).join(' ')}" fill="none" stroke="#71c5dc" stroke-width="2.5"/>`+xs.map((x,i)=>dot(P,x,pct[i],i===ai?`A(${A[0]}, ${nf(A[1])})`:'','end',-10)).join('')+P.end;
+  const tab=`<table><tr><th>Alder (år)</th><th>Frekvens</th></tr>${gr.map((g,i)=>`<tr><td>[${g[0]}, ${g[1]}⟩</td><td>${f[i]}</td></tr>`).join('')}<tr><th>Sum</th><th>200</th></tr></table>`;
+  const intro=`<p>Tabellen viser aldersfordelingen for de 200 personene som bor i en boligblokk. Aurora har laget diagrammet nedenfor.</p>${tab}${svg}`;
+  if(Math.random()<.5){const v=shuffle([{t:`${nf(A[1])} % av beboerne er yngre enn ${A[0]} år.`,r:1},{t:`${nf(A[1])} av beboerne er yngre enn ${A[0]} år.`,r:0},{t:`${nf(A[1])} % av beboerne er ${A[0]} år eller eldre.`,r:0},{t:`${nf(A[1])} % av beboerne er akkurat ${A[0]} år.`,r:0}]);
+    return {q:intro+`<p>a) Hva forteller koordinatene til punkt A om aldersfordelingen?<br>b) Hvor mange personer er yngre enn ${A[0]} år?</p>`,
+      felt:[{type:'valg',lbl:'a) Punkt A betyr at …',valg:v.map(x=>x.t),ans:v.findIndex(x=>x.r)},{type:'num',lbl:`b) Antall yngre enn ${A[0]} år`,ans:cum[ai]}],
+      hint:'Kumulativ frekvens er summen av alle frekvensene til og med en klasse. Klassen [20, 30⟩ betyr fra og med 20 til (men ikke med) 30.',
+      forkl:`<p>Kumulativ frekvens ved ${A[0]} år: ${f.slice(0,ai).join(' + ')} = ${cum[ai]} personer.</p><p>${cum[ai]} av 200 = ${nf(A[1])} %. Altså: <b>${nf(A[1])} % av beboerne er yngre enn ${A[0]} år</b>, og det er <b>${cum[ai]} personer</b>.</p>`};}
+  let j=1;while(pct[j]<50)j++;const med=xs[j-1]+(50-pct[j-1])/(pct[j]-pct[j-1])*(xs[j]-xs[j-1]);
+  const v=shuffle([{t:'At alderen er jevnt fordelt innenfor hver aldersgruppe.',r:1},{t:'At alle i en aldersgruppe er like gamle.',r:0},{t:'At det bor like mange i hver aldersgruppe.',r:0},{t:'At ingen er eldre enn 80 år.',r:0}]);
+  return {q:intro+`<p>Aurora kan bruke diagrammet til å finne en verdi hun kan anta er medianalderen.</p><p>a) Hvilken verdi er dette?<br>b) Hvilken antakelse må hun gjøre?</p>`,
+    felt:[{type:'num',lbl:'a) Medianalder (cirka)',enhet:'år',ans:med,tol:0.6,vis:`ca. ${nf(med,1)} år`},{type:'valg',lbl:'b) Antakelse',valg:v.map(x=>x.t),ans:v.findIndex(x=>x.r)}],
+    hint:'Medianen er der den kumulative frekvensen er 50 %. Gå vannrett fra 50 på y-aksen til grafen, og ned til x-aksen.',
+    forkl:`<ol><li>50 % nås i klassen [${xs[j-1]}, ${xs[j]}⟩, der grafen går fra ${nf(pct[j-1])} % til ${nf(pct[j])} %.</li><li>Vi mangler ${nf(50-pct[j-1])} av ${nf(pct[j]-pct[j-1])} prosentpoeng i klassen: ${frac(nf(50-pct[j-1]),nf(pct[j]-pct[j-1]))} av klassebredden ${xs[j]-xs[j-1]} år = ${nf((50-pct[j-1])/(pct[j]-pct[j-1])*(xs[j]-xs[j-1]),2)} år.</li><li>Median ≈ ${xs[j-1]} + ${nf(med-xs[j-1],2)} = <b>${nf(med,1)} år</b></li></ol><p>Antakelse: <b>alderen er jevnt fordelt innenfor hver aldersgruppe</b>. Det er derfor vi kan bruke rette linjer mellom punktene.</p>`};
+}};
+
+/* ---------- Del 2 ---------- */
+G.eksp={del:2,tittel:'Eksponentiell modell',besk:'Halvering eller dobling – finn modellen og tolk den.',gen(){
+  const halv=Math.random()<.65,n=pick(halv?[4,5,6,8,10]:[3,4,5,6]),U0=pick(halv?[16000,12000,24000,600000,8000]:[2000,5000,12000]);
+  const fx=halv?Math.pow(.5,1/n):Math.pow(2,1/n),fm=round(fx,2),k=pick([4,5,6]);
+  const kont=halv?(U0>=600000?{start:`En ny truck koster ${nf(U0)} kroner. Verdien halveres hvert ${n}. år.`,str:'verdien',enh:'kr',ord:'reduseres'}:{start:`En bedrift har fått krav om å redusere utslippet av et miljøskadelig stoff. I dag er utslippet ${nf(U0)} tonn per år. Kravet er at utslippet skal halveres hvert ${n}. år.`,str:'utslippet',enh:'tonn',ord:'reduseres'}):{start:`En nettbutikk sender ${nf(U0)} pakker i måneden. Antallet ser ut til å dobles hvert ${n}. år.`,str:'antall pakker',enh:'pakker',ord:'øker'};
+  const pr=halv?(1-fm)*100:(fm-1)*100,snittEnd=Math.abs(U0*fm**k-U0)/k;
+  return {q:`<p>${kont.start}</p><p>En modell for dette er</p><p style="font-size:1.2rem;text-align:center">f(x) = ${nf(U0)} · ${nf(fm)}<sup>x</sup></p><p>der x er antall år fra i dag.</p><p>a) Vis at vekstfaktoren er ${nf(fm)}: regn ut ${halv?'0,5':'2'}<sup>1/${n}</sup> med fire desimaler.<br>b) Hvor mange prosent ${kont.ord} ${kont.str} med per år, ifølge modellen?<br>c) Hvor mye ${kont.ord} ${kont.str} i gjennomsnitt med per år de ${k} første årene, ifølge modellen?</p>`,
+    felt:[{type:'num',lbl:'a) Vekstfaktor (4 desimaler)',ans:fx,tol:0.0006,vis:nf(fx,4)},{type:'num',lbl:`b) Prosent per år`,enhet:'%',ans:pr,tol:0.05,vis:nf(pr,2)+' %',godta:x=>Math.abs(Math.abs(x)-pr)<=0.05},{type:'num',lbl:`c) Gjennomsnittlig endring per år`,enhet:kont.enh,ans:snittEnd,tol:Math.max(1,snittEnd*0.01),vis:nf(snittEnd,0)+' '+kont.enh,godta:x=>Math.abs(Math.abs(x)-snittEnd)<=Math.max(1,snittEnd*0.01)}],
+    hint:`Etter ${n} år skal ${kont.str} være ${halv?'halvparten':'dobbelt så stort'}: a<sup>${n}</sup> = ${halv?'0,5':'2'}. Gjennomsnittlig endring = (f(${k}) − f(0)) : ${k}.`,
+    forkl:`<ol><li><b>a)</b> a<sup>${n}</sup> = ${halv?'0,5':'2'} gir a = ${halv?'0,5':'2'}<sup>1/${n}</sup> = ${nf(fx,4)} ≈ ${nf(fm)}. I GeoGebra/CAS: <code>Løs(a^${n} = ${halv?'0.5':'2'}, a)</code>.</li><li><b>b)</b> Vekstfaktor ${nf(fm)} = 1 ${halv?'−':'+'} ${nf(Math.abs(fm-1))}. ${kont.str[0].toUpperCase()+kont.str.slice(1)} ${kont.ord} med <b>${nf(pr,2)} %</b> per år.</li><li><b>c)</b> f(0) = ${nf(U0)} og f(${k}) = ${nf(U0)} · ${nf(fm)}<sup>${k}</sup> ≈ ${nf(U0*fm**k,0)}.<br>Gjennomsnittlig endring = ${frac(`${nf(U0*fm**k,0)} − ${nf(U0)}`,k)} ≈ ${nf((U0*fm**k-U0)/k,0)} ${kont.enh} per år. ${kont.str[0].toUpperCase()+kont.str.slice(1)} ${kont.ord} altså med <b>${nf(snittEnd,0)} ${kont.enh}</b> per år.</li></ol>`};
+}};
+
+G.stat2={del:2,tittel:'Statistikk med digitale verktøy',besk:'Gjennomsnitt, median, standardavvik og kumulativ frekvens.',gen(){
+  const a=[];for(let i=0;i<15;i++)a.push(Math.random()<.75?R(0,4):R(5,16));
+  const k=pick([2,3,4,5]),cum=a.filter(v=>v<=k).length,m=snitt(a),md=median(a),sp=sdPop(a),su=sdUtv(a);
+  return {q:`<p>Nedenfor ser du hvor mange fraværsdager hver av de 15 ansatte på et lager hadde i fjor.</p><div class="ov-list">${a.join('  ')}</div><p>a) Bestem gjennomsnittet, medianen og standardavviket for antall fraværsdager.<br>b) Bestem den kumulative frekvensen for ${k} fraværsdager.</p>`,
+    felt:[{type:'num',lbl:'a) Gjennomsnitt (2 desimaler)',ans:m,tol:0.011,vis:nf(m,2)},{type:'num',lbl:'a) Median',ans:md},{type:'num',lbl:'a) Standardavvik (2 desimaler)',ans:sp,tol:0.011,vis:`${nf(sp,2)} (eller ${nf(su,2)} som utvalg)`,godta:x=>Math.abs(x-sp)<=0.011||Math.abs(x-su)<=0.011},{type:'num',lbl:`b) Kumulativ frekvens for ${k} dager`,ans:cum}],
+    hint:'Skriv tallene i regneark eller i GeoGebra. Kumulativ frekvens for '+k+' er hvor mange som har '+k+' dager eller færre.',
+    forkl:`<p>Sortert: ${a.slice().sort((x,y)=>x-y).join(', ')}</p><ul><li>Gjennomsnitt: ${a.reduce((x,y)=>x+y,0)} : 15 = <b>${nf(m,2)}</b> dager</li><li>Median: tall nr. 8 = <b>${md}</b> dager</li><li>Standardavvik: <b>${nf(sp,2)}</b> (eller ${nf(su,2)} hvis du regner det som utvalg – begge godtas)</li><li>Kumulativ frekvens for ${k}: <b>${cum}</b> ansatte hadde ${k} fraværsdager eller færre.</li></ul><p><b>Regneark:</b> =GJENNOMSNITT(A1:A15), =MEDIAN(A1:A15), =STDAV.P(A1:A15), =ANTALL.HVIS(A1:A15;"<=${k}")<br><b>GeoGebra:</b> lag en liste og bruk Gjennomsnitt, Median og Standardavvik, eller verktøyet «Analyse av én variabel».</p>`};
+}};
+
+const TOLK=[
+ {q:'Bedrift A og B har like mange ansatte og samme gjennomsnitt for antall fraværsdager. Medianen er høyere i B, og standardavviket er lavere i B. Hva forteller dette?',v:['I B er fraværet jevnere fordelt. I A trekker noen få ansatte med mye fravær opp gjennomsnittet.','B har mer fravær totalt enn A.','B har flere ansatte uten fravær enn A.','Lavere standardavvik betyr at B har mindre fravær totalt.'],a:0,f:'Samme gjennomsnitt og like mange ansatte gir like mange fraværsdager totalt. Høyere median i B betyr at «den typiske» ansatte i B har mer fravær. Lavere standardavvik betyr mindre spredning. Da må A ha noen få med mye fravær som drar gjennomsnittet opp.'},
+ {q:'Kari påstår at den kumulative frekvensen for 5 fraværsdager <i>må</i> være høyere i bedrift B enn i A, fordi B har lavere standardavvik. Er påstanden riktig?',v:['Nei. Gjennomsnitt, median og standardavvik sier ikke nøyaktig hvor mange som har 5 dager eller færre.','Ja. Lavere standardavvik betyr alltid at flere har lite fravær.','Ja. Høyere median betyr alltid høyere kumulativ frekvens.','Nei. Kumulativ frekvens kan bare regnes ut for gjennomsnittet.'],a:0,f:'Du kan lage to datasett som passer med opplysningene der den kumulative frekvensen for 5 blir både høyere og lavere. Sentralmål og spredningsmål sier noe om helheten, ikke om hvor mange som ligger under en bestemt verdi. Lag gjerne et moteksempel i regneark.'},
+ {q:'Lønningene i en liten bedrift er: 31 000, 32 000, 33 000, 34 000 og 150 000 kroner i måneden. Hvilket sentralmål gir best bilde av en typisk lønn?',v:['Medianen','Gjennomsnittet','Variasjonsbredden','Standardavviket'],a:0,f:'Én svært høy lønn (en ekstremverdi) drar gjennomsnittet opp til 56 000 kr. Medianen, 33 000 kr, påvirkes ikke av ekstremverdien og gir et bedre bilde av en typisk lønn.'},
+ {q:'I et datasett er gjennomsnittet mye høyere enn medianen. Hva kan du si om dataene?',v:['Noen få verdier er mye høyere enn de andre.','De fleste verdiene er høyere enn gjennomsnittet.','Standardavviket er 0.','Det finnes ingen ekstremverdier.'],a:0,f:'Store enkeltverdier drar gjennomsnittet opp, mens medianen bare bryr seg om midten. Gjennomsnitt > median tyder på noen få høye verdier.'},
+ {q:'Standardavviket i et datasett er 0. Hva betyr det?',v:['Alle verdiene er like.','Gjennomsnittet er 0.','Medianen er 0.','Det er ingen data.'],a:0,f:'Standardavviket måler hvor langt verdiene i snitt ligger fra gjennomsnittet. Er det 0, ligger alle verdiene akkurat på gjennomsnittet, altså er alle like.'},
+ {q:'Den kumulative frekvensen for 3 fraværsdager er 11 på et lager med 15 ansatte. Hva betyr det?',v:['11 ansatte hadde 3 fraværsdager eller færre.','11 ansatte hadde nøyaktig 3 fraværsdager.','11 ansatte hadde mer enn 3 fraværsdager.','3 ansatte hadde 11 fraværsdager.'],a:0,f:'Kumulativ frekvens summerer opp: alle som har 0, 1, 2 eller 3 dager. Altså 11 ansatte med 3 dager eller færre. Da hadde 4 ansatte mer enn 3 dager.'},
+ {q:'Andelen som leser papiravis gikk fra 8 % til 4 %. Hvilken påstand er riktig?',v:['Andelen gikk ned med 4 prosentpoeng, som er en nedgang på 50 %.','Andelen gikk ned med 4 %.','Andelen gikk ned med 50 prosentpoeng.','Andelen gikk ned med 4 prosentpoeng, som er en nedgang på 4 %.'],a:0,f:'Prosentpoeng er differansen: 8 − 4 = 4 prosentpoeng. Prosentvis endring regnes i forhold til startverdien: 4 : 8 = 0,5 = 50 % nedgang.'},
+ {q:'Du skal vise hvordan svarene fordeler seg på fem kategorier som til sammen utgjør 100 %. Hvilket diagram passer best?',v:['Sektordiagram (kakediagram)','Linjediagram','Spredningsdiagram','Kumulativt frekvensdiagram'],a:0,f:'Et sektordiagram viser deler av en helhet. Linjediagram passer for utvikling over tid, spredningsdiagram for sammenheng mellom to variabler.'},
+ {q:'Du vil sammenligne andelen for flere kilder i 2019 og 2025 i én figur. Hvilket diagram passer best?',v:['Gruppert stolpediagram med to stolper per kilde','Ett sektordiagram','Histogram','Kumulativt frekvensdiagram'],a:0,f:'Et gruppert stolpediagram (to stolper per kategori) gjør det lett å sammenligne to år for hver kilde. To sektordiagram ved siden av hverandre er også mulig, men forskjeller er vanskeligere å se.'}
+];
+G.tolk={del:2,tittel:'Tolke statistikk og diagrammer',besk:'Sammenlign datasett og vurder påstander.',gen(){
+  const t=pick(TOLK),idx=shuffle([0,1,2,3]);
+  return {q:`<p>${t.q}</p>`,felt:[{type:'valg',lbl:'Velg svar',valg:idx.map(i=>t.v[i]),ans:idx.indexOf(t.a)}],hint:'Tenk på hva hvert mål forteller: gjennomsnitt (helheten), median (midten), standardavvik (spredning).',forkl:`<p>${t.f}</p>`};
+}};
+
+G.prosentpoeng={del:2,tittel:'Prosent og prosentpoeng',besk:'Regn ut endringer i en undersøkelse.',gen(){
+  const kil=pick(['smarttelefon','radio','papiravis','TV','PC']),a=R(5,40);let b=R(3,55);while(b===a)b=R(3,55);
+  const N=pick([800,1000,1200,1500,2000]),pp=b-a,pr=(b-a)/a*100;
+  return {q:`<p>I en tenkt undersøkelse ble folk spurt om hvor de får med seg dagens første nyheter. I 2019 svarte ${a} % «${kil}». I 2025 svarte ${b} % det samme. I 2025 var det ${nf(N)} personer som svarte.</p><p>a) Hvor mange prosentpoeng har andelen endret seg med?<br>b) Hvor mange prosent har andelen endret seg med?<br>c) Hvor mange personer svarte «${kil}» i 2025?</p><p>Skriv minus foran ved nedgang.</p>`,
+    felt:[{type:'num',lbl:'a) Endring i prosentpoeng',ans:pp,vis:sgn(pp)+' prosentpoeng'},{type:'num',lbl:'b) Prosentvis endring (1 desimal)',enhet:'%',ans:pr,tol:0.06,vis:sgn(round(pr,1))+' %'},{type:'num',lbl:'c) Antall personer',ans:N*b/100,tol:0.5}],
+    hint:'Prosentpoeng er differansen mellom to prosenttall. Prosentvis endring regnes i forhold til startverdien.',
+    forkl:`<ol><li><b>Prosentpoeng:</b> ${b} − ${a} = <b>${sgn(pp)} prosentpoeng</b></li><li><b>Prosent:</b> ${frac(`${b} − ${a}`,a)} · 100 = <b>${sgn(round(pr,1))} %</b></li><li><b>Antall:</b> ${nf(b/100)} · ${nf(N)} = <b>${nf(N*b/100)}</b> personer</li></ol><p>I en presentasjon kan du vise endringene i et gruppert stolpediagram (2019 og 2025 ved siden av hverandre).</p>`};
+}};
+
+G.lan={del:2,tittel:'Nedbetalingsplan for lån',besk:'Renter, avdrag og restgjeld for et annuitetslån.',gen(){
+  const L=pick([50000,75000,100000,150000,40000,60000]),r=pick([0.5,0.75,0.975,1.2,0.85,1.1]),n=pick([24,30,36,48]);
+  const i=r/100,T=Math.ceil(L*i/(1-(1+i)**-n)/10)*10;
+  const plan=[];let g=L,m=0;while(g>0.005&&m<200){m++;const ren=g*i;let avd=T-ren,bet=T;if(avd>g){avd=g;bet=g+ren;}plan.push([m,g,ren,avd,bet,g-avd]);g-=avd;}
+  const ren1=L*i,avd1=T-ren1,rest1=L-avd1,ren2=rest1*i;
+  const tab=`<div class="plan"><table><tr><th>Mnd</th><th>Gjeld før</th><th>Renter</th><th>Avdrag</th><th>Terminbeløp</th><th>Restgjeld</th></tr>${plan.map(p=>`<tr><td>${p[0]}</td><td>${nf(p[1],2)}</td><td>${nf(p[2],2)}</td><td>${nf(p[3],2)}</td><td>${nf(p[4],2)}</td><td>${nf(Math.max(0,p[5]),2)}</td></tr>`).join('')}</table></div>`;
+  return {q:`<p>Jens tar opp et forbrukslån på ${nf(L)} kroner. Han betaler tilbake med månedlige terminer.</p><p>Rentesats: ${nf(r,3)} % per måned<br>Terminbeløp: ${nf(T)} kroner per måned</p><p>Lag en nedbetalingsplan i regneark som viser renter og avdrag hver måned. Bruk planen til å svare:</p>`,
+    felt:[{type:'num',lbl:'Renter måned 1',enhet:'kr',ans:ren1,tol:0.6,vis:kr(ren1)},{type:'num',lbl:'Avdrag måned 1',enhet:'kr',ans:avd1,tol:0.6,vis:kr(avd1)},{type:'num',lbl:'Restgjeld etter måned 1',enhet:'kr',ans:rest1,tol:1,vis:kr(rest1)},{type:'num',lbl:'Renter måned 2',enhet:'kr',ans:ren2,tol:0.6,vis:kr(ren2)},{type:'num',lbl:'Hvor mange terminer tar det å betale ned lånet?',ans:plan.length}],
+    hint:'Renter = gjeld · rentesats. Avdrag = terminbeløp − renter. Ny gjeld = gammel gjeld − avdrag.',
+    forkl:`<ol><li>Renter måned 1: ${nf(L)} · ${nf(i,5)} = <b>${kr(ren1)}</b></li><li>Avdrag måned 1: ${nf(T)} − ${nf(ren1,2)} = <b>${kr(avd1)}</b></li><li>Restgjeld: ${nf(L)} − ${nf(avd1,2)} = <b>${kr(rest1)}</b></li><li>Renter måned 2: ${nf(rest1,2)} · ${nf(i,5)} = <b>${kr(ren2)}</b></li><li>Lånet er nedbetalt etter <b>${plan.length} terminer</b>. Siste termin er mindre: ${kr(plan[plan.length-1][4])}.</li></ol><p><b>Regneark:</b> Kolonne A måned, B gjeld, C renter <code>=B2*${nf(i,5).replace(',','.')}</code>, D avdrag <code>=${T}-C2</code>, E restgjeld <code>=B2-D2</code>. Neste rad: B3 <code>=E2</code>. Kopier nedover.</p><p>Hele planen:</p>${tab}`};
+}};
+
+/* ---------- visning ---------- */
+const del1=['prosent','sentral','relfrek','vekst','nedopp','uttrykk','indeks','kpi','malestokk','areal','produkt','sett','grafisk','python','kumulativ'];
+const del2=['eksp','stat2','tolk','prosentpoeng','lan'];
+const $=s=>document.querySelector(s);
+function tegnMeny(){
+  const st=lagre.get();
+  const kort=(id,i,d)=>{const s=st[id];return `<button class="m-card" type="button" data-id="${id}"><span class="nr">Del ${d} · tema ${i+1}</span><b>${G[id].tittel}</b><span class="d">${G[id].besk}</span><span class="st">${s?`${s.r} av ${s.t} riktige`:''}</span></button>`;};
+  $('#grid1').innerHTML=del1.map((id,i)=>kort(id,i,1)).join('');
+  $('#grid2').innerHTML=del2.map((id,i)=>kort(id,i,2)).join('');
+}
+let modus=null; // {type:'tema',id} | {type:'mix',liste,pos,riktige}
+let nå=null;
+function vis(sek){$('#meny').style.display=sek==='meny'?'':'none';$('#ov').style.display=sek==='ov'?'block':'none';window.scrollTo(0,0);}
+function start(m){modus=m;vis('ov');nyOppgave();}
+function nyOppgave(){
+  const id=modus.type==='tema'?modus.id:modus.liste[modus.pos];
+  const g=G[id],o=g.gen();nå={id,o,svart:false};
+  $('#prog').textContent=modus.type==='mix'?`Oppgave ${modus.pos+1} av ${modus.liste.length}`:'';
+  let h=`<span class="ov-tag d${g.del}">Del ${g.del} · ${g.del===1?'uten hjelpemidler':'med hjelpemidler'}</span><h2>${g.tittel}</h2><div class="ov-q">${o.q}</div><form class="fields" id="skjema" novalidate>`;
+  o.felt.forEach((f,i)=>{
+    if(f.type==='valg') h+=`<fieldset class="fld" style="border:0;padding:0;margin:0" id="f${i}"><legend style="font-weight:700;margin-bottom:6px">${f.lbl}</legend><div class="opts">${f.valg.map((v,j)=>`<label class="opt" id="o${i}_${j}"><input type="radio" name="v${i}" value="${j}"><span>${v}</span></label>`).join('')}</div></fieldset>`;
+    else h+=`<div class="fld" id="f${i}"><label for="i${i}">${f.lbl}</label><div class="row"><input type="text" id="i${i}" inputmode="${f.type==='ratio'?'text':'decimal'}" autocomplete="off">${f.enhet?`<span class="unit">${f.enhet}</span>`:''}<span class="mark" id="m${i}"></span></div></div>`;
+  });
+  h+=`</form><div class="ov-actions"><button class="m-btn" type="button" id="sjekk">Sjekk svaret</button><button class="m-btn sek" type="button" id="hintKnapp">Vis hint</button><button class="m-btn sek" type="button" id="neste" style="display:none">${modus.type==='mix'?(modus.pos+1<modus.liste.length?'Neste oppgave →':'Se resultat'):'Ny oppgave →'}</button></div><div class="hint" id="hint">${o.hint||''}</div><div class="fb" id="fb" tabindex="-1"></div>`;
+  $('#kort').innerHTML=h;
+  $('#sjekk').onclick=sjekk;$('#neste').onclick=neste;
+  $('#hintKnapp').onclick=()=>{$('#hint').style.display='block';};
+  $('#skjema').onsubmit=e=>{e.preventDefault();sjekk();};
+  $('#kort').querySelectorAll('input[type=text]').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!nå.svart)sjekk();else neste();}}));
+  const fi=$('#kort input');if(fi&&matchMedia('(pointer:fine)').matches)fi.focus({preventScroll:true});
+}
+function fasit(f){if(f.vis)return f.vis;if(f.type==='valg')return f.valg[f.ans];return nf(f.ans);}
+function sjekk(){
+  if(nå.svart)return;const o=nå.o;let alle=true;const ut=[];
+  // felt med par:'A' kan stå i vilkårlig rekkefølge
+  const parIdx=o.felt.map((f,i)=>f.par?i:-1).filter(i=>i>=0);
+  let parOk=null;
+  if(parIdx.length===2){const v=parIdx.map(i=>parseNum($('#i'+i).value)),a=parIdx.map(i=>o.felt[i].ans),eq=(x,y)=>x!=null&&Math.abs(x-y)<1e-6;
+    parOk=(eq(v[0],a[0])&&eq(v[1],a[1]))||(eq(v[0],a[1])&&eq(v[1],a[0]))?[true,true]:[eq(v[0],a[0])||eq(v[0],a[1]),eq(v[1],a[0])||eq(v[1],a[1])];
+    if(parOk[0]&&parOk[1]&&Math.abs(v[0]-v[1])<1e-9&&a[0]!==a[1])parOk=[true,false];}
+  o.felt.forEach((f,i)=>{let ok=false;
+    if(f.type==='valg'){const s=document.querySelector(`input[name=v${i}]:checked`);ok=!!s&&+s.value===f.ans;
+      f.valg.forEach((_,j)=>{$(`#o${i}_${j}`).classList.toggle('ok',j===f.ans);if(s&&+s.value===j&&!ok)$(`#o${i}_${j}`).classList.add('bad');});
+      document.querySelectorAll(`input[name=v${i}]`).forEach(x=>x.disabled=true);}
+    else{const raw=$('#i'+i).value;
+      if(f.par&&parOk)ok=parOk[parIdx.indexOf(i)];
+      else if(f.type==='ratio'){const v=parseRatio(raw);ok=v!=null&&Math.abs(v-f.ans)<=Math.abs(f.ans)*1e-6;}
+      else{const v=parseNum(raw);if(v!=null)ok=f.godta?f.godta(v,raw):Math.abs(v-f.ans)<=(f.tol!=null?f.tol:1e-6);}
+      $('#i'+i).disabled=true;$('#f'+i).classList.add(ok?'ok':'bad');$('#m'+i).textContent=ok?'✓ Riktig':'✗';$('#m'+i).className='mark '+(ok?'ok':'bad');}
+    if(!ok)alle=false;ut.push({f,ok});
+  });
+  nå.svart=true;
+  const st=lagre.get();st[nå.id]=st[nå.id]||{r:0,t:0};st[nå.id].t++;if(alle)st[nå.id].r++;lagre.set(st);
+  if(modus.type==='mix'&&alle)modus.riktige++;
+  const fb=$('#fb');fb.className='fb '+(alle?'ok':'bad');fb.style.display='block';
+  const feil=ut.filter(x=>!x.ok);
+  fb.innerHTML=`<h3>${alle?'Riktig! Godt jobbet.':'Ikke helt riktig.'}</h3>${feil.length?`<div class="svar">Riktig svar: ${feil.map(x=>`<br>• ${x.f.lbl.replace(/^[a-e]\) /,'')}: <b>${fasit(x.f)}</b>`).join('')}</div>`:''}<h3 style="font-size:1.05rem;margin-top:10px">Forklaring</h3>${o.forkl}`;
+  $('#sjekk').style.display='none';$('#hintKnapp').style.display='none';$('#neste').style.display='';
+  fb.focus({preventScroll:true});fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function neste(){
+  if(modus.type==='mix'){modus.pos++;if(modus.pos>=modus.liste.length){resultat();return;}}
+  nyOppgave();window.scrollTo(0,0);
+}
+function resultat(){
+  const n=modus.liste.length,r=modus.riktige;
+  $('#prog').textContent='';
+  $('#kort').innerHTML=`<h2>Ferdig med prøveeksamen del ${modus.del}</h2><p class="res">Du hadde <b>${r} av ${n}</b> oppgaver helt riktig.</p><p class="res">${r===n?'Supert! Du har god kontroll.':r>=n*0.6?'Bra! Øv mer på temaene der du bommet.':'Øv på ett og ett tema først, og prøv igjen etterpå.'}</p><div class="ov-actions"><button class="m-btn" type="button" id="igjen">Ta en ny prøve</button><button class="m-btn sek" type="button" id="tilMeny">Til oversikten</button></div>`;
+  $('#igjen').onclick=()=>startMix(modus.del);$('#tilMeny').onclick=tilMeny;
+}
+function startMix(d){
+  let liste=d===1?shuffle(del1).slice(0,13):shuffle(del2);
+  start({type:'mix',del:d,liste,pos:0,riktige:0});
+}
+function tilMeny(){tegnMeny();vis('meny');}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.m-card');if(c){start({type:'tema',id:c.dataset.id});return;}
+  const m=e.target.closest('[data-mix]');if(m){startMix(+m.dataset.mix);}
+});
+$('#tilbake').onclick=tilMeny;
+tegnMeny();
+window.__G=G;window.__na=()=>nå;
+})();
+</script>
+</body>
+</html>
