@@ -126,7 +126,7 @@ TLL.registrer({
       '<b>Selvkostkalkyle</b>: alle kostnader + fortjeneste = pris. <b>Bidragskalkyle</b>: pris − variable kostnader = <b>dekningsbidrag</b>, som skal dekke faste kostnader og gi fortjeneste.'
     ],
     ekstra: BL1,
-    ndla: [N.kalkyler, N.emne],
+    ndla: [N.kalkyler, N.emne, ['Tverrfaglig: Fra lærlinglønn til første leilighet', 'https://tllfluenseren.no/fellesfag/tverrfaglig/personlig-okonomi/', 'Tverrfaglig']],
     arbeidsbok: 'Oppgavene til 9.1 og 9.2',
     aktiviteter: [
       { type:'voks', id:'t1-voks', tittel:'Sjåføren som regner', tekst:['En sjåfør som forstår hva en tur koster, tar bedre valg – om kjørestil, ruter og tomgang.','Mange som starter egen transportbedrift, gjør det fordi de har lært å regne på oppdragene.','Økonomi er ikke bare for kontoret.'], sporsmal:['Hva tror du en lastebil koster i drift per dag?','Hvordan kan kjørestilen din påvirke kostnadene?'], handling:'Spør en sjåfør eller disponent hva diesel og dekk koster for bilene deres.' },

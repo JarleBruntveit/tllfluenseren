@@ -334,7 +334,7 @@ TLL.registrer({
       '<b>ADR-forskriften</b> gjelder transport av farlig gods på offentlig vei. På et lukket område, som inne på terminalen, gjelder internkontrollforskriften.',
       'Andre lover du kan møte: <b>bilansvarsloven</b> (trafikkforsikring), <b>forurensningsloven</b>, <b>hittegodsloven</b> (gjenglemte ting på bussen), <b>kjøpsloven</b> og <b>forsikringsavtaleloven</b>.'
     ],
-    ndla: [N.aml, N.amlkrav, N.ik, N.ikadr, N.utforelse, N.vtl, N.trafikk, N.forerkort, N.hviletid, N.hviletidEOS, N.kjoretoy, N.bruk, N.loyve, N.fellesskap, N.ysk, N.vegfrakt, N.skatt, N.vtlOppg, N.ikOppg],
+    ndla: [N.aml, N.amlkrav, N.ik, N.ikadr, N.utforelse, N.vtl, N.trafikk, N.forerkort, N.hviletid, N.hviletidEOS, N.kjoretoy, N.bruk, N.loyve, N.fellesskap, N.ysk, N.vegfrakt, N.skatt, N.vtlOppg, N.ikOppg, ['Tverrfaglig: Hvem bestemmer over arbeidsdagen din?', 'https://tllfluenseren.no/fellesfag/tverrfaglig/hvem-bestemmer/', 'Tverrfaglig']],
     arbeidsbok: '2.14',
     aktiviteter: [
       { type:'voks', id:'t3-voks', tittel:'Den profesjonelle sjåføren', tekst:['Kunder, politi og kolleger ser fort hvem som kan faget sitt. Det er ikke den som kjører fortest, men den som vet hva som gjelder – og gjør det riktig også når ingen ser på.','Å kunne regelverket gir deg trygghet. Du kan si nei til et oppdrag som bryter loven, og forklare hvorfor.','Ingen kan alle paragrafer utenat. Men en fagarbeider vet hvor svaret står, og slår det opp.'], sporsmal:['Hvilket regelverk føler du deg tryggest på i dag?','Hvor ville du sett etter svaret hvis du var usikker på en regel på jobb?'], handling:'Finn én forskrift på Lovdata som gjelder for yrket du ønsker deg, og les første paragraf.' },

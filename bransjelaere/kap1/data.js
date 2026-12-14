@@ -590,7 +590,7 @@ TLL.registrer({
       '<b>Balansen</b> viser eiendeler og egenkapital + gjeld på et bestemt tidspunkt. Overskudd bygger opp egenkapitalen, underskudd tærer på den.',
       'Alle bedrifter må <b>bokføre</b> etter bokføringsloven, og AS må i tillegg lage <b>årsregnskap</b> etter regnskapsloven. En <b>faktura</b> skal blant annet ha organisasjonsnummer, fakturanummer i løpende rekkefølge, dato, selger og kjøper, hva som er levert og når, pris og forfallsdato, og eventuell merverdiavgift. For AS skal også ordet «Foretaksregisteret» stå på fakturaen.'
     ],
-    ndla: [N.emne, N.kalkyler],
+    ndla: [N.emne, N.kalkyler, ['Tverrfaglig: Fra lærlinglønn til første leilighet', 'https://tllfluenseren.no/fellesfag/tverrfaglig/personlig-okonomi/', 'Tverrfaglig']],
     arbeidsbok: '1.17, 1.18, 1.19, 1.20, 1.25',
     aktiviteter: [
       { type:'voks', id:'t6-voks', tittel:'Planen er ikke fasiten', tekst:['Et budsjett slår nesten aldri helt til. Det betyr ikke at det var bortkastet.','Poenget med en plan er å oppdage tidlig når noe går en annen vei enn du trodde – slik at du kan gjøre noe med det mens det fortsatt er lett.','Den som ikke har en plan, merker ofte problemene først når det er for sent.'], sporsmal:['Hvor ofte sjekker du om pengene dine går dit du hadde tenkt?','Når har en plan hjulpet deg – selv om den ikke ble fulgt helt?'], handling:'Følg med på hva du bruker penger på i én uke. Sammenlign med hva du trodde du ville bruke.' },
