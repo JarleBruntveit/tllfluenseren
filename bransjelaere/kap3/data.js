@@ -483,7 +483,7 @@ TLL.registrer({
       'Bedrifter har ansvar for sitt eget <b>næringsavfall</b>, for eksempel papp, plastfolie og paller, og må levere det til godkjent mottak.',
       'Aktørene som samler inn og behandler avfall, er kommunale og interkommunale selskaper, private innsamlere og avfallsorganisasjoner. Sammen er de en del av <b>det grønne skiftet</b>.'
     ],
-    ndla: [N.gronnLog, N.definisjon, N.avfallTyper, N.hovedinndel, N.emballasje, N.naering, N.gronnOppg, N.luft, ['Tverrfaglig: Debatt om utslippsfrie lastebiler', 'https://tllfluenseren.no/fellesfag/tverrfaglig/gronn-transport/', 'Tverrfaglig']],
+    ndla: [N.gronnLog, N.definisjon, N.avfallTyper, N.hovedinndel, N.emballasje, N.naering, N.gronnOppg, N.luft, ['Tverrfaglig: Debatt om utslippsfrie lastebiler', '/fellesfag/tverrfaglig/gronn-transport/', 'Tverrfaglig']],
     arbeidsbok: '3.13, 3.15',
     aktiviteter: [
       { type:'voks', id:'t5-voks', tittel:'Det du kaster, forsvinner ikke', tekst:['Det finnes ikke noe «bort». Alt du kaster, havner et sted – på et sorteringsanlegg, i en ovn eller i naturen.','På et lager ser du hvor mye emballasje som går gjennom hver dag. Der kan én god rutine gjøre en stor forskjell.','Å sortere riktig er ikke bare miljø. Det er orden, respekt for kollegaene og god fagkunnskap.'], sporsmal:['Hvor mye emballasje har du sett kastet på en arbeidsplass?','Hva ville gjort det lettere å sortere riktig der?'], handling:'Finn avfallskalenderen for kommunen din og se hvilke fraksjoner dere skal sortere hjemme.' },

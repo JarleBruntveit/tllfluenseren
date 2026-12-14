@@ -180,7 +180,7 @@ TLL.registrer({
       'Ulike varer krever ulike <b>distribusjonskanaler</b>: kjølebil for meieri, lange tilhengere for rør, fly til Svalbard.'
     ],
     ekstra: KAP1,
-    ndla: [N.handel, N.emne, ['Tverrfaglig: Hvor reiser Temu-pakken din?', 'https://tllfluenseren.no/fellesfag/tverrfaglig/netthandel/', 'Tverrfaglig']],
+    ndla: [N.handel, N.emne, ['Tverrfaglig: Hvor reiser Temu-pakken din?', '/fellesfag/tverrfaglig/netthandel/', 'Tverrfaglig']],
     arbeidsbok: 'Oppgavene til 8.3–8.5 og 8.9',
     aktiviteter: [
       { type:'voks', id:'t2-voks', tittel:'Butikkhylla fylles om natta', tekst:['Når du handler, er hylla full. Det er fordi noen har plukket, pakket og kjørt mens du sov.','Lagerarbeidere og sjåfører er usynlige helter i hverdagen.','Faget ditt holder samfunnet i gang.'], sporsmal:['Hvor ligger det nærmeste regionlageret for en dagligvarekjede?','Hvilken jobb på et regionlager virker mest spennende?'], handling:'Se på en vare i kjøleskapet. Finn ut hvor den er produsert.' },

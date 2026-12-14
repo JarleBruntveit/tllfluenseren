@@ -12,8 +12,8 @@ const N = {
   nrkOk:     ['NRK TV: Personlig økonomi (serie)', 'https://tv.nrk.no/serie/personlig-oekonomi', 'NRK · Serie'],
   nrkRuss:   ['NRK Skole: Hvordan opererer russeindustrien?', 'https://www.nrk.no/skole/hvordan-opererer-russeindustrien_-undervisningsopplegg-1.16864154', 'NRK Skole'],
   nrkLiv:    ['NRK: Dette er ditt liv i millioner', 'https://www.nrk.no/1.17727579', 'NRK · Artikkel'],
-  bl1:       ['Bransjelære kap 1: Budsjett og økonomisk styring på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap1/', 'Bransjelære'],
-  bl9:       ['Bransjelære kap 9: Økonomiske kalkyler på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap9/', 'Bransjelære']
+  bl1:       ['Bransjelære kap 1: Budsjett og økonomisk styring på TLLfluenseren', '/bransjelaere/kap1/', 'Bransjelære'],
+  bl9:       ['Bransjelære kap 9: Økonomiske kalkyler på TLLfluenseren', '/bransjelaere/kap9/', 'Bransjelære']
 };
 const KOBLING = (tekst, href, navn) => `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Dette henger sammen med programfagene.</b> ${tekst} <a href="${href}">${navn} →</a></div>`;
 

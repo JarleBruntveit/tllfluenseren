@@ -12,9 +12,9 @@ const N = {
   nrkIdeo:   ['NRK TV: Ideologier (fire korte filmer)', 'https://tv.nrk.no/serie/ideologier', 'NRK · Serie'],
   nrkDemo:   ['NRK Skole: Alt om demokrati på 5 minutter', 'https://tv.nrk.no/serie/om-alt-paa-5-minutter/episode/IBOT12011011', 'NRK · Film'],
   nrkDemSam: ['NRK Skole forklarer: Demokrati og samfunnsutvikling', 'https://tv.nrk.no/serie/nrk-skole-forklarer-demokrati-og-samfunnsutvikling', 'NRK · Serie'],
-  bl2:       ['Bransjelære kap 2: Lover og regler på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap2/', 'Bransjelære'],
-  bl4:       ['Bransjelære kap 4: HMS på TLLfluenseren', 'https://tllfluenseren.no/bransjelaere/kap4/', 'Bransjelære'],
-  sak:       ['Samfunnskunnskap på TLLfluenseren: Arbeidslivet i Norge', 'https://tllfluenseren.no/fellesfag/samfunnskunnskap/arbeidsliv/', 'Fellesfag']
+  bl2:       ['Bransjelære kap 2: Lover og regler på TLLfluenseren', '/bransjelaere/kap2/', 'Bransjelære'],
+  bl4:       ['Bransjelære kap 4: HMS på TLLfluenseren', '/bransjelaere/kap4/', 'Bransjelære'],
+  sak:       ['Samfunnskunnskap på TLLfluenseren: Arbeidslivet i Norge', '/fellesfag/samfunnskunnskap/arbeidsliv/', 'Fellesfag']
 };
 const KOBLING = (tekst, href, navn) => `<div class="panel" style="border-left:5px solid #1f8a4c"><b>Dette henger sammen med programfagene.</b> ${tekst} <a href="${href}">${navn} →</a></div>`;
 
