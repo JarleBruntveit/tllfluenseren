@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopipapirlageret – YFF – TLLfluenseren</title>
+<meta name="description" content="Klassens logistikkoppdrag: bestill, ta imot, lagre og lever ut kopipapir til alle kopimaskinene på skolen – med felles lagersystem.">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/yff/kopipapir/kopipapir.css?v=1">
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/yff/kopipapir/oppsett.js?v=1"></script>
+<script defer src="/yff/kopipapir/kopipapir.js?v=1"></script>
+</head>
+<body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a><div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/" aria-label="TLLfluenseren forside"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main id="tll-main" tabindex="-1">
+  <section class="kp-intro">
+    <a class="kp-tilbake" href="/yff/">← YFF</a>
+    <div class="kicker">YFF · Logistikkoppdrag · Ekte drift</div>
+    <h1>Kopipapirlageret</h1>
+    <p>Klassen har ansvaret for kopipapiret på hele skolen. Dere bestiller, tar imot, lagrer og leverer ut – og alt registreres her, akkurat som i et lagersystem på en ekte terminal.</p>
+  </section>
+
+  <div id="kp-status" class="kp-status" role="status" aria-live="polite"></div>
+
+  <section id="kp-login" class="kp-panel kp-login" hidden>
+    <h2>Logg inn for å registrere</h2>
+    <p>Skriv klassekoden fra læreren og fornavnet ditt. Navnet vises i loggen, så alle ser hvem som har gjort hva.</p>
+    <form id="kp-login-form" class="kp-form">
+      <label>Klassekode <input name="kode" autocomplete="off" required></label>
+      <label>Fornavn <input name="navn" maxlength="40" autocomplete="given-name" required></label>
+      <button class="kp-btn kp-btn-primar" type="submit">Logg inn</button>
+    </form>
+  </section>
+
+  <div id="kp-app" hidden>
+    <div class="kp-tabs" role="tablist" aria-label="Kopipapirlageret">
+      <button role="tab" id="tab-oversikt" aria-controls="p-oversikt" aria-selected="true">Oversikt</button>
+      <button role="tab" id="tab-registrer" aria-controls="p-registrer" aria-selected="false" tabindex="-1">Registrer</button>
+      <button role="tab" id="tab-maskiner" aria-controls="p-maskiner" aria-selected="false" tabindex="-1">Maskiner</button>
+      <button role="tab" id="tab-logg" aria-controls="p-logg" aria-selected="false" tabindex="-1">Logg</button>
+      <button role="tab" id="tab-laer" aria-controls="p-laer" aria-selected="false" tabindex="-1">Lær systemet</button>
+    </div>
+
+    <section id="p-oversikt" role="tabpanel" aria-labelledby="tab-oversikt" class="kp-pane"></section>
+    <section id="p-registrer" role="tabpanel" aria-labelledby="tab-registrer" class="kp-pane" hidden></section>
+    <section id="p-maskiner" role="tabpanel" aria-labelledby="tab-maskiner" class="kp-pane" hidden></section>
+    <section id="p-logg" role="tabpanel" aria-labelledby="tab-logg" class="kp-pane" hidden></section>
+
+    <section id="p-laer" role="tabpanel" aria-labelledby="tab-laer" class="kp-pane" hidden>
+      <div class="kp-grid2">
+        <article class="kp-panel">
+          <h2>Fire hendelser styrer hele lageret</h2>
+          <dl class="kp-begreper">
+            <dt>Bestilling</dt><dd>Dere sender en ordre til leverandøren. Lageret endrer seg ikke ennå, men varene er «i bestilling».</dd>
+            <dt>Varemottak</dt><dd>Varene kommer. Tell eskene og sjekk mot følgeseddelen før du kvitterer. Lageret øker.</dd>
+            <dt>Utlevering</dt><dd>Du kjører esker ut til en kopimaskin. Lageret går ned, og maskinens forbruk blir registrert.</dd>
+            <dt>Varetelling</dt><dd>Dere teller hva som faktisk står på lageret. Systemet sammenligner med det det tror og viser <strong>avviket</strong>.</dd>
+          </dl>
+        </article>
+        <article class="kp-panel">
+          <h2>Ord du må kunne</h2>
+          <dl class="kp-begreper">
+            <dt>Lagerbeholdning</dt><dd>Hvor mye som står på lageret nå: alt inn minus alt ut.</dd>
+            <dt>Bestillingspunkt</dt><dd>Når lageret er nede på dette nivået, må dere bestille – så dere ikke går tomme før neste levering kommer.</dd>
+            <dt>Ledetid</dt><dd>Tiden fra dere bestiller til varene står i varemottaket.</dd>
+            <dt>Sikkerhetslager</dt><dd>En buffer som dekker uventet stort forbruk eller forsinket levering.</dd>
+            <dt>Svinn og avvik</dt><dd>Forskjellen mellom det systemet sier og det som faktisk finnes. Skyldes ofte glemte registreringer.</dd>
+            <dt>FIFO</dt><dd>«First in, first out» – de eldste eskene leveres ut først.</dd>
+            <dt>Sporbarhet</dt><dd>Hver hendelse har dato og navn. Feil slettes ikke, de annulleres – slik at man kan se hva som skjedde.</dd>
+          </dl>
+        </article>
+      </div>
+      <article class="kp-panel">
+        <h2>Fast rutine når du har vakt</h2>
+        <ol class="kp-rutine">
+          <li>Sjekk <strong>Oversikt</strong>: er lageret under bestillingspunktet? Si fra, eller legg inn en bestilling.</li>
+          <li>Gå runden til maskinene. Noter hvilke maskiner som trenger påfyll.</li>
+          <li>Hent esker på lageret (eldste først – FIFO). Bruk riktig løfteteknikk eller tralle.</li>
+          <li>Fyll maskinene og <strong>registrer utleveringen med en gang</strong> – én registrering per maskin.</li>
+          <li>Kommer det en leveranse: kontroller mot følgeseddelen, registrer varemottak og noter avvik.</li>
+          <li>Siste fredag i måneden: varetelling.</li>
+        </ol>
+      </article>
+      <article class="kp-panel">
+        <h2>Tenk og forklar</h2>
+        <ul class="kp-sporsmal">
+          <li>Hvilken maskin bruker mest papir per uke? Hvorfor tror du det er slik?</li>
+          <li>Lageret rekker i et visst antall uker. Hvor tidlig må dere bestille hvis ledetiden er en uke?</li>
+          <li>Varetellingen viste avvik. Nevn tre mulige årsaker og ett tiltak mot hver.</li>
+          <li>Hvordan ville en ekte terminal brukt strekkoder eller skanner i stedet for at noen skriver inn tallene?</li>
+          <li>Hvor mange ark bruker skolen i løpet av et skoleår? Regn ut fra tallene på Oversikt.</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+</main>
+<footer class="homeFooter"><span>TLLfluenseren.no</span><a href="/yff/">Tilbake til YFF</a></footer>
+</div></body></html>
