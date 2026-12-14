@@ -847,13 +847,13 @@ function bootKapittel(){
     const nFerdig = vanlige.filter(ferdigT).length;
     const AP = K.avsluttendeProve;
     const apKort = !AP ? '' : `<a class="tcard" href="#/avsluttende-prove">
-          <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">PRØVE</span><span class="bars"></span></div>
+          <div class="lab"><span class="lok">PRØVE</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Tenk</span><h3>${esc(AP.tittel)}</h3><p>${esc(AP.kort || '')}</p></div>
         </a>`;
     /* Valgfritt: K.ekstraProve = { merke, tittel, tekst, href } – f.eks. eksamenstrening, vises som eget kort foran Kapittelprøve. */
     const EP = K.ekstraProve;
     const epKort = !EP ? '' : `<a class="tcard" href="${esc(EP.href)}">
-          <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">${esc(EP.merke || 'PRØVE')}</span><span class="bars"></span></div>
+          <div class="lab"><span class="lok">${esc(EP.merke || 'PRØVE')}</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>${esc(EP.tittel)}</h3><p>${esc(EP.tekst || '')}</p></div>
         </a>`;
     /* Exit ticket vises som eget kort mellom Kapittelprøve og Lever fremdrift (ikke i «Alt i kapitlet»).
@@ -872,7 +872,7 @@ function bootKapittel(){
         </div>`;
     const proveLever = `${apKort}${epKort}
         ${K.prove === false ? '' : `<a class="tcard" href="../prove/?kap=${K.id}">
-          <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">TEST</span><span class="bars"></span></div>
+          <div class="lab"><span class="lok">TEST</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>Kapittelprøve</h3><p>Tilfeldige spørsmål fra hele kapitlet på nivået du velger. Se hvilke tema du må øve mer på.</p></div>
         </a>`}
         ${exitKort}
@@ -954,7 +954,7 @@ function bootKapittel(){
       <div class="phase-steps" style="margin:-4px 0 14px">${FASER.map(f => `<span>${f.navn.toUpperCase()}</span>`).join('')}</div>
       <div class="grid">${vanlige.map(t => temakort(t)).join('')}${apKort}
         ${K.prove === false ? '' : `<a class="tcard" href="../prove/?kap=${K.id}">
-          <div class="lab"><span class="lok" style="background:var(--asphalt);color:var(--yellow)">TEST</span><span class="bars"></span></div>
+          <div class="lab"><span class="lok">TEST</span><span class="bars"></span></div>
           <div class="body"><span class="ftag">Øv</span><h3>Kapittelprøve</h3><p>Tilfeldige spørsmål fra hele kapitlet på nivået du velger. Se hvilke tema du må øve mer på.</p></div>
         </a>`}
         ${exitKort}
