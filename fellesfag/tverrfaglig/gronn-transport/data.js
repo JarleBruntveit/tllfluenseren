@@ -33,7 +33,7 @@ TLL.registrer({
     { kode: 'SAK01-01 · Samfunnskunnskap', tekst: 'utforske og presentere dagsaktuelle temaer eller debatter ved å bruke samfunnsfaglige metoder, kilder og digitale ressurser, og argumentere for egne og andres meninger og verdier' },
     { kode: 'TOL02-01 · Bransjelære', tekst: 'gjøre rede for begrepene og forklare sammenhengen mellom bærekraftig utvikling, miljøvennlig drift og grønn logistikk' }
   ],
-  fotnote: 'Tverrfaglig · Grønn transport. Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. Filmer fra NRK Skole er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a>.',
+  fotnote: 'Tverrfaglig · Grønn transport. Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. Filmer fra NRK Skole er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a> · <a href="/laererrom/tverrfaglig/#gronn-transport">For lærere: lærerveiledning</a>.',
   ressurser: {
     presentasjon: '',
     ndlaEmne: N.nrkDebatt[1],

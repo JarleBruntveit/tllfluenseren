@@ -30,7 +30,7 @@ TLL.registrer({
     { kode: 'SAK01-01 · Samfunnskunnskap', tekst: 'drøfte hvordan personlig økonomi, kommersiell påvirkning og forbruk påvirker enkeltpersoner, grupper og samfunnet' },
     { kode: 'TOL02-01 · Bransjelære', tekst: 'beskrive sentrale områder ved etablering, ledelse og økonomisk styring av en virksomhet' }
   ],
-  fotnote: 'Tverrfaglig · Personlig økonomi. Tekster, oppgaver og eksempler er egenprodusert. Lønns- og skattetall er forenklede eksempler, ikke tariffsatser. Personer og firma i oppgavene er oppdiktet. NRK-innhold er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a>.',
+  fotnote: 'Tverrfaglig · Personlig økonomi. Tekster, oppgaver og eksempler er egenprodusert. Lønns- og skattetall er forenklede eksempler, ikke tariffsatser. Personer og firma i oppgavene er oppdiktet. NRK-innhold er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a> · <a href="/laererrom/tverrfaglig/#personlig-okonomi">For lærere: lærerveiledning</a>.',
   ressurser: {
     presentasjon: '',
     ndlaEmne: N.nrkOk[1],

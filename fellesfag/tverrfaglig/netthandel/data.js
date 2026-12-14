@@ -32,7 +32,7 @@ TLL.registrer({
     { kode: 'TOL02-01 · Bransjelære', tekst: 'beskrive verdikjeder fra produksjon til sluttbruker og gjenvinning' },
     { kode: 'TOL02-01 · KV427', tekst: 'gjøre rede for grunnleggende prinsipper for effektiv drift av lager og terminal' }
   ],
-  fotnote: 'Tverrfaglig · Netthandel. Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. Filmer fra NRK Skole er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a>.',
+  fotnote: 'Tverrfaglig · Netthandel. Tekster, oppgaver og eksempler er egenprodusert. Personer og firma i oppgavene er oppdiktet. Filmer fra NRK Skole er lenket til, ikke kopiert. Kompetansemål fra Utdanningsdirektoratet (NLOD). Resultater lagres bare i nettleseren på denne enheten – <a href="#/lagring">les om lagring</a> · <a href="#/rapport">lever fremdrift</a> · <a href="/laererrom/tverrfaglig/#netthandel">For lærere: lærerveiledning</a>.',
   ressurser: {
     presentasjon: '',
     ndlaEmne: N.nrkTemu[1],
