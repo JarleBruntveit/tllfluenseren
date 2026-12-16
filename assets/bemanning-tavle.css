@@ -1,0 +1,24 @@
+/* Bemanningstavle – felles visning for skjerm og A3-utskrift.
+   Brukes av /laererrom/bemanningstavle/ og Bemanning-fanen i kompetansemålsregnskapet. */
+.bTavle{--bt-ink:#0f2630;--bt-line:#9db7bd;background:#fff;color:var(--bt-ink);border-radius:14px;padding:18px 20px 16px;font-family:inherit;box-sizing:border-box}
+.bTavle *{box-sizing:border-box}
+.bTavle .btHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 20px;border-bottom:3px solid var(--bt-ink);padding-bottom:8px;margin-bottom:12px}
+.bTavle .btHead h2{margin:0;font-size:30px;line-height:1.1;color:var(--bt-ink)}
+.bTavle .btHead .btSub{font-size:16px;font-weight:700;color:#3d5a63}
+.bTavle .btBeskjed{background:#fff4cc;border:2px solid #d9b443;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:17px;font-weight:700;white-space:pre-wrap}
+.bTavle .btGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.bTavle .btKort{border:2px solid var(--bt-ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid;background:#fff}
+.bTavle .btKort header{background:var(--bt-farge,#14889b);color:#fff;padding:8px 11px}
+.bTavle .btKort header h3{margin:0;font-size:19px;line-height:1.2;color:#fff}
+.bTavle .btKort header .btType{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.bTavle .btKort .btInfo{padding:6px 11px 0;font-size:13.5px;color:#3d5a63;line-height:1.4}
+.bTavle .btKort .btInfo b{color:var(--bt-ink)}
+.bTavle .btGrupper{padding:8px 11px 10px;display:grid;gap:6px;flex:1}
+.bTavle .btGruppe{border:1px dashed var(--bt-line);border-radius:8px;padding:5px 8px}
+.bTavle .btGruppe small{display:block;font-size:11.5px;font-weight:800;color:#5d7a82;text-transform:uppercase;letter-spacing:.05em}
+.bTavle .btNavn{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:20px;font-weight:800;line-height:1.25}
+.bTavle .btTom{color:#8aa3aa;font-style:italic;font-size:15px;font-weight:600}
+.bTavle .btKost{border-color:#b08a1e}
+.bTavle .btKost header{background:#b08a1e}
+.bTavle .btFot{margin-top:12px;font-size:12.5px;color:#5d7a82;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bTavle .btFarge1{--bt-farge:#14889b}.bTavle .btFarge2{--bt-farge:#2f6db5}.bTavle .btFarge3{--bt-farge:#7a4bb0}.bTavle .btFarge4{--bt-farge:#b5462f}.bTavle .btFarge5{--bt-farge:#2e7d4f}.bTavle .btFarge6{--bt-farge:#a0527a}
