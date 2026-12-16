@@ -15,6 +15,11 @@ Elever ved flere skoler bruker siden. Skriv alltid på **bokmål**, og forklar f
   inn elevenes fremdriftsrapporter (alle fag), kobler dem til elev etter navn, lagrer bare innholdet (ikke PDF-en) og lager forslag til
   tilbakemelding/fremovermelding uten KI. Resultater gir aldri karakter automatisk. Elevfremdrift uten lagring: `laererrom/elevfremdrift/`.
   Ingen lenker skal peke til de gamle ChatGPT-appene (chatgpt.site).
+- **Bemanning** (fane i kompetansemålsregnskapet, `bemanning.js`): leser Teams-eksporten (`assets/teams-eksport.js`), oppdrag tildeles
+  elever i lag, og «Publiser» lager `planer.enc.js` – én plan per elev, kryptert med elevens kode (PBKDF2 + AES-GCM). Når Jarle sender
+  filen og ber om publisering: legg den i `arbeidsplan/planer.enc.js` (sjekk at den starter med `window.ARBEIDSPLANER` og ikke inneholder
+  lesbare navn), PR og flett uten skjermbilde. Elevene åpner planen på `/arbeidsplan/`. Enkel tavle uten elevdata i repoet:
+  `laererrom/bemanningstavle/` (localStorage), felles A3-tavle i `assets/bemanning-tavle.js/.css`.
 - Felles filer i `assets/`: `elevflyt.css`, `global-footer.js`, `ressurser.js/.css`, `styles.css`, `vendor/` (Three.js, jsPDF, docx).
 
 ## TLL-kapitlene (viktigst)

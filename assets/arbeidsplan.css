@@ -1,0 +1,45 @@
+/* Arbeidsplan («arbeidsordre») – elevvisning. Fungerer både på nettstedets mørke tema og i lærerrommet. */
+.apPlan{--ap-panel:var(--panel,#163541);--ap-line:var(--line,#3f6672);--ap-text:var(--text,#f1f7f7);--ap-muted:var(--muted,#a9c0c6);--ap-accent:var(--accent,#8ed7cc);color:var(--ap-text)}
+.apPlan h2{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em}
+.apPlan h3{margin:0 0 10px;font-size:20px}
+.apPlan section{margin:20px 0}
+.apHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;border-bottom:2px solid var(--ap-line);padding-bottom:10px}
+.apKicker{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--ap-accent)}
+.apOppdatert{color:var(--ap-muted);font-size:14px}
+.apBeskjed{background:#4a3c17;color:#ffe3a3;border-radius:12px;padding:11px 14px;margin:16px 0 0;line-height:1.5}
+.apTopp{background:var(--ap-panel);border:2px solid var(--ap-accent);border-radius:16px;padding:16px 18px}
+.apTopp ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px}
+.apTopp li{counter-increment:t;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.apTopp li::before{content:counter(t);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ap-accent);color:#0c1921;font-weight:900;font-size:18px}
+.apTopp li b{display:block;font-size:17px}
+.apTopp li span{color:var(--ap-muted);font-size:14px}
+.apH{display:flex;align-items:center;gap:8px}
+.apH::before{content:'';width:14px;height:14px;border-radius:50%;flex:none}
+.apH.rod::before{background:#ff7a66}.apH.gul::before{background:#f2c14e}.apH.blaa::before{background:#5aa9ff}
+.apH span{font-size:14px;font-weight:800;border:1px solid var(--ap-line);border-radius:999px;padding:0 9px;color:var(--ap-muted)}
+.apListe{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.apRad{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:12px;padding:10px 14px}
+.apMer{margin-top:8px}.apMer summary{cursor:pointer;font-weight:800;color:var(--ap-accent);padding:6px 2px}.apMer summary:focus-visible{outline:3px solid var(--ap-accent);outline-offset:2px;border-radius:4px}.apMer .apListe{margin-top:8px}
+.apMeta{color:var(--ap-muted);font-size:14px;margin-top:2px}
+.apMerke{display:inline-block;font-size:12px;font-weight:900;background:#ff7a66;color:#2a0e09;border-radius:999px;padding:1px 8px;vertical-align:2px}
+.apLenke{flex:none;font-weight:800;color:var(--ap-accent);white-space:nowrap}
+.apLenke:focus-visible{outline:3px solid var(--ap-accent);outline-offset:2px;border-radius:4px}
+.apOppdragListe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.apOppdrag{background:var(--ap-panel);border:1px solid var(--ap-line);border-left:6px solid #5aa9ff;border-radius:14px;padding:14px 16px}
+.apOppdrag.hoy{border-left-color:#ff7a66}
+.apOppdrag h3{margin:2px 0 6px}
+.apOppdrag p{margin:0 0 8px;line-height:1.5}
+.apType{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ap-muted)}
+.apOppdrag dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 10px;font-size:14.5px}
+.apOppdrag dt{color:var(--ap-muted);font-weight:700}.apOppdrag dd{margin:0}
+.apAlt{font-size:18px;font-weight:800;color:var(--ap-accent)}
+.apFremdrift{font-size:15px;color:var(--ap-muted)}
+.apBar{height:10px;border-radius:999px;background:var(--ap-line);overflow:hidden;margin-top:6px}
+.apBar span{display:block;height:100%;background:var(--ap-accent)}
+a.apKost{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ap-text);background:linear-gradient(90deg,#3d3210,var(--ap-panel));border:1px solid #b08a1e;border-radius:14px;padding:12px 16px;margin-top:22px;line-height:1.45}
+a.apKost span{font-size:30px}
+a.apKost:hover{border-color:#e0b53a}
+a.apKost:focus-visible{outline:3px solid #e0b53a;outline-offset:3px}
+@media(max-width:560px){.apRad{flex-direction:column;align-items:flex-start}.apTopp li{grid-template-columns:auto 1fr}.apTopp li .apLenke{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.apPlan *{transition:none!important}}
+.apPlan h2:focus{outline:none}

@@ -69,7 +69,7 @@
 
   /* ---------- Tilstand ---------- */
   const S = { key: null, salt: null, data: null, fil: null, filStatus: '', filLagret: null, ulagret: false, fane: 'registrer', elev: null, katalog: [], katalogFeil: '', fag: 'TLL', aar: null, inkKar: true };
-  const nyData = () => ({ format: 'tll-kmr-data', versjon: 1, opprettet: naa(), elever: [], vurderinger: [], fremdrift: {}, terminer: [], egneOppgaver: [], logg: [], yffMaal: [], sosialeMaal: SOSIALE_FORSLAG.map(([tekst, ser]) => ({ id: uid(), tekst, ser, forslag: true })), sosial: [], ub: { bedrifter: [], veiledning: [], milepaler: [] } });
+  const nyData = () => ({ format: 'tll-kmr-data', versjon: 1, opprettet: naa(), elever: [], vurderinger: [], fremdrift: {}, terminer: [], egneOppgaver: [], logg: [], yffMaal: [], sosialeMaal: SOSIALE_FORSLAG.map(([tekst, ser]) => ({ id: uid(), tekst, ser, forslag: true })), sosial: [], ub: { bedrifter: [], veiledning: [], milepaler: [] }, bemanning: { teams: null, oppdrag: [], koder: {}, beskjed: '', publisert: null } });
   function logg(hva) { S.data.logg.unshift({ tid: naa(), hva }); if (S.data.logg.length > 2000) S.data.logg.length = 2000; }
   const elevNavn = id => (S.data.elever.find(e => e.id === id) || {}).navn || '(slettet elev)';
   const aktiveVurd = () => S.data.vurderinger.filter(v => !v.slettet);
@@ -166,7 +166,7 @@
     });
   }
   async function aapne(r) {
-    S.key = r.key; S.salt = r.salt; S.data = Object.assign(nyData(), r.data); S.data.ub = Object.assign({ bedrifter: [], veiledning: [], milepaler: [] }, S.data.ub); oppdaterYff(); S.ulagret = false; S.filStatus = ''; S.nyereFil = false; S.aar = skolear(idag());
+    S.key = r.key; S.salt = r.salt; S.data = Object.assign(nyData(), r.data); S.data.ub = Object.assign({ bedrifter: [], veiledning: [], milepaler: [] }, S.data.ub); S.data.bemanning = Object.assign({ teams: null, oppdrag: [], koder: {}, beskjed: '', publisert: null }, S.data.bemanning); oppdaterYff(); S.ulagret = false; S.filStatus = ''; S.nyereFil = false; S.aar = skolear(idag());
     $('#lock').hidden = true; $('#lock').innerHTML = ''; $('#app').hidden = false; aktivitet();
     // Er filen nyere enn kopien i nettleseren?
     if (S.fil && r.lagret) {
@@ -219,7 +219,7 @@
   }
 
   /* ---------- Hovedvisning ---------- */
-  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['fremdrift', 'Fremdrift'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
+  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['fremdrift', 'Fremdrift'], ['bemanning', 'Bemanning'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
   function tegn() {
     const A = $('#app');
     A.innerHTML = `<div class="bar"><nav class="tabs" aria-label="Deler av registeret">${FANER.map(([k, t]) => `<button type="button" data-fane="${k}" ${S.fane === k ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
@@ -227,7 +227,7 @@
       ${S.nyereFil ? '<p class="status warn">Filen i OneDrive er nyere enn kopien i denne nettleseren (endret på en annen PC). Lås og åpne filen for å få med de nyeste endringene.</p>' : ''}
       <div id="view"></div>`;
     visStatus();
-    ({ registrer: tegnRegistrer, fremdrift: () => tegnFremdrift(), elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial })[S.fane]();
+    ({ registrer: tegnRegistrer, fremdrift: () => tegnFremdrift(), elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial, bemanning: () => window.KMR_BEMANNING ? window.KMR_BEMANNING.tegn() : ($('#view').innerHTML = '<p class="status bad">Bemanning-modulen ble ikke lastet. Last siden på nytt.</p>') })[S.fane]();
   }
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-fane]'); if (f) { S.fane = f.dataset.fane; if (f.dataset.elev) S.elev = f.dataset.elev; tegn(); scrollTo(0, 0); return; }
@@ -472,7 +472,7 @@
       const el = S.data.elever.find(x => x.id === s.dataset.slettElev);
       modal(`<h2>Slette ${esc(el.navn)} permanent?</h2><p>Eleven, alle vurderingene, terminkarakterene og historikken slettes. Det kan ikke angres. Vil du bare skjule eleven, bruk «Deaktiver».</p><label for="xs">Skriv SLETT for å bekrefte</label><input id="xs" name="s" autocomplete="off" required><p class="err"></p><div class="actions"><button class="btn danger" type="submit">Slett permanent</button><button class="btn sec" value="avbryt" formnovalidate>Avbryt</button></div>`, f => {
         if (f.elements.s.value.trim() !== 'SLETT') { f.querySelector('.err').textContent = 'Skriv SLETT med store bokstaver.'; return false; }
-        S.data.vurderinger = S.data.vurderinger.filter(v => v.elev !== el.id); S.data.terminer = S.data.terminer.filter(t => t.elev !== el.id); S.data.sosial = S.data.sosial.filter(x => x.elev !== el.id); S.data.ub.bedrifter.forEach(b => { b.medlemmer = b.medlemmer.filter(m => m.elev !== el.id); }); S.data.elever = S.data.elever.filter(x => x !== el);
+        S.data.vurderinger = S.data.vurderinger.filter(v => v.elev !== el.id); S.data.terminer = S.data.terminer.filter(t => t.elev !== el.id); S.data.sosial = S.data.sosial.filter(x => x.elev !== el.id); S.data.ub.bedrifter.forEach(b => { b.medlemmer = b.medlemmer.filter(m => m.elev !== el.id); }); const BM = S.data.bemanning; if (BM) { delete BM.koder[el.id]; if (BM.teams) delete BM.teams.status[el.id]; BM.oppdrag.forEach(o => { delete o.tildelt[el.id]; o.ferdig = (o.ferdig || []).filter(x => x !== el.id); }); } S.data.elever = S.data.elever.filter(x => x !== el);
         S.data.logg.forEach(l => { l.hva = l.hva.split(el.navn).join('(slettet elev)'); });
         endret('Slettet en elev permanent'); tegnElever();
       });
@@ -971,6 +971,9 @@
     const v = e.target.closest('[data-vbesv]'); if (v) { const x = S.data.vurderinger.find(y => y.id === v.dataset.vbesv); if (x && x.besvarelse) visBesvarelse(x.elev, x.besvarelse.kap, x.besvarelse); return; }
     if (e.target.closest('[data-tilfremdrift]')) setTimeout(() => { const s = $('#ekFremdrift'); if (s) s.scrollIntoView(); }, 0);
   });
+
+  /* ---------- Grensesnitt for tilleggsmoduler (bemanning.js) ---------- */
+  window.KMR = { get S() { return S; }, $, esc, uid, idag, naa, datoTxt, normNavn, foreslaElev, endret, logg, modal, tegn, b64, unb64, enc };
 
   /* ---------- Start ---------- */
   if (!window.crypto || !crypto.subtle || !window.indexedDB) { $('#lock').innerHTML = '<p class="status bad">Nettleseren støtter ikke kryptering her. Bruk en oppdatert Edge eller Chrome, på https://tllfluenseren.no.</p>'; return; }

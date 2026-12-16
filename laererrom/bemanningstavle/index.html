@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/laererrom.css?v=4">
+<link rel="stylesheet" href="/assets/bemanning-tavle.css?v=1">
+<link rel="stylesheet" href="/assets/global-footer.css"><link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<title>Bemanningstavle – Lærerrommet | TLLfluenseren</title>
+<style>
+main{padding:0 0 70px}
+.kIntro{padding:34px 0 8px}
+.kIntro h1{font-size:clamp(28px,5vw,50px);margin:10px 0 10px;line-height:1.08}
+.kIntro p{color:#c3d2d7;max-width:780px;line-height:1.6;margin:0}
+h2{font-size:clamp(21px,2.4vw,26px);margin:0 0 8px}
+h3{margin:0;font-size:18px}
+.muted{color:#a9c0c6}
+label{display:block;font-weight:750;margin:10px 0 5px;font-size:14.5px}
+input:not([type=checkbox]),select,textarea{width:100%;padding:9px 11px;border:1px solid #547b87;border-radius:8px;background:#0f2630;color:#f1f7f7;font:inherit;font-size:15px;box-sizing:border-box}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #a5f0df;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#14889b;color:#fff;border:1px solid #14889b;border-radius:8px;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:#17a0b6}
+.btn.sec{background:transparent;color:var(--teacher-accent);border-color:#547b87}
+.btn.sec:hover{background:#1f4552}
+.btn.danger{background:transparent;color:#ffb4a8;border-color:#a35b52}
+.btn.small{padding:5px 10px;font-size:13.5px}
+.card{border:1px solid #4e7581;border-radius:16px;background:#163541;padding:16px 18px;margin:14px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:16px;align-items:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 10px}
+.status{border-radius:10px;padding:9px 13px;margin:10px 0;font-weight:700;font-size:14.5px}
+.status.ok{background:#1d4d44;color:#c9f5e8}.status.warn{background:#4a3c17;color:#ffe3a3}.status.bad{background:#4a2421;color:#ffcbc3}
+.oppg{border:1px solid #4e7581;border-radius:14px;background:#13303b;padding:12px 14px;margin:0 0 12px}
+.oppgTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.oppgTop .meta{color:#a9c0c6;font-size:13.5px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{appearance:none;border:1px solid #547b87;background:#0f2630;color:#c3d2d7;border-radius:999px;padding:5px 11px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teacher-accent);color:#0c1921;border-color:var(--teacher-accent)}
+.chip .lag{font-size:11px;font-weight:900;margin-left:4px;opacity:.75}
+.chip.opptatt{border-style:dashed}
+.ledig{display:flex;flex-wrap:wrap;gap:6px}
+.ledig span{border:1px dashed #b08a1e;color:#ffe3a3;border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px}
+.forh{margin:18px 0;overflow-x:auto}
+.forhHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+details summary{cursor:pointer;font-weight:800}
+@media(max-width:860px){.grid,.g2,.g3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="teacher-area">
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<header class="teacher-header teacher-shell"><a class="teacher-brand" href="/" aria-label="TLLfluenseren – gå til forsiden"><span class="brandmark">TLL</span><span>TLLfluenseren<small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><a class="teacher-back" href="/laererrom/">← Lærerrommet</a></header>
+<main id="tll-main" tabindex="-1" class="teacher-shell">
+  <div class="kIntro">
+    <div class="teacher-eyebrow">Lærerverktøy · Bemanning</div>
+    <h1>Bemanningstavle</h1>
+    <p>Legg inn oppgavene, trykk på elevene som skal gjøre dem, og skriv ut tavla i A3 til klasserommet. Alt lagres bare i denne nettleseren. Vil du at hver elev skal se sin egen plan med Teams-oppgavene, bruker du Bemanning i <a href="/laererrom/kompetansemal/" style="color:var(--teacher-accent)">kompetansemålsregnskapet</a>.</p>
+  </div>
+  <div id="app"></div>
+</main>
+<script src="/assets/teams-eksport.js?v=1"></script>
+<script src="/assets/bemanning-tavle.js?v=1"></script>
+<script src="tavle.js?v=1"></script>
+</body>
+</html>
