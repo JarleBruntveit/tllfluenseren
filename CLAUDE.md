@@ -20,6 +20,9 @@ Elever ved flere skoler bruker siden. Skriv alltid på **bokmål**, og forklar f
   filen og ber om publisering: legg den i `arbeidsplan/planer.enc.js` (sjekk at den starter med `window.ARBEIDSPLANER` og ikke inneholder
   lesbare navn), PR og flett uten skjermbilde. Elevene åpner planen på `/arbeidsplan/`. Enkel tavle uten elevdata i repoet:
   `laererrom/bemanningstavle/` (localStorage), felles A3-tavle i `assets/bemanning-tavle.js/.css`.
+- **Samtaler** (fane i kompetansemålsregnskapet, `samtaler.js`): oppstartsamtale/trekantsamtale som avkrysningsliste per elev
+  (punktene kan tilpasses, også som klasseliste med elever i kolonner) og samtalelogg med avtaler og oppfølging. Vises også på elevkortet.
+  Alt ligger i det krypterte registeret. Ingen helseopplysninger – skjemaene minner om det.
 - Felles filer i `assets/`: `elevflyt.css`, `global-footer.js`, `ressurser.js/.css`, `styles.css`, `vendor/` (Three.js, jsPDF, docx).
 
 ## TLL-kapitlene (viktigst)
