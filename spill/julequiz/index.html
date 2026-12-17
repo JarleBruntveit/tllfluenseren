@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julequiz 2026 – TLLfluenseren</title>
+<meta name="description" content="Julequiz med spørsmål om fag, jul, årets nyheter og litt av hvert. Spill alene eller som lagkonkurranse på storskjerm.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/footer-info.css">
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="julequiz.css?v=1">
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><a class="tll-skip" href="#tll-main">Hopp til innhold</a><div class="jq-sno" aria-hidden="true"></div><div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/" aria-label="TLLfluenseren forside"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/spill/" aria-current="page">Spill</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main class="page-content jq-side" id="tll-main" tabindex="-1">
+<div class="jq-hero"><div class="kicker">Spill · 10–20 min</div><h1>Julequiz 2026 🎄</h1>
+<p>22 spørsmål om faget, jul, årets nyheter og litt av hvert. Spill alene og samle poeng, eller kjør lagkonkurranse på storskjerm i klasserommet.</p></div>
+<div id="jq-app" class="jq-app"><noscript>Julequizen trenger JavaScript.</noscript></div>
+
+<details class="jq-laerer">
+<summary>For læreren: slik fungerer poeng og svar</summary>
+<ul>
+<li><b>Spill alene:</b> Riktig svar gir 100 poeng pluss opptil 50 i tidsbonus (maks 3300). Eleven ser riktig svar og en kort forklaring etter hvert spørsmål. Til slutt vises navn, poeng, antall riktige og en kontrollkode. Elevene tar skjermbilde eller leverer i Teams.</li>
+<li><b>Lagkonkurranse:</b> Du viser quizen på storskjerm. Lagene skriver A, B, C eller D på ark eller minitavle. Trykk «Vis riktig svar», kryss av lagene som hadde rett og gå videre. De tre siste spørsmålene gir dobbel poeng.</li>
+<li>Spørsmålene og svaralternativene kommer i ny rekkefølge hver gang. Riktig svar står ikke i klartekst i kildekoden.</li>
+<li>Ingenting sendes fra elevens maskin. Navnet lagres bare i nettleseren.</li>
+</ul>
+<form id="jq-sjekk" class="jq-sjekk">
+<h3>Sjekk en kontrollkode</h3>
+<div class="jq-sjekk-felt">
+<label>Navn <input name="navn" required autocomplete="off"></label>
+<label>Poeng <input name="poeng" inputmode="numeric" required></label>
+<label>Riktige <input name="rette" inputmode="numeric" required></label>
+<label>Kode <input name="kode" maxlength="4" required autocomplete="off"></label>
+</div>
+<button class="btn" type="submit">Sjekk</button> <output aria-live="polite"></output>
+</form>
+</details>
+<p><a href="/spill/">← Tilbake til Spill</a></p>
+</main></div>
+<script src="sporsmal.js?v=1"></script>
+<script src="julequiz.js?v=1"></script>
+</body></html>
