@@ -71,7 +71,7 @@
     return () => Math.max(0, (slutt - Date.now()) / 1000);
   }
   const tidHtml = sek => `<div class="qz-tid" role="timer" aria-label="Tid igjen"><span class="qz-tid-tall">${sek}</span><div class="qz-tid-bar"><div class="qz-tid-fyll"></div></div></div>`;
-  function vis(html, fokus) { app.innerHTML = html; const f = app.querySelector(fokus || 'h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus(); } }
+  function vis(html, fokus) { app.innerHTML = html; if (fokus === false) return; const f = app.querySelector(fokus || 'h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus(); } }
 
   /* Stokker svaralternativene, men beholder riktig svar (tf beholder Sant/Usant-rekkefølgen). */
   function klargjor(q) {
@@ -91,7 +91,7 @@
       <div class="qz-valg">
       <button class="qz-modus" data-m="solo"><span class="qz-ikon" aria-hidden="true">🧑‍💻</span><h2>Alene</h2><p>Svar på din egen PC eller mobil. Raske, riktige svar gir mest poeng. Til slutt får du poengsum og kontrollkode som du viser læreren.</p><span class="go">Velg innstillinger →</span></button>
       <button class="qz-modus" data-m="lag"><span class="qz-ikon" aria-hidden="true">📺</span><h2>Hele klassen på storskjerm</h2><p>Læreren viser spørsmålene på tavla. Lagene skriver svaret (A–D) på ark eller minitavle, og læreren gir poeng etter hvert spørsmål.</p><span class="go">Velg innstillinger →</span></button>
-      </div>`, '.qz-modus');
+      </div>`, false);
     app.querySelectorAll('.qz-modus').forEach(b => b.addEventListener('click', () => innstillinger(b.dataset.m)));
   }
 
