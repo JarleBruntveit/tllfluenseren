@@ -121,13 +121,15 @@
     const caseKort = cs
       ? `<a class="sp-card" href="${cs.startsWith('/') ? cs : '/spill/minispill/?s=' + cs}"><div class="sp-chips"><span class="sp-chip fase">Langt</span><span class="sp-chip">10–20 min</span></div><h3><span aria-hidden="true">🧭</span> Case: ${esc(CASENAVN[cs] || cs)}</h3><p>${cs.startsWith('/') ? 'Start din egen bedrift, velg oppdrag og regn på økonomien – over én eller flere økter.' : 'Du får en rolle i en bedrift, tar valg og får tilbakemelding. Lever rapporten i Teams til slutt.'}</p><span class="sp-go">Spill →</span></a>`
       : `<div class="sp-card kj-av" aria-disabled="true"><div class="sp-chips"><span class="sp-chip">10–20 min</span></div><h3><span aria-hidden="true">🧭</span> Case-spill</h3><p>Et lengre situasjonsspill til dette kapitlet kommer.</p></div>`;
+    const quizKort = d.sp.length >= 5
+      ? `<a class="sp-card" href="/spill/quiz/kapittel/?k=${k.id}"><div class="sp-chips"><span class="sp-chip fase">Quiz</span><span class="sp-chip">10–30 min</span></div><h3><span aria-hidden="true">❓</span> Kapittelquiz</h3><p>Velg temaer og nivå. Spill alene med poeng og kontrollkode, eller kjør quiz for hele klassen på storskjerm.</p><span class="sp-go">Start quiz →</span></a>` : '';
     const kamp = kanSpille(d, 'klassekamp')
       ? `<a class="sp-card" href="?k=${k.id}&g=klassekamp"><div class="sp-chips"><span class="sp-chip fase">Storskjerm</span><span class="sp-chip">10–30 min</span></div><h3><span aria-hidden="true">🏆</span> Klassekamp</h3><p>For læreren: lag mot lag på tavla. Quizspørsmål og «forklar begrepet», med poengtavle.</p><span class="sp-go">Start →</span></a>` : '';
     app.innerHTML = `${topp(k)}<div class="kicker">${esc(k.fagNavn)} · kapittel ${k.nr}</div>
       <h1>Spill: ${esc(K.kortTittel || K.tittel)}</h1>
       <p class="sp-lead">${d.par.length} begreper og koblinger, ${d.sp.length} spørsmål, ${d.sort.length} sorteringer og ${d.rekke.length} rekkefølger fra kapitlet er med i spillene.</p>
       <h2 class="kj-h">Kjappe spill</h2><div class="sp-grid">${kort}</div>
-      <h2 class="kj-h">Lengre spill</h2><div class="sp-grid">${caseKort}${kamp}</div>
+      <h2 class="kj-h">Lengre spill</h2><div class="sp-grid">${quizKort}${caseKort}${kamp}</div>
       <p class="sp-small">Rekordene dine lagres bare i denne nettleseren. <a href="${k.sti}">Tilbake til kapitlet →</a></p>`;
   }
   function rekordTekst(k, g) {

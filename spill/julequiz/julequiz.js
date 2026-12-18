@@ -40,7 +40,7 @@
     return () => Math.max(0, (slutt - Date.now()) / 1000);
   }
   const tidHtml = sek => `<div class="jq-tid" role="timer" aria-label="Tid igjen"><span class="jq-tid-tall">${sek}</span><div class="jq-tid-bar"><div class="jq-tid-fyll"></div></div></div>`;
-  function vis(html, fokus) { app.innerHTML = html; const f = app.querySelector(fokus || 'h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: false }); } }
+  function vis(html, fokus) { app.innerHTML = html; if (fokus === false) return; const f = app.querySelector(fokus || 'h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: false }); } }
 
   /* ---------- Startvalg ---------- */
   function start() {
@@ -48,7 +48,7 @@
     vis(`<div class="jq-valg">
       <button class="jq-modus" data-m="solo"><span class="jq-ikon" aria-hidden="true">🧑‍💻</span><h2>Spill alene</h2><p>Svar på din egen PC eller mobil. Raske, riktige svar gir mest poeng. Til slutt får du poengsum og kontrollkode som du viser læreren.</p><span class="go">Start →</span></button>
       <button class="jq-modus" data-m="lag"><span class="jq-ikon" aria-hidden="true">📺</span><h2>Lagkonkurranse på storskjerm</h2><p>Læreren viser spørsmålene på tavla. Lagene skriver svaret (A–D) på ark eller tavle, og læreren gir poeng etter hvert spørsmål.</p><span class="go">Sett opp lagene →</span></button>
-    </div>`, '.jq-modus');
+    </div>`, false);
     app.querySelectorAll('.jq-modus').forEach(b => b.addEventListener('click', () => b.dataset.m === 'solo' ? soloOppsett() : lagOppsett()));
   }
 

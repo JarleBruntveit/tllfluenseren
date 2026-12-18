@@ -4,7 +4,7 @@
 .jq-app{margin:28px 0}
 .jq-valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .jq-modus{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);transition:border-color .15s,transform .15s}
-.jq-modus:hover{border-color:#4d6579;transform:translateY(-2px)}
+.jq-modus:hover{border-color:var(--accent);background:var(--panel2);transform:translateY(-2px)}
 .jq-modus:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .jq-modus h2{margin:.3em 0}.jq-modus p{color:var(--muted);line-height:1.6}
 .jq-modus .go{color:var(--accent);font-weight:800}.jq-ikon{font-size:34px}

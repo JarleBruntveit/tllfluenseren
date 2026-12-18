@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – TLLfluenseren</title>
+<meta name="description" content="Quiz til alle kapitler i TLL og Bransjelære, repetisjonsquiz og temaquiz. Spill alene eller som klassekonkurranse på storskjerm.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/footer-info.css">
+<link rel="stylesheet" href="/assets/global-footer.css"><script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="felles/quiz.css?v=2">
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><a class="tll-skip" href="#tll-main">Hopp til innhold</a><div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/" aria-label="TLLfluenseren forside"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/spill/" aria-current="page">Spill</a><a href="/video/">Video</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main class="page-content qz-side" id="tll-main" tabindex="-1">
+<p><a href="/spill/">← Spill</a></p>
+<div class="qz-hero"><div class="kicker">Spill · Quiz</div><h1>Quiz</h1>
+<p>Test deg selv alene, eller kjør quiz for hele klassen på storskjerm. Velg kapittel, nivå og temaer – spørsmålene hentes fra kapitlene på siden.</p></div>
+<div id="qz-rubrikk"><noscript>Quizene trenger JavaScript.</noscript></div>
+<details class="qz-laerer">
+<summary>For læreren: slik fungerer poeng og svar</summary>
+<ul>
+<li><b>Alene:</b> 20 sekunder per spørsmål. Riktig svar gir 100 poeng pluss opptil 50 i tidsbonus. Eleven ser riktig svar og forklaring etter hvert spørsmål, og får til slutt en resultatboks med quiz-id, poeng, antall riktige og kontrollkode.</li>
+<li><b>Hele klassen:</b> Vis quizen på storskjerm. Lagene skriver A, B, C eller D på ark eller minitavle (sant/usant: A eller B). Trykk «Vis riktig svar», kryss av lagene som hadde rett og gå videre. De tre siste spørsmålene gir dobbel poeng.</li>
+<li><b>Kategorier:</b> I en kapittelquiz er kategoriene kapitlets temaer (A-01, A-02 …). I en repetisjonsquiz er kategoriene kapitlene. Du kan velge bort kategorier og velge nivå.</li>
+<li>Spørsmålene kommer fra quiz- og sant/usant-oppgavene i kapitlene, så nye oppgaver i et kapittel kommer automatisk med. Ingenting sendes fra elevens maskin.</li>
+</ul>
+<form id="qz-sjekk" class="qz-sjekk">
+<h3>Sjekk en kontrollkode</h3>
+<div class="qz-sjekk-felt qz-sjekk-5">
+<label>Navn <input name="navn" required autocomplete="off"></label>
+<label>Quiz <input name="quiz" required autocomplete="off" placeholder="kap5-15-alle"></label>
+<label>Poeng <input name="poeng" inputmode="numeric" required></label>
+<label>Riktige <input name="rette" inputmode="numeric" required></label>
+<label>Kode <input name="kode" maxlength="4" required autocomplete="off"></label>
+</div>
+<button class="btn" type="submit">Sjekk</button> <output aria-live="polite"></output>
+<p class="qz-hint">Julequizen har egen kodesjekk nederst på julequizsiden.</p>
+</form>
+</details>
+</main></div>
+<script src="felles/quizer.js?v=1"></script>
+<script src="felles/rubrikk.js?v=1"></script>
+</body></html>
