@@ -6,7 +6,7 @@
   'use strict';
   const ALLE = window.JULEQUIZ || [];
   const SOLO_TID = 20;          // sekunder per spørsmål når man spiller alene
-  const LAG_TID = 30;           // sekunder per spørsmål på storskjerm
+  const LAG_TID = 20;           // sekunder per spørsmål på storskjerm
   const KAT = { fag: '🚛 Fag', jul: '🎄 Jul', nyheter: '📰 Årets nyheter', div: '🎲 Litt av hvert' };
   const BOKST = ['A', 'B', 'C', 'D'];
   const app = document.getElementById('jq-app');
