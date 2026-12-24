@@ -95,7 +95,7 @@ const M = { // kode: tilbakemelding til eleven
   monster: 'Økningen er riktig. Sjekk hvor mange ganger den legges til etter figur 1.'
 };
 const felle = (o, a) => { const u = {}; for (const [k, v] of o) { const n = typeof k === 'number' ? String(rund(k)) : k; if (n !== String(a) && !(n in u) && !(typeof k === 'number' && !isFinite(k))) u[n] = [v, M[v]]; } return u; };
-const lag = (q, a, hint, vis, steg, feller, mer) => { a = typeof a === 'number' ? rund(a) : a; return Object.assign({ q, a, hint, vis: vis || '', steg, feller: felle(feller || [], a) }, mer); };
+const lag = (q, a, hint, vis, steg, feller, mer) => { a = typeof a === 'number' ? rund(a) : a; hint = hint.replace(/(\S+) · (\S+)/g, '$1\u00a0·\u00a0$2'); return Object.assign({ q, a, hint, vis: vis || '', steg, feller: felle(feller || [], a) }, mer); };
 
 /* ---------- områdene ---------- */
 const TING = [['esker', 'skruer'], ['pakker', 'fotballkort'], ['brett', 'boller'], ['poser', 'klinkekuler'], ['hyller', 'spill']];
