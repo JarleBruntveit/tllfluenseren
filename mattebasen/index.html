@@ -61,6 +61,7 @@ dialog .k2{text-align:left;width:100%}
 /* voksne */
 .voks h2{margin-top:30px}.voks h3{margin-top:18px}.voks ul{padding-left:22px;margin:8px 0}.voks li{margin:6px 0}
 .tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.tab th,.tab td{text-align:left;padding:9px 8px 9px 0;border-top:1px solid var(--strek);vertical-align:top}.tab thead th{border:0;color:var(--svak);font-weight:600}
+.fk{border-top:1px solid var(--strek);padding:4px 0}.fk:first-child{border:0}.fk[open]{padding-bottom:18px}.fk summary{justify-content:flex-start}.fk summary::after{margin-left:auto}.fk small{font-size:14px;font-weight:600;background:var(--lys);color:#10223a;border-radius:6px;padding:1px 8px}
 @media(min-width:600px){main{padding-top:44px}h1{font-size:44px}.miks{gap:10px}.kan i{height:38px}.kan span{font-size:20px}.panel{padding:28px}.alt{grid-template-columns:repeat(3,minmax(0,1fr))}.tast{max-width:380px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{:root{color-scheme:light}body{background:#fff}.ikkeprint{display:none!important}.panel{padding:0}}
@@ -70,11 +71,11 @@ dialog .k2{text-align:left;width:100%}
 <main id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <noscript><p style="padding:20px">Denne siden trenger JavaScript.</p></noscript>
-<script src="oppgaver.js"></script>
+<script src="oppgaver.js?v=2"></script>
 <script>
 (() => {
 'use strict';
-const { O, F, T, brHtml, rund } = MATTE, KEY = 'mattebasen', KRAV = 5, DEL = 2, NDEL = O.length / DEL;
+const { O, F, T, B, brHtml, rund, prikker, stripe, linje } = MATTE, KEY = 'mattebasen', KRAV = 5, DEL = 2, NDEL = O.length / DEL;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $('#app'), dlg = $('#dlg');
 const OM = Object.fromEntries(O.map(o => [o.id, o]));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -266,6 +267,19 @@ function pause() {
 
 /* ---------- for voksne ---------- */
 const TRINN = { pm: '3. trinn', ga: '3. trinn', de: '3.–4. trinn', ds: '6.–7. trinn', br: '5. og 7. trinn', pr: '7. trinn', ne: '7. trinn', li: '3., 7. og 8. trinn' };
+// Forklaringer til voksne: si = måten å si det på, eks = eksempel steg for steg, unnga = vanlig felle når voksne hjelper
+const FORKLAR = {
+  pm: { si: 'Ta de største bitene først: hundrere, så tiere, så enere. Tenk gjerne penger.', eks: ['Oppgave: 47 + 38', 'Tierne: 40 + 30 = 70', 'Enerne: 7 + 8 = 15', 'Til sammen: 70 + 15 = 85'], unnga: 'Ikke start med «én i mente» hvis eleven ikke vet hva eneren betyr. Den er en hel tier.' },
+  ga: { si: '4 · 7 betyr fire grupper med sju. Bruk 5-gangen som trapp, og legg til resten.', eks: ['Oppgave: 4 · 7', '4 · 5 = 20 (de gule)', '4 · 2 = 8 (de blå)', '20 + 8 = 28'], vis: () => prikker(4, 7), unnga: 'Ikke spør ut gangetabellen på tid. Press gjør det vanskeligere å huske.' },
+  de: { si: 'Deling er gange baklengs. Spør: «Hvor mange ganger går 6 opp i 24?»', eks: ['Oppgave: 24 : 6', 'Snu det: 6 · ? = 24', '6 · 4 = 24', 'Svaret er 4'], vis: () => prikker(6, 4), unnga: 'Ikke begynn med lang divisjon på papir. Få sammenhengen med gange på plass først.' },
+  ds: { si: 'Tenk kroner og øre, eller meter og centimeter. Første siffer etter komma er tideler.', eks: ['Oppgave: Hva er størst av 0,5 og 0,35?', 'Skriv 0,5 som 0,50', '50 hundredeler er mer enn 35 hundredeler', '0,5 er størst'], unnga: 'Ikke les 0,35 som «null komma trettifem» uten å forklare. Da høres 35 større ut enn 5. Si «trettifem hundredeler».' },
+  br: { si: 'Tallet nederst sier hvor mange like deler noe er delt i. Tallet øverst sier hvor mange av dem du har.', eks: [`Oppgave: ${B(3, 4)} av 20`, 'Del 20 i fire like deler: 5 i hver', 'Du skal ha tre deler: 3 · 5 = 15'], vis: () => stripe(4, 3, '5'), unnga: 'Ikke gi en regel før tegningen. Tegn en stripe og del den opp, så blir det synlig hva tallene betyr.' },
+  pr: { si: 'Finn 10 % først. Det er å dele på 10. Bygg resten av det.', eks: ['Oppgave: 30 % av 200 kr', '10 % er 200 : 10 = 20 kr', '30 % er tre slike: 3 · 20 = 60 kr', 'Er det rabatt, trekker du fra: 200 − 60 = 140 kr'], vis: () => stripe(10, 3), unnga: 'Ikke hopp rett til 0,30 · 200. Det virker på kalkulator, men viser ikke hva prosent er.' },
+  ne: { si: 'Bruk et termometer eller en tallinje. Pluss går mot høyre, minus går mot venstre.', eks: ['Oppgave: −4 + 6', 'Start på −4', 'Fire hopp opp til 0', 'To hopp til: svaret er 2'], vis: () => linje(-6, 6, -4, 2), unnga: 'Ikke si «minus og minus blir pluss» om alt. Det gjelder når to minustegn står rett etter hverandre, som i 5 − (−3) = 8. Men −3 − 5 = −8.' },
+  li: { si: 'x er et tall som gjemmer seg. Likhetstegnet er en vekt: Gjør det samme på begge sider.', eks: ['Oppgave: 3x + 4 = 19', 'Ta bort 4 på begge sider: 3x&nbsp;=&nbsp;15', 'Del begge sider på 3: x = 5', 'Sjekk: 3 · 5 + 4 = 19'], unnga: 'Ikke si «flytt over og bytt fortegn». Det er lett å huske feil, og det forklarer ikke hvorfor.' }
+};
+const forklaringer = () => { const a = kartlagt().length && D.niv[anbefalt().id] < 4 ? anbefalt().id : null;
+  return O.map(o => { const f = FORKLAR[o.id]; return `<details class="fk"${o.id === a ? ' open' : ''}><summary>${o.navn}${o.id === a ? ' <small>anbefalt nå</small>' : ''}</summary><p>${f.si}</p>${f.vis ? f.vis() : ''}<div class="mld"><b>${f.eks[0]}</b><ol>${f.eks.slice(1).map(e => `<li>${e}</li>`).join('')}</ol></div><p><b>Unngå dette:</b> ${f.unnga}</p></details>`; }).join(''); };
 const TROR = ['', 'Usikker', 'Midt imellom', 'Ganske sikker'];
 const toppfeil = () => Object.entries(D.feil).sort((a, b) => b[1] - a[1]).slice(0, 5);
 function rapport() {
@@ -280,6 +294,7 @@ function voksen() {
   <h3>Tankefeil som går igjen</h3>${toppfeil().length ? `<ul>${toppfeil().map(([k, n]) => `<li>${F[k]} <span class="svak">(${n} ${n === 1 ? 'gang' : 'ganger'})</span></li>`).join('')}</ul>` : '<p>Ingen registrert ennå.</p>'}
   <div class="rad ikkeprint"><button class="k2" id="kop">Kopier rapporten</button><button class="k2" id="pr">Skriv ut</button></div>` : '<p>Oversikten fylles når første del av kartleggingen er gjort.</p>'}<p class="svak">Nivå 0–4 er et startpunkt for øving, ikke en diagnose eller en karakter. Hvert nivå bygger på få oppgaver, og siden justerer seg underveis.</p></section>
   <h2>Slik hjelper du</h2><ul><li>Avtal tid og lengde på forhånd: «én kort runde etter maten». Stopp mens det går bra.</li><li>Vær i samme rom de første rundene. Hjelp til med å komme i gang, ikke med svarene.</li><li>Ros det konkrete: «Du delte opp tallet», ikke «du er flink».</li><li>Ved feil: spør «hvordan tenkte du?» før du forklarer.</li><li>La blyant og papir ligge klart. Da slipper hodet å huske mellomregningen.</li><li>Vis fram «Dette har du lært her» når troen svikter.</li></ul>
+  <h2>Slik forklarer du det</h2><p>Trykk på et område. Bruk samme måte som siden, så slipper eleven å lære to metoder samtidig.</p><div class="panel" style="padding-block:6px">${forklaringer()}</div>
   <h2>Slik er siden laget</h2><ul><li>Én oppgave om gangen, korte økter og ingen klokke.</li><li>Kartleggingen er delt i fire deler på omtrent tre minutter.</li><li>Runden starter med noe som er klart fra før. Etter en bom kommer en lettere oppgave.</li><li>En kloss tennes etter fem riktige. Svar med hjelp teller halvt. Klosser slukkes aldri.</li></ul>
   <h2>Læreplanen</h2><p>Oppgavene bygger på <a href="https://www.udir.no/lk20/MAT01-06" rel="noopener">læreplan i matematikk 1.–10. trinn (MAT01‑06)</a>. Trinnene under viser omtrent hvor stoffet hører hjemme. Beskrivelsene er våre egne, ikke ordrette kompetansemål.</p><table class="tab"><tbody>${O.map(o => `<tr><th>${o.navn}</th><td>${TRINN[o.id]}</td></tr>`).join('')}</tbody></table><p class="svak">Siden dekker tall og algebra. Geometri, statistikk, funksjoner og programmering er ikke med.</p>
   <div class="ikkeprint"><h2>Navn og lagring</h2><p>Fremgangen ligger bare i denne nettleseren. På iPhone og iPad kan den bli slettet etter en uke uten bruk. Kopier derfor lenken under av og til. Den åpner siden med fremgangen på en hvilken som helst enhet. Del den bare med dem som skal se resultatene.</p>

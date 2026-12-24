@@ -166,5 +166,5 @@ const O = [
   { kan: 'løse likninger med x', g: () => { const x = R(2, 9), k = R(2, 5), b = R(1, 12); if (!R(0, 2)) return lag(`${k}x = ${k * x}<small>Hva er x?</small>`, x, `${k}x betyr ${k} · x. Hva må x være?`, '', [`${k} · x = ${k * x}`, `x = ${k * x} : ${k} = ${x}`], [[k * x - k, 'likmotsatt']]); return lag(`${k}x + ${b} = ${k * x + b}<small>Hva er x?</small>`, x, `Fjern ${b} først. Trekk fra ${b} på begge sider.`, '', [`Trekk fra ${b}: ${k}x = ${k * x}`, `Del på ${k}: x = ${x}`], [[k * x, 'likdel'], [k * x + 2 * b, 'likmotsatt']]); } },
   { kan: 'finne regelen i et mønster', g: () => { const d = R(2, 6), s = R(1, 7), f = i => s + d * (i - 1), n = P([6, 8, 10]); return lag(`Et mønster vokser slik:<br>${f(1)}, ${f(2)}, ${f(3)}, ${f(4)} …<small>Figur 1 har ${f(1)}. Hvor mange har figur ${n}?</small>`, f(n), `Hvor mye øker det hver gang? Fra figur 1 til figur ${n} er det ${n - 1} hopp.`, '', [`Det øker med ${d} hver gang.`, `Fra figur 1 til figur ${n} er det ${n - 1} hopp: ${n - 1} · ${d} = ${(n - 1) * d}`, `Start + hopp: ${s} + ${(n - 1) * d} = ${f(n)}`], [[n * d, 'monster'], [s + n * d, 'monster'], [(n - 1) * d, 'monster'], [f(n - 1), 'monster'], [f(5), 'monster']]); } } ] }
 ];
-rot.MATTE = { O, F, M, T, brHtml, rund };
+rot.MATTE = { O, F, M, T, B, brHtml, rund, prikker, stripe, linje };
 })(typeof window !== 'undefined' ? window : globalThis);
