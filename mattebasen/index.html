@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mattebasen</title>
+<link rel="icon" href="/favicon.svg">
+<!-- Skjult side: ikke i meny, søk eller sitemap. Ingen navn i koden – navnet kommer fra lenken (#Navn) og lagres bare på enheten.
+     Ingen besøksstatistikk på denne siden. -->
+<style>
+@font-face{font-family:Lex;src:url(lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#d5e3f3,#0f1b2d);--flate:light-dark(#fbfdff,#1a2a42);--blekk:light-dark(#10223a,#edf3fb);--svak:light-dark(#475a73,#a9bad0);--strek:light-dark(#b3c6dc,#34496a);--tom:light-dark(#bfd1e6,#243753);--lys:light-dark(#f2a900,#ffc233);--hand:light-dark(#1b45c4,#8fb0ff);--paahand:light-dark(#fff,#0f1b2d);--ok:light-dark(#0a6b45,#6fdcab);--okflate:light-dark(#d6f2e4,#143c30);--ikke:light-dark(#fff0c9,#463812)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--blekk);font:17px/1.5 Lex,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}h1{font-size:31px;letter-spacing:-.02em}h2{font-size:23px}h3{font-size:19px}
+p{margin:8px 0 0;text-wrap:pretty}.svak{color:var(--svak)}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blekk);outline-offset:3px}
+h1:focus,h2:focus,.q:focus{outline:0}
+.k{border:0;border-radius:14px;background:var(--hand);color:var(--paahand);font-weight:700;font-size:20px;min-height:58px;padding:12px 22px;width:100%}
+.k2{border:2px solid var(--strek);border-radius:14px;background:transparent;font-weight:600;min-height:50px;padding:10px 16px}
+.k:active,.k2:active{transform:translateY(1px)}
+.l{border:0;background:none;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--svak)}
+.panel{background:var(--flate);border-radius:20px;padding:20px;margin-top:18px}
+/* mikseren */
+.miks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:24px}
+.kan{border:0;background:none;padding:0 0 8px;display:flex;flex-direction:column;gap:5px;border-radius:12px;min-height:44px}
+.kan i{display:block;height:30px;border-radius:6px;background:var(--tom);position:relative;overflow:hidden}
+.kan i.paa{background:var(--lys)}.kan i b{position:absolute;inset:auto 0 0;background:var(--lys)}
+.kan i.ny{animation:tenn .7s both}@keyframes tenn{0%{background:var(--tom)}40%{background:var(--flate)}}
+.kan span{font-weight:800;font-size:17px;white-space:nowrap;text-align:center;padding:5px 0;border-radius:8px}
+.kan[aria-pressed=true] span{background:var(--blekk);color:var(--bg)}.kan:disabled{cursor:default}.kan:disabled[aria-pressed=false] span{color:var(--svak)}
+.valg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.valg button{border:2px solid var(--strek);background:transparent;border-radius:12px;padding:8px 2px;min-height:58px;font-weight:700;line-height:1.2}
+.valg small{display:block;font-weight:400;white-space:nowrap;font-size:14px;color:var(--svak)}
+.valg [aria-pressed=true]{border-color:var(--hand);box-shadow:inset 0 0 0 1px var(--hand)}
+.liste{list-style:none;margin:12px 0 0;padding:0}.panel>.liste:first-child{margin:-8px 0}.liste li{padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--strek)}.liste li:first-child{border:0}
+.liste li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;background:var(--lys)}
+summary{font-weight:700;font-size:19px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open]>summary::after{content:"–"}
+/* oppgave */
+.topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.prikk{display:flex;gap:5px;flex:1;justify-content:center}.prikk i{height:10px;flex:1;max-width:28px;border-radius:4px;background:var(--tom)}.prikk .f{background:var(--lys)}.prikk .n{background:var(--blekk)}
+.q{font-size:24px;font-weight:600;line-height:1.3;margin:0}.q.stor{font-size:42px;font-weight:600;letter-spacing:-.01em;line-height:1.25}.q small{display:block;font-size:18px;font-weight:400;letter-spacing:0;color:var(--svak);margin-top:6px;line-height:1.4}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.82em;margin:0 .1em}.br b{font-weight:inherit;border-bottom:.09em solid;padding:0 .2em .05em}.br i{font-style:normal;padding:.05em .2em 0}
+.tegn{display:block;width:100%;max-width:340px;max-height:230px;margin:14px 0 0}.tegn text{font:600 15px Lex,sans-serif;fill:var(--blekk)}.tegn .null{font-weight:800;font-size:18px}
+.f1{fill:var(--lys)}.f2{fill:var(--hand)}.f0{fill:transparent}.kant,.strek{stroke:var(--blekk);stroke-width:2}.bue{fill:none;stroke:var(--hand);stroke-width:3;stroke-linecap:round}
+.svar{height:64px;border:3px solid var(--strek);border-radius:14px;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:18px 0 10px}
+.svar:empty::before{content:"Svaret ditt";font-size:18px;font-weight:400;color:var(--svak)}
+.tast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tast button{border:0;border-radius:12px;background:var(--bg);font-size:25px;font-weight:700;height:52px}
+.alt{display:grid;gap:9px;margin-top:18px}.alt button{border:3px solid var(--strek);border-radius:14px;background:transparent;font-size:26px;font-weight:700;min-height:62px;padding:8px}
+.alt .r{border-color:var(--ok);background:var(--okflate)}.alt .brukt{opacity:.45}
+.mld{border-radius:14px;padding:13px 16px;margin-top:14px;background:var(--ikke)}.mld.ok{background:var(--okflate)}.mld b{display:block}
+.mld ol{margin:8px 0 0;padding-left:24px}.mld li{padding:3px 0}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.stk{display:grid;gap:10px;margin-top:18px}
+dialog{border:0;border-radius:20px;background:var(--flate);color:var(--blekk);padding:22px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:rgb(8 16 30/.6)}
+dialog .k2{text-align:left;width:100%}
+.pust{width:120px;height:120px;border-radius:50%;background:var(--lys);margin:26px auto;animation:pust 8s ease-in-out infinite}@keyframes pust{50%{transform:scale(1.35)}}
+/* voksne */
+.voks h2{margin-top:30px}.voks h3{margin-top:18px}.voks ul{padding-left:22px;margin:8px 0}.voks li{margin:6px 0}
+.tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.tab th,.tab td{text-align:left;padding:9px 8px 9px 0;border-top:1px solid var(--strek);vertical-align:top}.tab thead th{border:0;color:var(--svak);font-weight:600}
+@media(min-width:600px){main{padding-top:44px}h1{font-size:44px}.miks{gap:10px}.kan i{height:38px}.kan span{font-size:20px}.panel{padding:28px}.alt{grid-template-columns:repeat(3,minmax(0,1fr))}.tast{max-width:380px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{:root{color-scheme:light}body{background:#fff}.ikkeprint{display:none!important}.panel{padding:0}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<noscript><p style="padding:20px">Denne siden trenger JavaScript.</p></noscript>
+<script src="oppgaver.js"></script>
+<script>
+(() => {
+'use strict';
+const { O, F, T, brHtml, rund } = MATTE, KEY = 'mattebasen', KRAV = 5, DEL = 2, NDEL = O.length / DEL;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $('#app'), dlg = $('#dlg');
+const OM = Object.fromEntries(O.map(o => [o.id, o]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const navnOk = s => String(s || '').replace(/[^\p{L} -]/gu, '').trim().slice(0, 20);
+const tall = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
+
+/* ---------- lagring: bare på denne enheten ---------- */
+const tom = () => ({ v: 1, navn: '', lengde: 6, kart: {}, tro: {}, start: {}, niv: {}, pkt: {}, feil: {}, bom: {}, vant: {}, svar: {}, runder: 0 });
+function vask(x) { // tåler ødelagte eller fremmede data
+  const s = tom(); if (!x || typeof x !== 'object') return s;
+  s.navn = navnOk(x.navn); s.lengde = [4, 6, 10].includes(x.lengde) ? x.lengde : 6; s.runder = Math.floor(tall(x.runder, 0, 1e5));
+  for (const o of O) { const h = f => x[f] && x[f][o.id];
+    if (h('kart')) { s.kart[o.id] = 1; s.tro[o.id] = Math.floor(tall(h('tro'), 1, 3)); s.start[o.id] = Math.floor(tall(h('start'), 0, 4)); s.niv[o.id] = Math.floor(tall(h('niv'), 0, 4)); s.pkt[o.id] = tall(h('pkt'), 0, KRAV); }
+    o.n.forEach((_, i) => { const k = o.id + i; for (const f of ['bom', 'vant']) if (x[f] && x[f][k]) s[f][k] = 1; const a = x.svar && x.svar[k]; if (Array.isArray(a)) s.svar[k] = [0, 1, 2].map(j => Math.floor(tall(a[j], 0, 1e5))); }); }
+  for (const f in F) if (x.feil && x.feil[f]) s.feil[f] = Math.floor(tall(x.feil[f], 0, 1e5));
+  return s;
+}
+let D = tom(), lagres = true;
+try { D = vask(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+const lagre = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { lagres = false; } };
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fra64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+let innkommende = null;
+function lesLenke() {
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (h.startsWith('s=')) { try { innkommende = vask(JSON.parse(fra64(h.slice(2)))); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  else if (h) { const n = navnOk(h); if (n) { D.navn = n; lagre(); } }
+}
+lesLenke();
+const adr = () => location.origin + location.pathname;
+
+/* ---------- hvor er vi? ---------- */
+const kartlagt = () => O.filter(o => D.kart[o.id]), alt = () => kartlagt().length === O.length;
+const nesteDel = () => { const i = O.findIndex(o => !D.kart[o.id]); return i < 0 ? -1 : Math.floor(i / DEL); };
+// Anbefaling: laveste nivå først. Ved likhet vinner grunnlaget (rekkefølgen i O bygger oppover).
+const anbefalt = () => kartlagt().filter(o => D.niv[o.id] < 4).sort((a, b) => D.niv[a.id] - D.niv[b.id])[0] || kartlagt()[0];
+let valgt = null, nyTent = null;
+
+const kanSi = 'speechSynthesis' in window;
+function si(t) { try { const u = new SpeechSynthesisUtterance(t.replace(/<span class="br"><b>(.*?)<\/b><i>(.*?)<\/i><\/span>/g, ' $1 av $2 deler ').replace(/<[^>]+>/g, '. ').replace(/\u00a0/g, '').replace(/·/g, ' ganger ').replace(/ : /g, ' delt på ').replace(/−/g, ' minus ').replace(/(\d)x/g, '$1 x').replace(/=/g, ' er lik ')); u.lang = 'nb-NO'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function vis(html, fokus) { try { speechSynthesis.cancel(); } catch (e) {} tast = null; app.className = ''; app.innerHTML = html; scrollTo(0, 0); const f = fokus && $(fokus); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } }
+
+function mikser() {
+  return `<div class="miks" role="group" aria-label="Åtte områder i matte">${O.map(o => { const n = D.niv[o.id] || 0, k = D.kart[o.id], p = D.pkt[o.id] || 0;
+    return `<button class="kan" data-o="${o.id}" ${k ? '' : 'disabled'} aria-pressed="${!!k && valgt === o.id}" aria-label="${o.navn}: ${k ? n + ' av 4 klosser' : 'ikke sjekket ennå'}">${[3, 2, 1, 0].map(i => `<i class="${i < n ? 'paa' : ''}${nyTent === o.id + i ? ' ny' : ''}">${k && i === n && p ? `<b style="height:${p / KRAV * 100}%"></b>` : ''}</i>`).join('')}<span aria-hidden="true">${o.sym}</span></button>`; }).join('')}</div>`;
+}
+function hjem() {
+  const d = nesteDel(), hei = D.navn ? `Hei, ${esc(D.navn)}` : 'Hei', kl = kartlagt();
+  if (valgt && !D.kart[valgt]) valgt = null;
+  if (!valgt && kl.length) valgt = anbefalt().id;
+  const bevis = O.flatMap(o => o.n.slice(0, D.niv[o.id] || 0).map((n, i) => ({ t: n.kan, ny: D.vant[o.id + i] }))), nye = bevis.filter(b => b.ny);
+  let h = `<h1>${hei}</h1>`;
+  if (!kl.length) h += `<p>Her øver du på matte i korte runder. Først finner vi ut hva du kan fra før, så du slipper å øve på feil ting.</p>`;
+  else h += `<p>${bevis.length ? `Du har tent <b>${bevis.length} av 32</b> klosser.` : 'Klossene tennes når du får til ting.'}</p>`;
+  h += mikser();
+  if (d >= 0) h += `<section class="panel"><h2>${kl.length ? 'Fortsett å finne startpunktet' : 'Finn startpunktet ditt'}</h2><p>Del ${d + 1} av ${NDEL}: ${O.slice(d * DEL, d * DEL + DEL).map(o => o.navn.toLowerCase()).join(', og ')}. Ca. 3 minutter.</p>${kl.length ? '' : '<p class="svak">Ingen karakter og ingen klokke. «Vet ikke» er et helt greit svar.</p>'}<div class="stk"><button class="k" id="kart">Start del ${d + 1}</button></div></section>`;
+  if (kl.length) h += panel();
+  if (nye.length) h += `<section class="panel"><h2>Dette har du lært her</h2><p class="svak">Du fikk det ikke til på første sjekk. Nå kan du det.</p><ul class="liste">${nye.map(b => `<li>${b.t[0].toUpperCase() + b.t.slice(1)}</li>`).join('')}</ul></section>`;
+  if (bevis.length) h += `<details class="panel"><summary>Alt du kan (${bevis.length})</summary><ul class="liste">${bevis.map(b => `<li>Du kan ${b.t}.</li>`).join('')}</ul></details>`;
+  h += `<p style="text-align:center;margin-top:18px"><button class="l" id="voksen">For voksne</button></p>`;
+  vis(h); nyTent = null;
+  if ($('#kart')) $('#kart').onclick = () => startKart(d);
+  $$('.kan').forEach(b => b.onclick = () => { valgt = b.dataset.o; $$('.kan').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ov').outerHTML = panel(); bindPanel(); });
+  $('#voksen').onclick = voksen; if (kl.length) bindPanel();
+}
+function panel() {
+  const o = OM[valgt], n = D.niv[valgt], p = D.pkt[valgt], full = n >= 4, i = Math.min(n, 3), anb = anbefalt().id === valgt && !full;
+  const igjen = Math.ceil(KRAV - p);
+  return `<section class="panel" id="ov"><h2>${o.navn}</h2><p>${full ? 'Alle fire klossene er tent. Du kan friske opp når du vil.' : `Neste kloss: <b>${o.n[i].kan}</b>.${p ? ` ${igjen} riktige igjen.` : ''}`}</p>${anb ? '<p class="svak">Dette lønner det seg å øve på nå. Trykk på en annen søyle hvis du heller vil det.</p>' : ''}
+  <div class="valg" role="group" aria-label="Hvor lang runde?">${[[4, 'Kort'], [6, 'Vanlig'], [10, 'Lang']].map(([a, t]) => `<button data-l="${a}" aria-pressed="${D.lengde === a}">${t}<small>${a} oppgaver</small></button>`).join('')}</div>
+  <button class="k" id="ovstart">Øv på ${o.navn.toLowerCase()}</button></section>`;
+}
+function bindPanel() {
+  $$('.valg [data-l]').forEach(b => b.onclick = () => { D.lengde = +b.dataset.l; lagre(); $$('.valg [data-l]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#ovstart').onclick = () => startRunde(valgt);
+}
+
+/* ---------- finne startpunktet ---------- */
+function startKart(d) {
+  const omr = O.slice(d * DEL, d * DEL + DEL).filter(o => !D.kart[o.id]), res = []; let i = 0;
+  const neste = () => i < omr.length ? tro(omr[i]) : ferdig();
+  const tro = o => {
+    vis(`<div class="topp"><button class="l" id="ut">Avslutt</button></div><section class="panel" style="margin:0"><h2>${o.navn}</h2><p>Hvor sikker føler du deg på dette?</p><div class="stk">${['Usikker', 'Midt imellom', 'Ganske sikker'].map((t, k) => `<button class="k2" data-t="${k + 1}">${t}</button>`).join('')}</div></section>`, 'h2');
+    $('#ut').onclick = hjem;
+    $$('[data-t]').forEach(b => b.onclick = () => sjekk(o, +b.dataset.t));
+  };
+  const sjekk = (o, t) => { // starter lavt når man er usikker, så første svar oftest blir en seier
+    let l = t === 1 ? 0 : 1, klart = -1, bom = 0, nr = 0, tak = 4; const feil = {};
+    const slutt = () => { D.kart[o.id] = 1; D.tro[o.id] = t; D.start[o.id] = D.niv[o.id] = klart + 1; D.pkt[o.id] = 0; for (let k = klart + 1; k < 4; k++) D.bom[o.id + k] = 1; for (const f in feil) D.feil[f] = (D.feil[f] || 0) + feil[f]; lagre(); res.push(o); i++; neste(); };
+    const spor = () => { nr++; oppgave({ t: o.n[l].g(), kart: true, tittel: o.navn, topp: `Oppgave ${nr}`, ut: hjem, ferdig: r => {
+      if (r.kode) feil[r.kode] = (feil[r.kode] || 0) + 1;
+      if (r.ok) { klart = Math.max(klart, l); bom = 0; l++; return l >= tak ? slutt() : spor(); }
+      if (!r.vetikke && bom === 0) { bom = 1; return spor(); } // ett bom kan være slurv: prøv nivået én gang til
+      bom = 0; tak = l; if (l === 0 || klart >= l - 1) return slutt(); l--; spor(); } }); };
+    spor();
+  };
+  const ferdig = () => {
+    const over = res.filter(o => D.tro[o.id] === 1 && D.niv[o.id] >= 2 || D.tro[o.id] === 2 && D.niv[o.id] >= 3), n = res.reduce((s, o) => s + D.niv[o.id], 0), m = nesteDel();
+    valgt = null;
+    vis(`<h1>Del ${d + 1} er ferdig</h1>${over.length ? `<p>Du kan mer enn du trodde i <b>${over.map(o => o.navn.toLowerCase()).join(' og ')}</b>.</p>` : n ? `<p>Du tente ${n} ${n === 1 ? 'kloss' : 'klosser'} på det du kunne fra før.</p>` : '<p>Nå vet vi hvor du skal starte. Da slipper du oppgaver som er for vanskelige.</p>'}${mikser()}
+    <section class="panel"><ul class="liste">${res.map(o => D.niv[o.id] ? `<li>${o.navn}: Du kan ${o.n[D.niv[o.id] - 1].kan}.</li>` : `<li>${o.navn}: Vi starter helt fra bunnen, sammen med hint.</li>`).join('')}</ul></section>
+    <div class="stk">${m >= 0 ? `<button class="k" id="mer">Ta del ${m + 1}</button><button class="k2" id="hj">Ta en pause</button>` : '<button class="k" id="hj">Se hva du bør øve på</button>'}</div>`, 'h1');
+    $$('.kan').forEach(b => b.disabled = true); $('#hj').onclick = hjem; if (m >= 0) $('#mer').onclick = () => startKart(m);
+  };
+  neste();
+}
+
+/* ---------- øvingsrunde ---------- */
+function startRunde(id) {
+  const o = OM[id], N = D.lengde, r = { tent: [], egne: 0, hint: 0, rettet: 0, gjort: 0, start: D.niv[id] }; let i = 0, bomrad = 0, lett = false;
+  const sikre = O.flatMap(x => x.n.slice(0, D.niv[x.id] || 0).map((_, l) => [x, l])).filter(([x, l]) => l >= D.niv[x.id] - 2);
+  const steg = () => {
+    if (i >= N) return oppsummer(false);
+    let x = o, l = Math.min(D.niv[id], 3), topp = `Oppgave ${i + 1} av ${N}`, tillegg = '';
+    if (i === 0 && sikre.length) { [x, l] = pick(sikre); tillegg = 'Oppvarming: Denne typen har du klart før.'; }
+    else if (lett && l > 0) { l--; tillegg = 'Vi tar en litt lettere for å få det på plass.'; }
+    oppgave({ t: x.n[l].g(), tittel: x.navn, topp, tillegg, nr: i, N, ut: () => r.gjort ? oppsummer(true) : hjem(), bytt: () => { lett = true; steg(); }, ferdig: s => {
+      i++; r.gjort++; const k = x.id + l, a = D.svar[k] = D.svar[k] || [0, 0, 0];
+      a[s.ok ? (s.hjelp ? 1 : 0) : 2]++; if (s.kode) D.feil[s.kode] = (D.feil[s.kode] || 0) + 1;
+      if (s.ok) { if (s.hjelp) { s.bommet ? r.rettet++ : r.hint++; } else r.egne++; }
+      lett = false; if (x === o && l === Math.min(D.niv[id], 3)) { if (s.ok) bomrad = 0; else { bomrad++; lett = true; }
+        if (s.ok && D.niv[id] < 4) { D.pkt[id] += s.hjelp ? .5 : 1; if (D.pkt[id] >= KRAV) { const kk = id + D.niv[id]; if (D.bom[kk]) D.vant[kk] = 1; nyTent = kk; r.tent.push(o.n[D.niv[id]].kan); D.niv[id]++; D.pkt[id] = 0; } } }
+      lagre(); steg(); } });
+  };
+  const oppsummer = tidlig => {
+    D.runder++; lagre(); const l = [];
+    if (r.egne) l.push(`${r.egne} ${r.egne === 1 ? 'oppgave' : 'oppgaver'} helt på egen hånd`);
+    if (r.hint) l.push(`${r.hint} med hint. Det er god strategi å bruke hjelp`);
+    if (r.rettet) l.push(`${r.rettet} der du bommet først, og så fant det ut`);
+    const full = D.niv[id] >= 4, igjen = Math.ceil(KRAV - D.pkt[id]), helt = r.tent.length;
+    vis(`<h1>${helt ? 'Du tente en ny kloss' : tidlig ? 'Lagret. Bra du stoppet i tide' : 'Runden er ferdig'}</h1>${helt ? `<p>Nå kan du <b>${r.tent.join(', og ')}</b>.</p>` : ''}${mikser()}
+    <section class="panel">${l.length ? `<h2>Dette klarte du</h2><ul class="liste">${l.map(t => `<li>${t}.</li>`).join('')}</ul>` : `<h2>Dette var en tung runde</h2><p>Det betyr bare at oppgavene var for vanskelige akkurat nå. Neste runde begynner lettere.</p>`}${full ? '' : `<p style="margin-top:14px">${igjen} riktige igjen til neste kloss: ${o.n[D.niv[id]].kan}.</p>`}</section>
+    <div class="stk"><button class="k" id="hj">Ferdig for nå</button><button class="k2" id="en">En runde til</button></div>${r.gjort >= 6 ? '<p class="svak" style="margin-top:14px">Tips: Reis deg og rør på deg i ett minutt før neste runde.</p>' : ''}`, 'h1');
+    $$('.kan').forEach(b => b.disabled = true); nyTent = null; $('#hj').onclick = () => { valgt = null; hjem(); }; $('#en').onclick = () => startRunde(id);
+  };
+  steg();
+}
+
+/* ---------- én oppgave om gangen ---------- */
+let tast = null;
+addEventListener('keydown', e => { if (!tast || dlg.open || e.ctrlKey || e.metaKey || e.altKey) return; const m = { '.': ',', '-': '−', Backspace: '⌫' }, t = m[e.key] || e.key; if (/^[0-9,−⌫]$/.test(t)) { e.preventDefault(); tast(t); } else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); tast('ok'); } });
+const RIKTIG = ['Riktig.', 'Stemmer.', 'Ja, der satt den.', 'Helt rett.'];
+function oppgave(c) {
+  const t = c.t, stor = !t.opts && t.q.replace(/<small>.*/, '').replace(/<[^>]+>/g, '').length < 17;
+  let v = '', hjelp = 0, bom = 0, kode = null, last = false;
+  const prikk = c.N ? `<div class="prikk" role="img" aria-label="${c.topp}">${Array.from({ length: c.N }, (_, i) => `<i class="${i < c.nr ? 'f' : i === c.nr ? 'n' : ''}"></i>`).join('')}</div>` : `<b>${c.topp}</b>`;
+  vis(`<div class="topp"><button class="l" id="ut">Avslutt</button>${prikk}${kanSi ? '<button class="l" id="les">Les opp</button>' : ''}</div>
+  <section class="panel" style="margin:0"><p class="svak" style="margin:0 0 8px">${c.tillegg || c.tittel}</p><div class="q${stor ? ' stor' : ''}">${t.q}</div>${t.fig || ''}
+  <div id="hj" aria-live="polite"></div>
+  <div id="mld" aria-live="polite"></div>
+  <div id="felt">${t.opts ? `<div class="alt">${t.opts.map((o, i) => `<button data-i="${i}" ${/^\d+\/\d+$/.test(o) ? `aria-label="${o.replace('/', ' av ')}"` : ''}>${brHtml(o)}</button>`).join('')}</div>` : `<div class="svar" id="sv" aria-live="polite"></div><div class="tast">${['1', '2', '3', '4', '5', '6', '7', '8', '9', c.tittel === 'Negative tall' ? '−' : ',', '0', '⌫'].map(k => `<button data-k="${k}" ${k === '⌫' ? 'aria-label="Slett siste"' : k === '−' ? 'aria-label="Minus"' : k === ',' ? 'aria-label="Komma"' : ''}>${k}</button>`).join('')}</div><button class="k" id="sj" style="margin-top:10px">Sjekk</button>`}</div>
+  <div class="rad" id="rad">${c.kart ? '<button class="k2" id="vi" style="grid-column:1/-1">Vet ikke</button>' : '<button class="k2" id="hint">Hint</button><button class="k2" id="fast">Står du fast?</button>'}</div></section>`, '.q');
+  $('#ut').onclick = c.ut; if ($('#les')) $('#les').onclick = () => si(t.si || t.q);
+  const gaVidere = r => { last = true; tast = k => { if (k === 'ok') c.ferdig(r); }; $('#rad').innerHTML = `<button class="k" id="ne" style="grid-column:1/-1">Neste</button>`; const n = $('#ne'); n.onclick = () => c.ferdig(r); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); };
+  const mld = (h, ok) => { $('#mld').innerHTML = `<div class="mld${ok ? ' ok' : ''}">${h}</div>`; $('#mld').scrollIntoView({ block: 'nearest' }); };
+  const losning = `<ol>${t.steg.map(s => `<li>${s}</li>`).join('')}</ol>`;
+  const svarHtml = typeof t.a === 'number' ? T(t.a) : brHtml(t.a);
+  const lukk = () => { $$('.alt button').forEach(b => { b.disabled = true; if (t.opts[+b.dataset.i] === t.a) b.classList.add('r'); }); if (!t.opts) { $('.tast').remove(); $('#sj').remove(); } };
+  const svar = (s, knapp) => {
+    if (last) return; const n = String(s), ok = typeof t.a === 'number' ? Math.abs(s - t.a) < 1e-9 : s === t.a, f = ok ? null : t.feller[n];
+    if (f && !kode) kode = f[0];
+    if (c.kart) { if (ok) { lukk(); mld(`<b>${pick(RIKTIG)}</b>`, 1); } else { $('#felt').querySelectorAll('button').forEach(b => b.disabled = true); mld('<b>Notert.</b>Denne typen kan du øve på senere.'); } return gaVidere({ ok, kode }); }
+    if (ok) { lukk(); mld(`<b>${bom ? 'Der fant du det ut.' : pick(RIKTIG)}</b>${t.steg[t.steg.length - 1]}`, 1); return gaVidere({ ok, hjelp: hjelp || bom, bommet: bom, kode }); }
+    bom++;
+    if (bom === 1 && !(t.opts && t.opts.length < 3)) { if (knapp) { knapp.disabled = true; knapp.classList.add('brukt'); } else { v = ''; $('#sv').textContent = ''; } mld(`<b>Ikke ennå. Prøv en gang til.</b>${f ? f[1] : t.hint}`); return; }
+    lukk(); $('.svar') && $('.svar').remove(); mld(`<b>Svaret er ${svarHtml}. Slik kan du tenke:</b>${losning}`); gaVidere({ ok: false, hjelp, bommet: bom, kode });
+  };
+  if (t.opts) $$('.alt button').forEach(b => b.onclick = () => svar(t.opts[+b.dataset.i], b));
+  else { tast = k => { if (last) return; if (k === 'ok') { if (/\d/.test(v)) svar(rund(parseFloat(v.replace(',', '.').replace('−', '-')))); return; } if (k === '⌫') v = v.slice(0, -1); else if (k === '−') v = v[0] === '−' ? v.slice(1) : '−' + v; else if (k === ',' && (v.includes(',') || !/\d/.test(v))) return; else if (v.length < 8) v += k; $('#sv').textContent = v; };
+    $$('.tast button').forEach(b => b.onclick = () => tast(b.dataset.k)); $('#sj').onclick = () => tast('ok'); }
+  if (c.kart) { $('#vi').onclick = () => { lukk(); $('.svar') && $('.svar').remove(); $$('.r').forEach(b => b.classList.remove('r')); mld('<b>Greit å vite.</b>Da begynner vi med noe som passer bedre.'); gaVidere({ ok: false, vetikke: true }); }; return; }
+  const gihint = () => { hjelp++; $('#hj').innerHTML = `<div class="mld">${t.hint}${hjelp > 1 && t.vis ? t.vis : ''}${hjelp > 1 && !t.vis ? `<br>Første steg: ${t.steg[0]}` : ''}</div>`; const b = $('#hint'); if (hjelp > 1) b.disabled = true; else b.textContent = t.vis ? 'Vis tegning' : 'Vis første steg'; };
+  $('#hint').onclick = gihint;
+  $('#fast').onclick = () => fast({ vis: () => { if (last) return; lukk(); $('.svar') && $('.svar').remove(); mld(`<b>Svaret er ${svarHtml}. Slik kan du tenke:</b>${losning}`); gaVidere({ ok: false, hjelp: 1, kode }); }, lett: c.bytt, stopp: c.ut, les: () => si(t.si || t.q) });
+}
+function dialog(h) { dlg.innerHTML = h; if (!dlg.open) dlg.showModal(); }
+function fast(c) {
+  dialog(`<h2 id="dt">Hva stopper deg?</h2><div class="stk">${kanSi ? '<button class="k2" data-v="les">Jeg skjønner ikke hva det står. Les det opp</button>' : ''}<button class="k2" data-v="vis">Jeg vet ikke hvordan. Vis meg</button><button class="k2" data-v="lett">Den er for vanskelig. Gi meg en lettere</button><button class="k2" data-v="pause">Hodet er et annet sted. Ett minutts pause</button><button class="k2" data-v="stopp">Jeg er ferdig for nå. Lagre og stopp</button></div><button class="l" data-v="">Tilbake til oppgaven</button>`);
+  dlg.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'pause') return pause(); dlg.close(); if (v) c[v](); });
+}
+let ur = null; dlg.addEventListener('close', () => { clearInterval(ur); ur = null; });
+function pause() {
+  const slutt = Date.now() + 60000;
+  dialog(`<h2 id="dt">Pause</h2><p>${pick(['Reis deg og strekk armene mot taket.', 'Gå en runde i rommet.', 'Ta ti knebøy, eller hent et glass vann.'])} Oppgaven venter på deg.</p><div class="pust" aria-hidden="true"></div><p class="svak" style="text-align:center" id="tid">60 sekunder</p><div class="stk"><button class="k" id="tb">Jeg er klar</button></div>`);
+  $('#tb').onclick = () => dlg.close(); clearInterval(ur);
+  ur = setInterval(() => { const s = Math.max(0, Math.round((slutt - Date.now()) / 1000)), e = $('#tid'); if (!e) return clearInterval(ur); e.textContent = s ? `${s} sekunder` : 'Klar når du er klar'; if (!s) clearInterval(ur); }, 1000);
+}
+
+/* ---------- for voksne ---------- */
+const TRINN = { pm: '3. trinn', ga: '3. trinn', de: '3.–4. trinn', ds: '6.–7. trinn', br: '5. og 7. trinn', pr: '7. trinn', ne: '7. trinn', li: '3., 7. og 8. trinn' };
+const TROR = ['', 'Usikker', 'Midt imellom', 'Ganske sikker'];
+const toppfeil = () => Object.entries(D.feil).sort((a, b) => b[1] - a[1]).slice(0, 5);
+function rapport() {
+  return [`Mattebasen${D.navn ? ' – ' + D.navn : ''}, ${new Date().toLocaleDateString('nb-NO')}`, `Runder øvd: ${D.runder}`, '', ...O.map(o => D.kart[o.id] ? `${o.navn}: nivå ${D.niv[o.id]} av 4 (start ${D.start[o.id]}, følte seg: ${TROR[D.tro[o.id]].toLowerCase()})${D.niv[o.id] < 4 ? '. Neste: ' + o.n[D.niv[o.id]].kan : ''}` : `${o.navn}: ikke kartlagt`), '', 'Tankefeil som går igjen:', ...(toppfeil().length ? toppfeil().map(([k, n]) => `- ${F[k]} (${n})`) : ['- Ingen registrert ennå'])].join('\n');
+}
+function voksen() {
+  const kl = kartlagt(), over = kl.filter(o => D.tro[o.id] === 1 && D.start[o.id] >= 2);
+  vis(`<div class="voks"><button class="l ikkeprint" id="tb">Tilbake</button><h1>For voksne</h1>
+  ${lagres ? '' : '<div class="mld"><b>Nettleseren lagrer ikke.</b>Slå av privat modus, ellers forsvinner fremgangen.</div>'}
+  <section class="panel"><h2 style="margin:0">Oversikt</h2>${kl.length ? `<table class="tab"><thead><tr><th>Område</th><th>Start</th><th>Nå</th><th>Neste steg</th></tr></thead><tbody>${O.map(o => `<tr><th>${o.navn}</th>${D.kart[o.id] ? `<td>${D.start[o.id]}</td><td>${D.niv[o.id]}</td><td>${D.niv[o.id] < 4 ? 'Å ' + o.n[D.niv[o.id]].kan : 'Alt er på plass'}</td>` : '<td colspan="3">Ikke kartlagt</td>'}</tr>`).join('')}</tbody></table>
+  ${over.length ? `<p><b>Kan mer enn følelsen sier:</b> ${over.map(o => o.navn.toLowerCase()).join(', ')}. Vis fram dette. Det er konkret bevis på mestring.</p>` : ''}
+  <h3>Tankefeil som går igjen</h3>${toppfeil().length ? `<ul>${toppfeil().map(([k, n]) => `<li>${F[k]} <span class="svak">(${n} ${n === 1 ? 'gang' : 'ganger'})</span></li>`).join('')}</ul>` : '<p>Ingen registrert ennå.</p>'}
+  <div class="rad ikkeprint"><button class="k2" id="kop">Kopier rapporten</button><button class="k2" id="pr">Skriv ut</button></div>` : '<p>Oversikten fylles når første del av kartleggingen er gjort.</p>'}<p class="svak">Nivå 0–4 er et startpunkt for øving, ikke en diagnose eller en karakter. Hvert nivå bygger på få oppgaver, og siden justerer seg underveis.</p></section>
+  <h2>Slik hjelper du</h2><ul><li>Avtal tid og lengde på forhånd: «én kort runde etter maten». Stopp mens det går bra.</li><li>Vær i samme rom de første rundene. Hjelp til med å komme i gang, ikke med svarene.</li><li>Ros det konkrete: «Du delte opp tallet», ikke «du er flink».</li><li>Ved feil: spør «hvordan tenkte du?» før du forklarer.</li><li>La blyant og papir ligge klart. Da slipper hodet å huske mellomregningen.</li><li>Vis fram «Dette har du lært her» når troen svikter.</li></ul>
+  <h2>Slik er siden laget</h2><ul><li>Én oppgave om gangen, korte økter og ingen klokke.</li><li>Kartleggingen er delt i fire deler på omtrent tre minutter.</li><li>Runden starter med noe som er klart fra før. Etter en bom kommer en lettere oppgave.</li><li>En kloss tennes etter fem riktige. Svar med hjelp teller halvt. Klosser slukkes aldri.</li></ul>
+  <h2>Læreplanen</h2><p>Oppgavene bygger på <a href="https://www.udir.no/lk20/MAT01-06" rel="noopener">læreplan i matematikk 1.–10. trinn (MAT01‑06)</a>. Trinnene under viser omtrent hvor stoffet hører hjemme. Beskrivelsene er våre egne, ikke ordrette kompetansemål.</p><table class="tab"><tbody>${O.map(o => `<tr><th>${o.navn}</th><td>${TRINN[o.id]}</td></tr>`).join('')}</tbody></table><p class="svak">Siden dekker tall og algebra. Geometri, statistikk, funksjoner og programmering er ikke med.</p>
+  <div class="ikkeprint"><h2>Navn og lagring</h2><p>Fremgangen ligger bare i denne nettleseren. På iPhone og iPad kan den bli slettet etter en uke uten bruk. Kopier derfor lenken under av og til. Den åpner siden med fremgangen på en hvilken som helst enhet. Del den bare med dem som skal se resultatene.</p>
+  <p><label for="nv">Fornavn på siden</label></p><input id="nv" maxlength="20" autocomplete="off" value="${esc(D.navn)}" style="font:inherit;color:inherit;background:transparent;border:2px solid var(--strek);border-radius:12px;padding:10px 14px;width:100%;min-height:50px;margin-top:6px">
+  <div class="stk"><button class="k2" id="lk">Kopier lenke med fremgang</button><button class="k2" id="nul">Slett alt og start på nytt</button></div><p id="st" role="status"></p></div></div>`, 'h1');
+  $('#tb').onclick = hjem;
+  const kopier = async (t, b, m) => { try { await navigator.clipboard.writeText(t); b.textContent = m; } catch (e) { dialog(`<h2 id="dt">Kopier teksten</h2><textarea readonly style="width:100%;height:200px;margin:14px 0;font:inherit;font-size:16px">${esc(t)}</textarea><button class="k" id="lu">Lukk</button>`); $('#lu').onclick = () => dlg.close(); dlg.querySelector('textarea').select(); } };
+  if ($('#kop')) { $('#kop').onclick = e => kopier(rapport(), e.target, 'Kopiert'); $('#pr').onclick = () => print(); }
+  $('#nv').oninput = e => { D.navn = navnOk(e.target.value); lagre(); };
+  $('#lk').onclick = e => kopier(adr() + '#s=' + b64(JSON.stringify(D)), e.target, 'Lenken er kopiert');
+  $('#nul').onclick = () => { dialog('<h2 id="dt">Slette all fremgang?</h2><p>Kartlegging og tente klosser blir borte og kan ikke hentes tilbake.</p><div class="stk"><button class="k" id="nei">Behold</button><button class="k2" id="ja" style="text-align:center">Slett alt</button></div>'); $('#nei').onclick = () => dlg.close(); $('#ja').onclick = () => { const n = D.navn; D = tom(); D.navn = n; valgt = null; lagre(); dlg.close(); hjem(); }; };
+}
+function hent() { // lenke med fremgang: spør før noe overskrives
+  if (!innkommende) return; const ny = innkommende; innkommende = null;
+  const bruk = () => { D = ny; valgt = null; lagre(); hjem(); };
+  if (!kartlagt().length) return bruk();
+  dialog('<h2 id="dt">Hente fremgang fra lenken?</h2><p>Det finnes allerede fremgang på denne enheten. Den blir erstattet.</p><div class="stk"><button class="k" id="ja">Hent fra lenken</button><button class="k2" id="nei" style="text-align:center">Behold det som er her</button></div>');
+  $('#nei').onclick = () => dlg.close(); $('#ja').onclick = () => { dlg.close(); bruk(); };
+}
+addEventListener('hashchange', () => { lesLenke(); hent(); if (!dlg.open) hjem(); });
+hjem(); hent();
+})();
+</script>
+</body>
+</html>
