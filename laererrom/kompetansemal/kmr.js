@@ -219,7 +219,7 @@
   }
 
   /* ---------- Hovedvisning ---------- */
-  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['fremdrift', 'Fremdrift'], ['bemanning', 'Bemanning'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
+  const FANER = [['registrer', 'Registrer vurdering'], ['elevkort', 'Elevkort'], ['oversikt', 'Klasseoversikt'], ['fremdrift', 'Fremdrift'], ['bemanning', 'Bemanning'], ['samtaler', 'Samtaler'], ['ub', 'Ungdomsbedrift'], ['sosial', 'Sosial læring'], ['elever', 'Elever'], ['fil', 'Innstillinger']];
   function tegn() {
     const A = $('#app');
     A.innerHTML = `<div class="bar"><nav class="tabs" aria-label="Deler av registeret">${FANER.map(([k, t]) => `<button type="button" data-fane="${k}" ${S.fane === k ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
@@ -227,7 +227,7 @@
       ${S.nyereFil ? '<p class="status warn">Filen i OneDrive er nyere enn kopien i denne nettleseren (endret på en annen PC). Lås og åpne filen for å få med de nyeste endringene.</p>' : ''}
       <div id="view"></div>`;
     visStatus();
-    ({ registrer: tegnRegistrer, fremdrift: () => tegnFremdrift(), elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial, bemanning: () => window.KMR_BEMANNING ? window.KMR_BEMANNING.tegn() : ($('#view').innerHTML = '<p class="status bad">Bemanning-modulen ble ikke lastet. Last siden på nytt.</p>') })[S.fane]();
+    ({ registrer: tegnRegistrer, fremdrift: () => tegnFremdrift(), elevkort: tegnElevkort, oversikt: tegnOversikt, elever: tegnElever, fil: tegnFil, ub: tegnUb, sosial: tegnSosial, samtaler: () => window.KMR_SAMTALER ? window.KMR_SAMTALER.tegn() : ($('#view').innerHTML = '<p class="status bad">Samtale-modulen ble ikke lastet. Last siden på nytt.</p>'), bemanning: () => window.KMR_BEMANNING ? window.KMR_BEMANNING.tegn() : ($('#view').innerHTML = '<p class="status bad">Bemanning-modulen ble ikke lastet. Last siden på nytt.</p>') })[S.fane]();
   }
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-fane]'); if (f) { S.fane = f.dataset.fane; if (f.dataset.elev) S.elev = f.dataset.elev; tegn(); scrollTo(0, 0); return; }
@@ -332,7 +332,7 @@
       <div><label for="ekAar">Skoleår</label><select id="ekAar">${alleAar().map(a => `<option ${a === S.aar ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
       <div class="ekPrint"><label class="chk"><input type="checkbox" id="ekKar" ${S.inkKar ? 'checked' : ''}> Ta med karakterer i utskriften</label><button type="button" class="btn sec small" id="ekSkriv">Skriv ut / lagre PDF</button></div></div>
       <div class="printHead"><h2>${esc(e.navn)} · ${esc(e.klasse || '')} · skoleår ${S.aar}</h2><p>Kompetansemålsregnskap, skrevet ut ${new Date().toLocaleDateString('nb-NO')}</p></div>
-      <div class="${S.inkKar ? '' : 'utenKar'}">${fagMedMaal().map(f => fagKort(e, f)).join('')}${MAAL.YFF.length ? '' : '<section class="card"><h3>Yrkesfaglig fordypning (YFF)</h3><p class="muted">Legg inn YFF-målene dere bruker under Innstillinger, så kan du vurdere og sette karakter i YFF.</p></section>'}${ubKort(e)}${sosialKort(e)}
+      <div class="${S.inkKar ? '' : 'utenKar'}">${fagMedMaal().map(f => fagKort(e, f)).join('')}${MAAL.YFF.length ? '' : '<section class="card"><h3>Yrkesfaglig fordypning (YFF)</h3><p class="muted">Legg inn YFF-målene dere bruker under Innstillinger, så kan du vurdere og sette karakter i YFF.</p></section>'}${ubKort(e)}${sosialKort(e)}${window.KMR_SAMTALER ? window.KMR_SAMTALER.elevkort(e) : ''}
       ${fremdriftSeksjon(e)}
       <section class="card"><h3>Alle vurderinger ${S.aar}</h3>${vurdListe(vurdFor(e.id).slice().reverse())}</section></div>`;
     $('#ekElev').addEventListener('change', x => { S.elev = x.target.value; tegnElevkort(); });
@@ -472,7 +472,7 @@
       const el = S.data.elever.find(x => x.id === s.dataset.slettElev);
       modal(`<h2>Slette ${esc(el.navn)} permanent?</h2><p>Eleven, alle vurderingene, terminkarakterene og historikken slettes. Det kan ikke angres. Vil du bare skjule eleven, bruk «Deaktiver».</p><label for="xs">Skriv SLETT for å bekrefte</label><input id="xs" name="s" autocomplete="off" required><p class="err"></p><div class="actions"><button class="btn danger" type="submit">Slett permanent</button><button class="btn sec" value="avbryt" formnovalidate>Avbryt</button></div>`, f => {
         if (f.elements.s.value.trim() !== 'SLETT') { f.querySelector('.err').textContent = 'Skriv SLETT med store bokstaver.'; return false; }
-        S.data.vurderinger = S.data.vurderinger.filter(v => v.elev !== el.id); S.data.terminer = S.data.terminer.filter(t => t.elev !== el.id); S.data.sosial = S.data.sosial.filter(x => x.elev !== el.id); S.data.ub.bedrifter.forEach(b => { b.medlemmer = b.medlemmer.filter(m => m.elev !== el.id); }); const BM = S.data.bemanning; if (BM) { delete BM.koder[el.id]; if (BM.teams) delete BM.teams.status[el.id]; BM.oppdrag.forEach(o => { delete o.tildelt[el.id]; o.ferdig = (o.ferdig || []).filter(x => x !== el.id); }); } S.data.elever = S.data.elever.filter(x => x !== el);
+        S.data.vurderinger = S.data.vurderinger.filter(v => v.elev !== el.id); S.data.terminer = S.data.terminer.filter(t => t.elev !== el.id); S.data.sosial = S.data.sosial.filter(x => x.elev !== el.id); S.data.ub.bedrifter.forEach(b => { b.medlemmer = b.medlemmer.filter(m => m.elev !== el.id); }); const BM = S.data.bemanning; if (BM) { delete BM.koder[el.id]; if (BM.teams) delete BM.teams.status[el.id]; BM.oppdrag.forEach(o => { delete o.tildelt[el.id]; o.ferdig = (o.ferdig || []).filter(x => x !== el.id); }); } if (window.KMR_SAMTALER) window.KMR_SAMTALER.slettElev(el.id); S.data.elever = S.data.elever.filter(x => x !== el);
         S.data.logg.forEach(l => { l.hva = l.hva.split(el.navn).join('(slettet elev)'); });
         endret('Slettet en elev permanent'); tegnElever();
       });
@@ -972,7 +972,7 @@
     if (e.target.closest('[data-tilfremdrift]')) setTimeout(() => { const s = $('#ekFremdrift'); if (s) s.scrollIntoView(); }, 0);
   });
 
-  /* ---------- Grensesnitt for tilleggsmoduler (bemanning.js) ---------- */
+  /* ---------- Grensesnitt for tilleggsmoduler (bemanning.js, samtaler.js) ---------- */
   window.KMR = { get S() { return S; }, $, esc, uid, idag, naa, datoTxt, normNavn, foreslaElev, endret, logg, modal, tegn, b64, unb64, enc };
 
   /* ---------- Start ---------- */
