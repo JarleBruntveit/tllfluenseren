@@ -1,6 +1,7 @@
 /* Havnesjefen – elevens forslag bygges i 3D og prøves ut. Egenprodusert for TLLfluenseren.
    Reglene ligger i regler.js. Scenen er en ren funksjon av tiden t (se 3d/felles/grunn.js). */
 import { THREE, Scene3D, Avspiller, KONT, KONT_GEO, konteinerMat, trekkvogn, konteinerhenger, traer, lagTilfeldig, start, klem, myk } from '/transport-logistikk-lofteoperasjoner/3d/felles/grunn.js';
+import { lagreResultat, lagreTekst } from '/transport-logistikk-lofteoperasjoner/3d/felles/til-fremdrift.js';
 import { NIVAA, STROM, RAD, lagLast, tomme, stable, feil, hent, beste, meldingFor, medMelding, kode, lesKode } from './regler.js';
 
 const MELLOM = 4.4, LASTEPLAN = 1.36, OPPE = 12.2, FARGER = [0xa8452f, 0x2f5f86, 0x3e7a5e, 0xc08a35, 0x7a3440, 0x5a88a5];
@@ -106,7 +107,7 @@ start(vert => {
   const smal = () => vert.clientWidth < 700;
   function kamera() { const n = NIVAA[W.niva]; S.folg(null); if (smal()) S.fly([50 + n.rader * 2, 27, 2], [0, 7.5, 0], 0.8); else S.fly([29 + n.rader * 2.2, 15 + n.hoyde, 8], [0, 3.1, 3.6], 0.8); }
   function nyLast(niva, fro, forslag = [], fase = 'laster') {
-    const last = lagLast(niva, fro); W = { niva, fro, last, naa: last, forslag: [], fase, tips: null, meldt: false };
+    const last = lagLast(niva, fro); W = { niva, fro, last, naa: last, forslag: [], fase, tips: null, meldt: false, egen: fase === 'laster' && !forslag.length };
     document.querySelectorAll('[data-niva]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.niva === niva));
     byggVerden(); $('etter').hidden = true; $('begrunn').value = ''; kamera(); W.forslag = [...forslag]; sjekkMelding(); planlegg(); av.fart = 1; av.knapper(); av.sett(0, Math.max(0.1, W.plan.lagt), [], W.plan.lagt); av.spill(false); vert.classList.add('laster');
     if (fase === 'laster') be(); else { av.si('Et forslag til plassering', 'Se på stabelen før du starter hentingen. Hvor blir det ekstra løft?'); panel(); }
@@ -137,7 +138,7 @@ start(vert => {
   av.ferdig = () => { if (W.fase === 'henter') ferdig(); };
   function ferdig() {
     W.fase = 'ferdig'; const e = W.plan.res.ekstra, b = W.beste = beste(W.niva, W.naa, W.forslag.slice(0, NIVAA[W.niva].melding ?? 0)); W.stjerner = e <= b.ekstra ? 3 : e <= b.ekstra + 2 ? 2 : 1;
-    if (!W.fasit) { visRekord(lagre(W.niva, W.stjerner)); $('etter').hidden = false; $('kvitt').textContent = ''; $('manuell').hidden = true; }
+    if (W.egen) { visRekord(lagre(W.niva, W.stjerner)); lagreResultat('kap1', 't4-3d1', [0, 40, 70, 100][W.stjerner], $('iFremdrift')); $('etter').hidden = false; $('kvitt').textContent = ''; $('manuell').hidden = true; }
     av.naa = av.steg.length - 1; av.si(e ? `Ferdig: ${e} ekstra løft` : 'Ferdig uten ekstra løft', e <= b.ekstra ? (e ? 'Bedre går det ikke etter meldingen. God tilpasning!' : 'Alle konteinerne kunne løftes rett ut. Det er slik havna vil ha det.') : `Beste mulige er ${b.ekstra}. Trykk på et steg under for å se hvor det ble trøbbel.`); panel();
   }
 
@@ -153,20 +154,21 @@ start(vert => {
     else if (W.fase === 'delt') { ut.push(el('p', `Dette er et forslag på nivå ${N.navn}. Klarer du å se hva som skjer?`)); ut.push(rad(kn('Start hentingen', () => kjor(null), 'primary'), kn('Lag mitt eget', () => nyLast(W.niva, W.fro)))); }
     else if (W.fase === 'henter') { const p = el('p', 'Ekstra løft: ', 'stor'), t = el('b', '0'); t.id = 'teller'; p.append(t); ut.push(p, rad(kn('Hopp til resultatet', () => { av.t = av.til; av.spill(false); ferdig(); }))); }
     else {
-      const e = W.plan.res.ekstra, s = el('p', '★'.repeat(W.stjerner) + '☆'.repeat(3 - W.stjerner), 'stjerner'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${W.stjerner} av 3 stjerner`); if (!W.fasit) ut.push(s);
+      const e = W.plan.res.ekstra, s = el('p', '★'.repeat(W.stjerner) + '☆'.repeat(3 - W.stjerner), 'stjerner'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${W.stjerner} av 3 stjerner`); if (W.egen) ut.push(s);
       ut.push(el('p', `${e} ekstra løft. Beste mulige${W.meldt ? ' etter meldingen' : ''}: ${W.beste.ekstra}.` + (W.tips == null ? '' : (W.tips === 5 ? e >= 5 : W.tips === e) ? ' Du tippet riktig!' : ` Du tippet ${W.tips === 5 ? '5 eller flere' : W.tips}.`)));
       ut.push(rad(kn('Prøv samme last igjen', () => nyLast(W.niva, W.fro), e > W.beste.ekstra ? 'primary' : ''), kn('Ny last', ny, e > W.beste.ekstra ? '' : 'primary')));
       if (e > W.beste.ekstra) ut.push(rad(kn('Vis en bedre løsning', visBeste)));
     }
     L.replaceChildren(...ut); if (fokus) [...L.querySelectorAll('button')].find(b => !b.disabled && b.textContent === fokus)?.focus();
   }
-  function visBeste() { const f = W.beste.forslag, { niva, fro } = W; nyLast(niva, fro, f, 'delt'); W.fasit = true; av.si('En løsning med færre løft', 'Sammenlign med ditt eget forslag. Hva er gjort annerledes?'); }
+  function visBeste() { const f = W.beste.forslag, { niva, fro } = W; nyLast(niva, fro, f, 'delt'); av.si('En løsning med færre løft', 'Sammenlign med ditt eget forslag. Hva er gjort annerledes?'); }
   const ny = () => nyLast(W.niva, 1 + Math.floor(Math.random() * 900));
   function visRekord(a) { document.querySelectorAll('[data-niva]').forEach(b => { const s = a[b.dataset.niva]; b.querySelector('span').textContent = s ? ' ' + '★'.repeat(s) : ''; }); }
 
   /* ---------- Del og lever ---------- */
   const lenke = () => LENKE + '#' + kode(W.niva, W.fro, W.forslag);
   async function kopier(tekst, kvitt) { try { await navigator.clipboard.writeText(tekst); $('kvitt').textContent = kvitt; } catch (e) { const t = $('manuell'); t.hidden = false; t.value = tekst; t.focus(); t.select(); $('kvitt').textContent = 'Marker teksten under og kopier den.'; } }
+  $('begrunn').oninput = () => { $('tekstLagret').textContent = lagreTekst('kap1', 't4-3d1', $('begrunn').value, `Nivå ${NIVAA[W.niva].navn}, ${W.plan.res.ekstra} ekstra løft. Se forslaget: ${lenke()}`) ? 'Teksten lagres i nettleseren din og blir med når du leverer fremdriften.' : 'Teksten lagres ikke på denne PC-en. Kopier rapporten hvis du vil levere den.'; };
   $('delLenke').onclick = () => kopier(lenke(), 'Lenka er kopiert. Den viser forslaget ditt i 3D.');
   $('delRapport').onclick = () => kopier(['Havnesjefen – rapport', `Nivå: ${NIVAA[W.niva].navn}`, `Ekstra løft: ${W.plan.res.ekstra} (beste mulige: ${W.beste.ekstra})`, W.tips == null ? '' : `Jeg tippet: ${W.tips === 5 ? '5 eller flere' : W.tips}`, `Min begrunnelse: ${$('begrunn').value.trim() || '(ikke skrevet)'}`, `Se forslaget i 3D: ${lenke()}`].filter(Boolean).join('\n'), 'Rapporten er kopiert. Lim den inn i oppgaven i Teams.');
 

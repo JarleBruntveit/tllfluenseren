@@ -157,7 +157,7 @@ for (const kap of KAPITLER) {
         else nivaer.add(a.nivaa);
       }
       sjekkType(N, a);
-      faser.add(a.fase || ({ flash: 'laer', voks: 'voks', check: 'tenk', case: 'tenk', sim: 'tenk', reflect: 'tenk' }[a.type] || 'ov'));
+      faser.add(a.fase || ({ flash: 'laer', voks: 'voks', check: 'tenk', case: 'tenk', sim: 'tenk', reflect: 'tenk', spill3d: 'tenk' }[a.type] || 'ov'));
     });
 
     const erBank = t.ovelsesbank === true || /^(oppgavebank|øvelsesbank)/i.test(t.tittel || '');
@@ -258,6 +258,10 @@ function sjekkType(N, a) {
       });
       break;
     case 'reflect': if (!a.q) F(N, 'mangler spørsmålet q'); liste('punkter'); break;
+    case 'spill3d':
+      if (!a.intro || !a.q) F(N, 'spill3d må ha intro og q');
+      if (!/^\//.test(a.url || '') || !finnes(path.join(ROT, a.url, 'index.html'))) F(N, `url '${a.url}' må være en side på nettstedet (starter med /)`);
+      break;
     case 'voks': liste('tekst'); liste('sporsmal'); if (!a.handling) A(N, 'mangler «handling»'); break;
   }
 }

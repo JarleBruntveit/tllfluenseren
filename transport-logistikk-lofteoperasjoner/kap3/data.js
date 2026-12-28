@@ -302,6 +302,13 @@ TLL.registrer({
         { q:'Hva er den beste vurderingen av å love en kunde «alt kommer i morgen» uten å vite det sikkert?', a:['Det er dårlig service, fordi brutte løfter gir mer misnøye enn ærlig informasjon','Det er god service, fordi kunden blir glad','Det har ingen betydning','Det er påbudt'], r:0, f:'Det er bedre å love litt mindre og holde det.' },
         { q:'Hvorfor kan det være fornuftig for en godskunde å betale ekstra for tidsgaranti?', a:['Fordi kunden får større sikkerhet for at godset kommer i tide når det er viktig','Fordi godset blir lettere','Fordi da trengs ingen fraktbrev','Det er aldri fornuftig'], r:0, f:'Kunden kjøper trygghet når tid er avgjørende.' }
       ]},
+      { type: 'quiz', id: 't3-q4', nivaa: 2, tittel: '3D-oppdrag: Fra merd til middag', vis: `<p style="margin:0 0 10px">Åpne forsyningskjeden i 3D og se på alle fire strømmene før du svarer.</p><a class="btn yellow" href="../3d/forsyningskjede/">Åpne forsyningskjeden i 3D →</a>`,
+      sp: [
+        { q: "Hvilken veg går pengestrømmen i en forsyningskjede?", a: ["Fra leverandøren til kunden", "Fra kunden og bakover til leverandørene", "Bare mellom butikk og grossist", "Samme veg som varene"], r: 1, f: "Kunden betaler i butikken. Derfra går pengene bakover, ledd for ledd." },
+        { q: "En butikk er nesten tom for fersk laks. Hvilken strøm setter påfyllingen i gang?", a: ["Varestrømmen", "Pengestrømmen", "Informasjonsstrømmen", "Returstrømmen"], r: 2, f: "Butikken sender en bestilling. Først da settes varer og biler i bevegelse." },
+        { q: "Hva hører til returstrømmen?", a: ["Tomme paller og bur som skal brukes igjen", "Fraktbrevet til neste sending", "Betaling med faktura", "Fersk laks til butikken"], r: 0, f: "Lastbærere, emballasje og feilvarer går tilbake i kjeden." },
+        { q: "Det er feil på et parti laks. Hva gjør at butikken kan finne ut hvilke kasser det gjelder?", a: ["Prisen på varen", "Fargen på kassa", "Navnet på sjåføren", "Partinummeret på etiketten"], r: 3, f: "Med partinummeret kan varen spores ett ledd tilbake og ett ledd fram." }
+      ] },
       { type:'case', id:'t3-case', nivaa:3, tittel:'Case: Pallen som manglet', intro:'Du er sjåfør i Ryfylke Nærfrakt og skal levere seks paller til en byggevarehandel i Sandnes. På terminalen ser du at bare fem paller står klare. Kunden venter på alle seks i dag.', steg:[
         { q:'Hva gjør du først?', valg:[
           { t:'Sjekker fraktbrevet og spør terminalen hvor den sjette pallen er', ok:true, f:'Riktig. Finn ut hva som har skjedd før du gjør noe annet.' },
