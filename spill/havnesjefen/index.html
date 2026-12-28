@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havnesjefen – spill i 3D – TLLfluenseren</title>
+<meta name="description" content="Spill i 3D: Bestem hvor konteinerne skal stå, tipp resultatet og se om planen din holder når bilene kommer.">
+<meta property="og:title" content="Havnesjefen – spill i 3D – TLLfluenseren">
+<meta property="og:description" content="Spill i 3D: Bestem hvor konteinerne skal stå, tipp resultatet og se om planen din holder når bilene kommer.">
+<meta property="og:image" content="https://tllfluenseren.no/spill/havnesjefen/bilde.jpg">
+<meta property="og:url" content="https://tllfluenseren.no/spill/havnesjefen/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="/transport-logistikk-lofteoperasjoner/3d/felles/3d.css?v=1">
+<style>
+.ko{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
+.ko li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:38px;padding:0 6px;border-radius:7px;background:rgba(255,255,255,.16);font-weight:800;font-size:15px;line-height:1.05}
+.ko li small{font-size:10px;font-weight:700}.ko .kjol{background:#bfe4ff;color:#0b1a24}.ko .tung{background:#6b757c}
+.ko .naa{outline:3px solid var(--accent);outline-offset:1px;margin-right:6px}.ko .mer{background:none}
+.laste3d .stor{font-size:18px}.laste3d .stjerner{font-size:32px;line-height:1;letter-spacing:.08em;color:var(--accent)}
+#etter textarea{width:100%;max-width:760px;min-height:110px;margin:6px 0 12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px;line-height:1.5}
+#etter label{font-weight:800}.steg3{padding-left:22px}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/assets/vendor/three/three.module.min.js", "three/addons/": "/assets/vendor/three/addons/" } }
+</script>
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main id="tll-main" tabindex="-1">
+<section class="intro">
+  <div class="kicker">Spill i 3D</div>
+  <h1>Havnesjefen</h1>
+  <p>Konteinerne kommer fra skipet, og du bestemmer hvor de skal stå. Lag en plan, tipp resultatet og se om forslaget ditt holder når bilene kommer for å hente.</p>
+</section>
+<div class="faner" role="group" aria-label="Velg nivå"><button class="btn" type="button" data-niva="1" aria-pressed="false">Nybegynner<span></span></button><button class="btn" type="button" data-niva="2" aria-pressed="false">Trygg<span></span></button><button class="btn" type="button" data-niva="3" aria-pressed="false">Ekspert<span></span></button></div>
+<div class="scene3d" id="scene" role="group" aria-label="3D-spill: plasser konteinere i rader"><div class="laste3d" id="laste" hidden></div><p class="tips3d">Klikk på en rad · dra for å snu</p><noscript><p class="ingen3d">Spillet trenger JavaScript.</p></noscript></div>
+<ol id="steg" aria-label="Hentingen, steg for steg" hidden></ol>
+<section class="block" id="etter" aria-labelledby="h-etter" hidden>
+  <h2 id="h-etter">Forklar og lever forslaget</h2>
+  <p><label for="begrunn">Hvorfor plasserte du konteinerne slik, og hva ville du gjort annerledes?</label></p>
+  <textarea id="begrunn"></textarea>
+  <div class="faner"><button class="btn primary" type="button" id="delRapport">Kopier rapport til Teams</button><button class="btn" type="button" id="delLenke">Kopier lenke til forslaget</button></div>
+  <p id="kvitt" role="status"></p><textarea id="manuell" aria-label="Tekst du kan kopiere" readonly hidden></textarea>
+  <p>Lenka viser forslaget ditt i 3D for den som åpner den. Teksten du skriver, blir ikke lagret på siden.</p>
+</section>
+<section class="block" aria-labelledby="h-regler">
+  <h2 id="h-regler">Reglene</h2>
+  <ul class="steg3">
+    <li>Tallet på konteineren viser når den hentes. Nummer 1 hentes først.</li>
+    <li>Krana kan bare løfte den øverste i raden. Står noe i veien, må det flyttes. Det er et ekstra løft.</li>
+    <li><b>Trygg:</b> Kjølekonteinere må ha strøm. Bare rad A og B har strømuttak.</li>
+    <li><b>Ekspert:</b> Tunge konteinere kan ikke stå oppå lettere, du ser bare de tre neste, og underveis kommer det en melding.</li>
+    <li>Tre stjerner får du når planen er like god som den beste mulige.</li>
+  </ul>
+</section>
+<section class="block" aria-labelledby="h-klasse">
+  <h2 id="h-klasse">Slik bruker dere det i klassen</h2>
+  <ol class="steg3">
+    <li>To og to spiller samme nivå. Den ene foreslår rad, den andre må si seg enig før dere klikker. Bytt roller halvveis.</li>
+    <li>Kopier lenka til forslaget og del den i Teams.</li>
+    <li>Åpne et par forslag på storskjermen. Klassen tipper antall ekstra løft før dere starter hentingen.</li>
+  </ol>
+</section>
+<section class="block" aria-labelledby="h-tenk">
+  <h2 id="h-tenk">Sjekk deg selv</h2>
+  <details class="q"><summary>1. Hva er hovedregelen når du vet når hver konteiner skal hentes?</summary><p>Det som hentes først, skal stå øverst. En konteiner bør ikke settes oppå en som skal hentes før den.</p></details>
+  <details class="q"><summary>2. Hvorfor flytter vi ikke bare konteinerne når bilen kommer?</summary><p>Hvert ekstra løft tar tid, bruker energi og øker faren for skader, men flytter ikke godset nærmere kunden. Bilen må også vente.</p></details>
+  <details class="q"><summary>3. Hva kan du gjøre når du ikke kjenner hele planen, som på nivå Ekspert?</summary><p>Holde en rad lav eller ledig, spre konteinerne på flere rader og unngå å bygge høyt oppå noe som skal hentes snart.</p></details>
+  <details class="q"><summary>4. Ekspert: Hva koster det å alltid holde en rad ledig?</summary><p>Du får færre ekstra løft, men utnytter arealet dårligere. En god havnesjef veier plass mot tid.</p></details>
+</section>
+<section class="block" aria-labelledby="h-om">
+  <h2 id="h-om">Slik er spillet forenklet</h2>
+  <p>En ekte havn har mange flere rader, nøyaktige vekter og egne regler for farlig gods. Når noe må flyttes, velger krana selv raden der det gjør minst skade, og kan i nødstilfeller sette en konteiner et kort øyeblikk på en plass du ikke kunne valgt.</p>
+</section>
+<p class="videre"><a href="/transport-logistikk-lofteoperasjoner/3d/konteinerhavn/">Se hele konteinerhavna i 3D</a><a href="/transport-logistikk-lofteoperasjoner/3d/lasterekkefolge/">Last bilen i riktig rekkefølge</a><a href="/transport-logistikk-lofteoperasjoner/kap1/">Kapittel 1: Lager og terminal</a></p>
+</main>
+<footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="/spill/">Alle spillene</a></footer>
+</div>
+<script type="module" src="spill.js?v=1"></script>
+</body>
+</html>
