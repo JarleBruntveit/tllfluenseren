@@ -1,0 +1,69 @@
+/* Felles stil for «Logistikk i 3D» */
+.intro{padding:34px 0 10px}
+.intro h1{font-size:clamp(34px,5.4vw,56px);margin:8px 0 12px}
+.intro p{color:var(--muted);font-size:18px;line-height:1.6;max-width:760px;margin:0}
+.faner{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.faner .btn{padding:11px 16px}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#111820}
+.btn:focus-visible,#steg button:focus-visible,.styr3d button:focus-visible,.styr3d input:focus-visible,.kort3d:focus-visible,.q summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scene3d{position:relative;height:min(76vh,720px);min-height:440px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0b1a24}
+.scene3d:fullscreen{height:100vh;border:0;border-radius:0}
+.scene3d canvas{display:block;cursor:grab;touch-action:none}
+.lapplag{position:absolute!important;inset:0;pointer-events:none;overflow:hidden}
+.lapp{font:700 13px/1.25 Inter,system-ui,sans-serif;color:#f5f7f9;background:rgba(11,23,32,.86);padding:5px 9px;border-radius:8px;white-space:nowrap}
+.lapp.maal{background:var(--accent);color:#111820}
+.lapp.stopp{background:#ff7d66;color:#1d0a05}
+.lapp.valgbar{pointer-events:auto;cursor:pointer}
+.panel3d{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 14px;color:#fff;pointer-events:none;background:linear-gradient(to top,rgba(6,18,26,.92),rgba(6,18,26,.72) 55%,rgba(6,18,26,0))}
+.tekst3d{max-width:720px}
+.tittel3d{font-size:23px;font-weight:800;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.om3d{font-size:16px;line-height:1.45;margin:0 0 8px;color:#dde6ec}
+.styr3d{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.styr3d button{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:800 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.styr3d button:hover{background:rgba(255,255,255,.26)}
+.styr3d input{flex:1;min-width:60px;height:44px;margin:0;accent-color:var(--accent);background:transparent;cursor:pointer}
+.tips3d{position:absolute;right:14px;top:12px;margin:0;font-size:13px;line-height:1.4;color:#f5f7f9;background:rgba(11,23,32,.66);padding:6px 10px;border-radius:9px;pointer-events:none}
+.forklar3d{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:5px;margin:0;padding:10px 12px;list-style:none;background:rgba(11,23,32,.8);border-radius:11px;font:700 13px/1.3 Inter,system-ui,sans-serif;color:#f5f7f9;pointer-events:none}
+.forklar3d li{display:flex;align-items:center;gap:8px}
+.forklar3d li::before{content:"";width:18px;height:9px;border-radius:2px;background:var(--c)}
+[hidden]{display:none!important}
+.ingen3d{padding:30px;color:var(--muted)}
+#steg{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px;padding:0;margin:14px 0 0}
+#steg button{counter-increment:s;display:flex;gap:10px;align-items:baseline;width:100%;height:100%;min-height:46px;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 13px;font:700 15px/1.3 inherit;font-family:inherit;cursor:pointer}
+#steg button::before{content:counter(s);color:var(--accent);font-weight:900}
+#steg button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#111820}
+#steg button[aria-current="step"]::before{color:#111820}
+section.block{margin:46px 0}
+section.block h2{font-size:30px;margin:6px 0 14px}
+section.block>p,.block li{color:var(--muted);line-height:1.65;max-width:760px}
+.ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:4px 30px;margin:0}
+.ord div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ord dt{font-weight:800}.ord dd{margin:3px 0 0;color:var(--muted);line-height:1.5}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.q summary{cursor:pointer;font-weight:800;line-height:1.5}
+.q p{color:var(--muted);line-height:1.6;margin:10px 0 0;max-width:760px}
+.block a:not(.kort3d){color:var(--accent)}
+.videre{display:flex;flex-wrap:wrap;gap:8px 26px;margin:30px 0 60px}
+.videre a{color:var(--accent);font-weight:800}
+/* Lasteoppgaven */
+.laste3d{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:8px;width:min(330px,calc(100% - 28px));padding:13px;background:rgba(11,23,32,.9);border-radius:14px;color:#f5f7f9}
+.laste3d p{margin:0;font-size:14px;line-height:1.4}.laste3d .rad{display:flex;flex-wrap:wrap;gap:6px}
+.laste3d button{flex:1;min-height:44px;border:0;border-radius:10px;padding:8px 11px;font:800 14px/1.2 inherit;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.laste3d button.stoppvalg{background:var(--c);color:#111820}
+.laste3d button.primary{background:var(--accent);color:#111820}
+.laste3d button:disabled{opacity:.38;cursor:default}
+.laste3d button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Samleside */
+.kortliste{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px;margin:26px 0 70px}
+.kort3d{display:block;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);text-decoration:none;color:inherit}
+.kort3d:hover{border-color:var(--accent)}
+.kort3d img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.kort3d div{padding:18px 22px 22px}.kort3d h2{font-size:25px;margin:4px 0 8px}.kort3d p{margin:0;color:var(--muted);line-height:1.55}
+@media (max-width:700px){
+  .scene3d{height:74vh;min-height:430px}
+  .panel3d{padding:50px 14px 10px}.tittel3d{font-size:18px}.om3d{font-size:14px;margin-bottom:4px}
+  .lapp{font-size:11px;padding:3px 6px}.tips3d{display:none}.forklar3d{font-size:12px;padding:8px 10px}
+  #steg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){#steg{grid-template-columns:1fr}}
+.scene3d.laster .styr3d{visibility:hidden}

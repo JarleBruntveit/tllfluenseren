@@ -70,7 +70,8 @@ TLL.registrer({
   kompetansemal: { kode: 'TOL02-01 · KV427', tekst: 'yte service og gi kundebehandling ved ulike typer oppdrag og kartlegge kundens behov og krav til utførelse' },
   visKapittelkilder: true,
   filmLenker: [
-    { type: 'Film · NDLA Norsk', tittel: 'Digital kommunikasjon i arbeidslivet (ca. 2 minutter)', url: N.epost[1] }
+    { type: 'Film · NDLA Norsk', tittel: 'Digital kommunikasjon i arbeidslivet (ca. 2 minutter)', url: N.epost[1] },
+    { type: '3D', tittel: 'Følg laksen gjennom forsyningskjeden i 3D', url: '../3d/forsyningskjede/' }
   ],
   /* Faste poster (se felles/README.md): lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer».
      Lysark, avatarvideo og spill kommer. Kapitlet er mest begreper og situasjoner, så det får ikke øvelsesbank. */

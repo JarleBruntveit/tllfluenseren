@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D: Forsyningskjeden – TLLfluenseren</title>
+<meta name="description" content="Følg laksen fra merd til middagsbord i 3D, og se varestrøm, informasjonsstrøm, pengestrøm og returstrøm i forsyningskjeden.">
+<meta property="og:title" content="3D: Forsyningskjeden – TLLfluenseren">
+<meta property="og:description" content="Følg laksen fra merd til middagsbord i 3D, og se varestrøm, informasjonsstrøm, pengestrøm og returstrøm i forsyningskjeden.">
+<meta property="og:image" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/bilder/forsyningskjede.jpg">
+<meta property="og:url" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/forsyningskjede/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="../felles/3d.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "/assets/vendor/three/three.module.min.js", "three/addons/": "/assets/vendor/three/addons/" } }
+</script>
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main id="tll-main" tabindex="-1">
+<section class="intro">
+  <div class="kicker">Logistikk i 3D</div>
+  <h1>Fra merd til middag</h1>
+  <p>Laksen passerer seks ledd før den ligger på tallerkenen. Følg kassa gjennom forsyningskjeden, og slå på strømmene du vanligvis ikke ser: informasjon, penger og returer.</p>
+</section>
+<div class="faner" role="group" aria-label="Velg visning"><button class="btn" type="button" data-modus="vare" aria-pressed="false">Varestrøm</button><button class="btn" type="button" data-modus="info" aria-pressed="false">Informasjonsstrøm</button><button class="btn" type="button" data-modus="penger" aria-pressed="false">Pengestrøm</button><button class="btn" type="button" data-modus="retur" aria-pressed="false">Returstrøm</button></div>
+<div class="scene3d" id="scene" role="group" aria-label="3D-animasjon av en forsyningskjede for laks"><p class="tips3d">Dra for å snu · scroll eller klyp for å zoome<br>Klikk på et navn</p><noscript><p class="ingen3d">3D-visningen trenger JavaScript.</p></noscript></div>
+<ol id="steg" aria-label="Steg i animasjonen" hidden></ol>
+
+<section class="block" aria-labelledby="h-ord">
+  <h2 id="h-ord">Ord du møter</h2>
+  <dl class="ord">
+  <div><dt>Forsyningskjede</dt><dd>Alle leddene og transportene som må til for å få en vare fra råvare til kunde.</dd></div>
+  <div><dt>Varestrøm</dt><dd>Varene som beveger seg framover, fra leverandør til kunde.</dd></div>
+  <div><dt>Informasjonsstrøm</dt><dd>Bestillinger, prognoser, fraktbrev, sporing og temperaturlogg. Går begge veger.</dd></div>
+  <div><dt>Pengestrøm</dt><dd>Betalingen, som går bakover fra kunden til leverandørene.</dd></div>
+  <div><dt>Returstrøm</dt><dd>Paller, bur, emballasje og varer som skal tilbake eller gjenvinnes. Kalles også returlogistikk.</dd></div>
+  <div><dt>Kjølekjede</dt><dd>Ubrutt kjøling hele vegen. Fersk fisk skal holdes nær temperaturen til is som smelter, altså like over 0 °C.</dd></div>
+  <div><dt>Sporbarhet</dt><dd>Å kunne vise hvor en vare kommer fra, og hvem som fikk den, ett ledd tilbake og ett ledd fram.</dd></div>
+  </dl>
+</section>
+<section class="block" aria-labelledby="h-tenk">
+  <h2 id="h-tenk">Sjekk deg selv</h2>
+  <p>Svar først, og trykk så for å se et forslag.</p>
+  <details class="q"><summary>1. Hvilken strøm starter hele kjeden når en butikk nesten er tom for laks?</summary><p>Informasjonsstrømmen. Butikken sender en bestilling, og først da settes varer og biler i bevegelse.</p></details>
+  <details class="q"><summary>2. Hvem betaler egentlig for alle leddene?</summary><p>Kunden. Prisen i butikken må dekke arbeid, transport, kjøling, svinn og fortjeneste i alle ledd.</p></details>
+  <details class="q"><summary>3. Kjøleaggregatet på bilen stopper i to timer. Hva gjør du?</summary><p>Meld fra med en gang, noter tid og temperatur, og følg bedriftens rutine. Varen må vurderes før den eventuelt sendes videre. Temperaturloggen er bevis for hva som har skjedd.</p></details>
+  <details class="q"><summary>4. Hvorfor er returstrømmen viktig for økonomien og miljøet?</summary><p>Paller og bur brukes mange ganger, og bilen slipper å kjøre tom tilbake. Det sparer både penger og utslipp.</p></details>
+  <details class="q"><summary>5. Ekspert: Hva skjer bakover i kjeden hvis butikkene plutselig bestiller dobbelt så mye før påske?</summary><p>Hvert ledd kan bestille litt ekstra for å være sikker, så svingningene blir større jo lenger bak i kjeden du kommer. Det kalles piskesnerteffekten. Deling av salgstall og prognoser demper den.</p></details>
+</section>
+<section class="block" aria-labelledby="h-om">
+  <h2 id="h-om">Slik er modellen forenklet</h2>
+  <p>Kjeden er vist med ett bygg og én bil per ledd. I virkeligheten kan fisken gå direkte fra pakkeriet til utlandet, eller hoppe over ledd. Avstander og tid er kortet kraftig ned.</p>
+</section>
+<p class="videre"><a href="../../kap3/">Kapittel 3: Service i forsyningskjeden</a><a href="../../kap1/">Kapittel 1: Lager og terminal</a><a href="../konteinerhavn/">3D: Konteinerhavna</a></p>
+</main>
+<footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="../">Alle 3D-illustrasjonene</a></footer>
+</div>
+<script type="module" src="kjede.js?v=1"></script>
+</body>
+</html>

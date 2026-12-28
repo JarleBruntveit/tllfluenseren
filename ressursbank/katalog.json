@@ -1410,6 +1410,51 @@
       "questions": []
     },
     {
+      "id": "tll-3d-konteinerhavn",
+      "title": "Konteinerhavna i 3D",
+      "provider": "TLLfluenseren",
+      "type": "Nettside",
+      "url": "https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/konteinerhavn/",
+      "description": "Følg en konteiner fra skip til kunde, og se hva omstabling koster.",
+      "topics": [
+        "kap1-t4",
+        "kap1-t6"
+      ],
+      "visible": true,
+      "watchFor": "",
+      "questions": []
+    },
+    {
+      "id": "tll-3d-forsyningskjede",
+      "title": "Forsyningskjeden i 3D",
+      "provider": "TLLfluenseren",
+      "type": "Nettside",
+      "url": "https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/forsyningskjede/",
+      "description": "Følg laksen fra merd til middag, med varestrøm, informasjon, penger og returer.",
+      "topics": [
+        "kap3-t3",
+        "kap1-t1"
+      ],
+      "visible": true,
+      "watchFor": "",
+      "questions": []
+    },
+    {
+      "id": "tll-3d-lasterekkefolge",
+      "title": "Last i riktig rekkefølge i 3D",
+      "provider": "TLLfluenseren",
+      "type": "Nettside",
+      "url": "https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/lasterekkefolge/",
+      "description": "Last bilen selv, kjør ruta og se hvor mange ekstra løft det blir.",
+      "topics": [
+        "kap6-t1",
+        "kap1-t7"
+      ],
+      "visible": true,
+      "watchFor": "",
+      "questions": []
+    },
+    {
       "id": "tll-ovelsesbank-lastsikring",
       "title": "Øvelsesbank i lastsikring",
       "provider": "TLLfluenseren",

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D: Last i riktig rekkefølge – TLLfluenseren</title>
+<meta name="description" content="Last bilen selv i 3D og kjør ruta. Se hva som skjer når pallene til første stopp står innerst.">
+<meta property="og:title" content="3D: Last i riktig rekkefølge – TLLfluenseren">
+<meta property="og:description" content="Last bilen selv i 3D og kjør ruta. Se hva som skjer når pallene til første stopp står innerst.">
+<meta property="og:image" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/bilder/lasterekkefolge.jpg">
+<meta property="og:url" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/lasterekkefolge/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="../felles/3d.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "/assets/vendor/three/three.module.min.js", "three/addons/": "/assets/vendor/three/addons/" } }
+</script>
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main id="tll-main" tabindex="-1">
+<section class="intro">
+  <div class="kicker">Logistikk i 3D</div>
+  <h1>Last i riktig rekkefølge</h1>
+  <p>Åtte paller, tre butikker og bare én dør bak. Last bilen slik du mener er best, kjør ruta og se hvor mange ekstra løft det ble.</p>
+</section>
+<div class="faner" role="group" aria-label="Velg visning"><button class="btn" type="button" data-modus="selv" aria-pressed="false">Last selv</button><button class="btn" type="button" data-modus="riktig" aria-pressed="false">Se riktig lasting</button><button class="btn" type="button" data-modus="feil" aria-pressed="false">Se feil lasting</button></div>
+<div class="scene3d" id="scene" role="group" aria-label="3D-øvelse: last en distribusjonsbil og kjør ruta"><div class="laste3d" id="laste" hidden></div><p class="tips3d">Dra for å snu<br>scroll eller klyp for å zoome</p><noscript><p class="ingen3d">3D-visningen trenger JavaScript.</p></noscript></div>
+<ol id="steg" aria-label="Steg i animasjonen" hidden></ol>
+
+<section class="block" aria-labelledby="h-ord">
+  <h2 id="h-ord">Ord du møter</h2>
+  <dl class="ord">
+  <div><dt>LIFO</dt><dd>Last In, First Out: det som lastes sist, losses først. Følger av at bilen bare har dør bak.</dd></div>
+  <div><dt>Kjørerute</dt><dd>Rekkefølgen på stoppene. Må være klar før bilen lastes.</dd></div>
+  <div><dt>Lasteliste</dt><dd>Oversikt over hva som skal på bilen, og til hvem.</dd></div>
+  <div><dt>Ekstra løft</dt><dd>Paller som må ut og inn igjen fordi de står i veien.</dd></div>
+  <div><dt>Aksellast</dt><dd>Vekten på hver aksel. Fordelingen endrer seg etter hvert som pallene losses.</dd></div>
+  </dl>
+</section>
+<section class="block" aria-labelledby="h-tenk">
+  <h2 id="h-tenk">Sjekk deg selv</h2>
+  <p>Svar først, og trykk så for å se et forslag.</p>
+  <details class="q"><summary>1. Ruta er butikk 1, 2 og 3. Hvilke paller lastes først?</summary><p>Pallene til butikk 3. De skal losses sist og må stå innerst.</p></details>
+  <details class="q"><summary>2. Butikk 1 ringer og vil ha varene til slutt i stedet. Hva gjør det med lasten?</summary><p>Pallene deres står nærmest døra og sperrer for de andre. Du må laste om, eller regne med ekstra løft ved hvert stopp. Det må veies mot hva kunden har behov for.</p></details>
+  <details class="q"><summary>3. Er riktig rekkefølge det eneste du må tenke på?</summary><p>Nei. Lasten må være sikret, vekten må fordeles riktig på akslene, og tungt gods må stå lavt. Etter hvert stopp må du sikre resten av lasten på nytt.</p></details>
+  <details class="q"><summary>4. Ekspert: Når kan det lønne seg å laste uten hensyn til rekkefølgen?</summary><p>Når bilen kan losses fra siden, når hele lasten går til én mottaker, eller når vektfordelingen krever det.</p></details>
+</section>
+<section class="block" aria-labelledby="h-om">
+  <h2 id="h-om">Slik er modellen forenklet</h2>
+  <p>Alle pallene veier like mye og står i to rekker med fire i hver. Lastsikring og lasterampe er ikke vist. Når en pall i veien flyttes ut og inn igjen, teller det som to ekstra løft.</p>
+</section>
+<p class="videre"><a href="../../kap6/">Kapittel 6: Lasting og lossing</a><a href="../../kap5/">Kapittel 5: Sikring av last</a><a href="../lager-terminal/">3D: Lager eller terminal?</a></p>
+</main>
+<footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="../">Alle 3D-illustrasjonene</a></footer>
+</div>
+<script type="module" src="last.js?v=1"></script>
+</body>
+</html>
