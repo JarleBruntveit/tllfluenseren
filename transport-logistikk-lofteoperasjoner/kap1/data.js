@@ -321,7 +321,8 @@ TLL.registrer({
   filmLenker: [
     { type: 'Fagfilm', tittel: 'Se fagfilmen om lager- og terminalarbeid (ca. 8 minutter)', url: '/video/#lager-terminal-film' },
     { type: '3D', tittel: 'Utforsk lager og terminal i 3D', url: '../3d/lager-terminal/' },
-    { type: '3D', tittel: 'Følg en konteiner gjennom havna i 3D', url: '../3d/konteinerhavn/' }
+    { type: '3D', tittel: 'Følg en konteiner gjennom havna i 3D', url: '../3d/konteinerhavn/' },
+    { type: 'Spill · 3D', tittel: 'Havnesjefen: Hvor skal konteinerne stå?', url: '/spill/havnesjefen/' }
   ],
   /* Faste poster (se felles/README.md): lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer» */
   fastePoster: {
