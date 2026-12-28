@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D: Konteinerhavna – TLLfluenseren</title>
+<meta name="description" content="Følg en konteiner fra skipet til kunden i 3D. Se hvem som står i veien i stabelen, og hvor hele skipslasten skal.">
+<meta property="og:title" content="3D: Konteinerhavna – TLLfluenseren">
+<meta property="og:description" content="Følg en konteiner fra skipet til kunden i 3D. Se hvem som står i veien i stabelen, og hvor hele skipslasten skal.">
+<meta property="og:image" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/bilder/konteinerhavn.jpg">
+<meta property="og:url" content="https://tllfluenseren.no/transport-logistikk-lofteoperasjoner/3d/konteinerhavn/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
+<link rel="stylesheet" href="../felles/3d.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "/assets/vendor/three/three.module.min.js", "three/addons/": "/assets/vendor/three/addons/" } }
+</script>
+<script defer src="/assets/global-footer.js?v=logo-forside-1"></script>
+<script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="tll-skip" href="#tll-main">Hopp til innhold</a>
+<div class="wrap">
+<header class="topbar homeTopbar"><a class="brand" href="/"><span class="brandmark">TLL</span><span>TLLfluenseren <small>Transport · Logistikk · Løfteoperasjoner · Livet</small></span></a><nav class="tll-site-nav" aria-label="Hovedmeny"><a href="/">Forside</a><a href="/#fag">Fagområder</a><a href="/yrkesretninger/">Yrkesretninger</a><a href="/ressursbank/">Ressursbank</a><a href="/assistent/">TLL-assistenten</a><a href="/laererrom/">Lærerrom</a><a href="/om/">Om</a></nav></header>
+<main id="tll-main" tabindex="-1">
+<section class="intro">
+  <div class="kicker">Logistikk i 3D</div>
+  <h1>Konteinerhavna</h1>
+  <p>Et skip med hundrevis av konteinere legger til kai. Følg én av dem hele vegen til kunden, og se hvorfor plassen i stabelen avgjør hvor mye arbeid det blir.</p>
+</section>
+<div class="faner" role="group" aria-label="Velg visning"><button class="btn" type="button" data-modus="havn" aria-pressed="false">Hele havna</button><button class="btn" type="button" data-modus="folg" aria-pressed="false">Følg én konteiner</button><button class="btn" type="button" data-modus="skip" aria-pressed="false">Hvor skal lasten?</button><button class="btn" type="button" data-modus="stabel" aria-pressed="false">Hva står i veien?</button></div>
+<div class="scene3d" id="scene" role="group" aria-label="3D-animasjon av en konteinerhavn der et skip losses"><ul class="forklar3d" id="forklar" hidden></ul><p class="tips3d">Dra for å snu · scroll eller klyp for å zoome<br>Klikk på en konteiner</p><noscript><p class="ingen3d">3D-visningen trenger JavaScript.</p></noscript></div>
+<ol id="steg" aria-label="Steg i animasjonen" hidden></ol>
+
+<section class="block" aria-labelledby="h-ord">
+  <h2 id="h-ord">Ord du møter</h2>
+  <dl class="ord">
+  <div><dt>Konteiner</dt><dd>Standard stålkasse som kan byttes mellom skip, tog og bil uten at godset pakkes om. Her er alle 40 fot, omtrent 12,2 meter.</dd></div>
+  <div><dt>TEU</dt><dd>Måleenhet for konteinere. Én 20-fots konteiner er 1 TEU, én 40-fots er 2 TEU.</dd></div>
+  <div><dt>Lasteplan</dt><dd>Plan som viser hvor hver konteiner står om bord, ut fra vekt, stabilitet og hvilken havn den skal losses i.</dd></div>
+  <div><dt>Løfteåk</dt><dd>Ramma under krana som låser seg fast i konteinerens fire øvre hjørnekasser. Kalles også spreader.</dd></div>
+  <div><dt>Kaikran</dt><dd>Stor kran på skinner som løfter mellom skip og kai.</dd></div>
+  <div><dt>Portalkran</dt><dd>Kran som står over lagerblokka og stabler konteinere.</dd></div>
+  <div><dt>Lagerblokk</dt><dd>Område der konteinere stables. Adressen er blokk, felt, rad og høyde.</dd></div>
+  <div><dt>Omstabling</dt><dd>Å flytte konteinere som står i veien, for å få tak i en annen.</dd></div>
+  <div><dt>Kombinert transport</dt><dd>Når samme lastbærer bruker flere transportmidler, for eksempel skip, tog og bil.</dd></div>
+  </dl>
+</section>
+<section class="block" aria-labelledby="h-tenk">
+  <h2 id="h-tenk">Sjekk deg selv</h2>
+  <p>Svar først, og trykk så for å se et forslag.</p>
+  <details class="q"><summary>1. Hvorfor er omstabling dyrt, selv om ingenting blir ødelagt?</summary><p>Kran, energi og arbeidstid brukes på løft som ikke flytter godset nærmere kunden. Bilen må også vente.</p></details>
+  <details class="q"><summary>2. Hvordan kan havna unngå mye omstabling?</summary><p>Ved å planlegge plassen ut fra hva som skal skje videre: samle konteinere som skal med samme tog, og sette det som hentes først, øverst.</p></details>
+  <details class="q"><summary>3. Hva skjer hvis terminaltraktorene er for trege?</summary><p>Kaikranen blir stående og vente med konteineren i lufta. Da ligger skipet lenger ved kai, og det koster penger. Den svakeste delen bestemmer farten på hele kjeden.</p></details>
+  <details class="q"><summary>4. Hvorfor må kjølekonteinere stå på bestemte plasser?</summary><p>De må kobles til strøm, og temperaturen må følges. Derfor har havna egne plasser med strømuttak.</p></details>
+  <details class="q"><summary>5. Ekspert: Hvorfor kan ikke skipet bare lastes slik at alt til samme kunde står sammen?</summary><p>Lasteplanen må først ivareta stabilitet, vekt, farlig gods og rekkefølgen på havnene. Tunge konteinere bør for eksempel stå lavt.</p></details>
+</section>
+<section class="block" aria-labelledby="h-om">
+  <h2 id="h-om">Slik er modellen forenklet</h2>
+  <p>Skipet er lite, bare 32 konteinere losses, og ingen lastes om bord. Farten er skrudd opp. En ekte havn har tollkontroll, flere kraner og folk som sikrer lasten. Kraner, kjøring og rekkefølge følger likevel de samme prinsippene.</p>
+</section>
+<p class="videre"><a href="../../kap1/">Kapittel 1: Lager og terminal</a><a href="../../kap5/">Kapittel 5: Sikring av last</a><a href="../lager-terminal/">3D: Lager eller terminal?</a></p>
+</main>
+<footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="../">Alle 3D-illustrasjonene</a></footer>
+</div>
+<script type="module" src="havn.js?v=1"></script>
+</body>
+</html>

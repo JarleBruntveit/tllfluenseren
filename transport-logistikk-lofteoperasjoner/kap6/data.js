@@ -84,7 +84,8 @@ TLL.registrer({
   kompetansemal: { kode: 'TOL02-01 · KV427', tekst: 'bruke ulike metoder og utstyr for å utføre sikre laste-, losse- og løfteoperasjoner' },
   visKapittelkilder: true,
   filmLenker: [
-    { type: 'Fagfilm · NDLA', tittel: 'Riktig truckkjøring med last', url: N.truckLast[1] }
+    { type: 'Fagfilm · NDLA', tittel: 'Riktig truckkjøring med last', url: N.truckLast[1] },
+    { type: '3D', tittel: 'Last bilen i riktig rekkefølge i 3D', url: '../3d/lasterekkefolge/' }
   ],
   /* Faste poster: lenke = klar, false = ikke tilgjengelig, utelatt = «Kommer». Lysark, avatarvideo og spill kommer. */
   fastePoster: { spill: '/spill/kjapt/?k=kap6',},

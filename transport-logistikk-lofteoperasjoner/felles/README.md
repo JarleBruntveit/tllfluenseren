@@ -109,3 +109,9 @@ Sett `lenker: true` på en `bank`-aktivitet for å vise «Åpne som egen side» 
 
 ### `ekstraProve` (valgfritt)
 `{ merke, tittel, tekst, href }` – et ekstra prøvekort under «Når du er ferdig med temaene», foran Kapittelprøve. Brukes f.eks. til eksamenstrening i ADR (25 spørsmål som på teoriprøven).
+
+## Logistikk i 3D (`../3d/`)
+Hver illustrasjon er `3d/<navn>/index.html` + én scenefil. `3d/felles/grunn.js` har lys, røntgen, kamera, kjøretøy, veg og avspiller,
+og `3d/felles/3d.css` har stilen. Scenen tegnes som en funksjon av tiden `t`, så spoling og steg virker av seg selv.
+Ny illustrasjon: lag scenen, legg kort i `3d/index.html` og bilde i `3d/bilder/`, og legg lenke i `filmLenker` i kapitlet,
+`assistent/sider.js`, `ressursbank/katalog.json` og `sitemap.xml`. `lager-terminal/` er eldre og bruker ikke fellesfilene.
