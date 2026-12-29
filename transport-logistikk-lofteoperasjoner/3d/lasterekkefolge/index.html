@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
-<link rel="stylesheet" href="../felles/3d.css?v=1">
+<link rel="stylesheet" href="../felles/3d.css?v=2">
 <script type="importmap">
 { "imports": { "three": "/assets/vendor/three/three.module.min.js", "three/addons/": "/assets/vendor/three/addons/" } }
 </script>
@@ -37,6 +37,13 @@
 <div class="scene3d" id="scene" role="group" aria-label="3D-øvelse: last en distribusjonsbil og kjør ruta"><div class="laste3d" id="laste" hidden></div><p class="tips3d">Dra for å snu<br>scroll eller klyp for å zoome</p><noscript><p class="ingen3d">3D-visningen trenger JavaScript.</p></noscript></div>
 <ol id="steg" aria-label="Steg i animasjonen" hidden></ol>
 
+<section class="block" id="etter" aria-labelledby="h-etter" hidden>
+  <h2 id="h-etter">Forklar valget ditt</h2>
+  <p id="iFremdrift" role="status" hidden></p>
+  <p><label for="begrunn"><b>Forklar hvordan du tenkte da du bestemte rekkefølgen.</b></label></p>
+  <textarea id="begrunn"></textarea>
+  <p id="tekstLagret">Skriver du her, blir teksten med når du leverer fremdriften i kapittel 6.</p>
+</section>
 <section class="block" aria-labelledby="h-ord">
   <h2 id="h-ord">Ord du møter</h2>
   <dl class="ord">
@@ -63,6 +70,7 @@
 </main>
 <footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="../">Alle 3D-illustrasjonene</a></footer>
 </div>
-<script type="module" src="last.js?v=1"></script>
+<script src="/transport-logistikk-lofteoperasjoner/felles/fremdrift.js?v=innlevering-1"></script>
+<script type="module" src="last.js?v=2"></script>
 </body>
 </html>

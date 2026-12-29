@@ -1,5 +1,6 @@
 /* 3D: Last i riktig rekkefølge (LIFO). Egenprodusert for TLLfluenseren. */
 import { THREE, Scene3D, Avspiller, trekkvogn, traer, skilt, saltak, lagTilfeldig, faner, start, klem, bland, myk } from '../felles/grunn.js';
+import { lagreResultat, lagreTekst } from '../felles/til-fremdrift.js';
 
 const STOPP_FARGE = [0xf2b84b, 0x5fb0e6, 0x6fcf97], HEX = ['#f2b84b', '#5fb0e6', '#6fcf97'], ANTALL = [3, 3, 2], N = 8;
 const RIKTIG = [3, 3, 2, 2, 2, 1, 1, 1], FEIL = [1, 1, 1, 2, 2, 2, 3, 3];
@@ -100,7 +101,9 @@ start(vert => {
   function stegTekst(p) { return p.steg.map(s => s.n ? { t: s.t, tittel: `Stopp ${s.n}: Butikk ${s.n}`, om: s.etter === s.foer ? 'Pallene til denne butikken står nærmest døra. Rett ut.' : `${s.etter - s.foer} ekstra løft her. Paller til andre butikker står i veien og må ut og inn igjen.` } : { t: s.t, tittel: s.tittel, om: fase === 'demo' && p.ekstra === 0 ? 'Det som skal av sist, lastes først og havner innerst: butikk 3, så 2, så 1.' : 'Pallene til butikk 1 lastes først og havner innerst. Det virker logisk, men se hva som skjer.' }); }
   function kjor(rekke, lasting) { plan = planlegg(rekke, lasting); nyePaller(rekke); vert.classList.remove('laster'); const s = stegTekst(plan); s.push({ t: plan.slutt - 1.4, tittel: plan.ekstra ? `Ferdig: ${plan.ekstra} ekstra løft` : 'Ferdig uten ekstra løft', om: plan.ekstra ? 'Hvert ekstra løft tar tid og øker faren for skader på gods og folk.' : 'Lastes sist, losses først. Åtte paller, åtte løft ut.' }); av.sett(0, plan.slutt, s); vis(0, 0); S.folg(punkt, kam()); av.spill(true); }
   function kjorEgen() { fase = 'kjorer'; kjor(egen, false); panel(); av.si('Ut på ruta', 'Første stopp er butikk 1.'); }
-  av.ferdig = () => { if (fase === 'kjorer') { fase = 'ferdig'; panel(); } };
+  av.ferdig = () => { if (fase === 'kjorer') { fase = 'ferdig'; panel(); const e = plan.ekstra; sisteEgen = `Rekkefølge, innerst først: butikk ${egen.join(', ')}. Ekstra løft: ${e}.`; lagreResultat('kap6', 't1-3d1', e === 0 ? 100 : e <= 4 ? 70 : 40, document.getElementById('iFremdrift')); document.getElementById('etter').hidden = false; } };
+  let sisteEgen = ''; const tx = document.getElementById('begrunn');
+  tx.oninput = () => { document.getElementById('tekstLagret').textContent = lagreTekst('kap6', 't1-3d1', tx.value, sisteEgen) ? 'Teksten lagres i nettleseren din og blir med når du leverer fremdriften.' : 'Teksten lagres ikke på denne PC-en.'; };
   const sett = faner(ny => { if (ny === 'selv') { egen = []; startEgen(); } else { fase = 'demo'; panel(); kjor(ny === 'riktig' ? RIKTIG : FEIL, true); } });
   sett('selv');
   window.tll3d = { S, av, velgModus: sett, planlegg, egen: r => { egen = r; tegnEgen(); }, kjorEgen };

@@ -742,6 +742,10 @@ TLL.registrer({
         { q:'Hvorfor får toalettpapir som crossdockes ingen lokasjon?', a:['Det tar for stor plass','Det skal ut igjen nesten med en gang – det er bare innom for å samlastes','Det er for billig','Det er ulovlig å lagre'], r:1, f:'Å rydde det inn ville vært unødvendig arbeid.' },
         { q:'En ny vare skal tildeles lokasjon, men lageret er helt tomt for den. Hva sier reglene?', a:['Den skal i volumlageret først','Den skal rett til plukksonen','Den skal returneres','Den skal stå i varemottaket'], r:1, f:'Er lageret tomt for varen, trengs den i plukksonen med en gang.' }
       ]},
+      { type: 'spill3d', id: 't4-3d1', nivaa: 2, tittel: 'Havnesjefen: Hvor skal konteinerne stå?', url: '/spill/havnesjefen/',
+        intro: 'Bestem hvor konteinerne skal stå på havna, tipp hvor mange ekstra løft det blir, og se i 3D om planen din holder når bilene kommer.',
+        q: 'Hvorfor plasserte du konteinerne slik, og hva ville du gjort annerledes?',
+        poeng: 'Tre stjerner gir 100 %, to gir 70 % og én gir 40 %. Det beste resultatet teller.' },
       { type:'reflect', id:'t4-r1', nivaa:3, tittel:'Forklar: Ny pall med yoghurt', q:'Det kommer inn en ny pall med yoghurt, men det står fortsatt yoghurt med tidligere dato på lokasjonen. Forklar hvordan du rydder inn den nye pallen – og hvorfor du gjør det slik.', punkter:[
         'Yoghurt skal i kjølesonen',
         'Holdbarhetsdatoen sjekkes og registreres ved mottak og innrydding',
@@ -950,6 +954,13 @@ TLL.registrer({
       { type:'order', id:'t6-o1', nivaa:2, tittel:'Når gods leveres inn til transport', instr:'Sett fraktførerens oppgaver i en fornuftig rekkefølge.', steg:[
         'Kunden leverer godset og fyller ut fraktbrevet','Kontroller at opplysningene i fraktbrevet er tilstrekkelige','Undersøk godset: antall kolli, merking og emballasje','Ta forbehold i merknadsrubrikken hvis noe er galt','Beregn frakten','Signer fraktbrevet – nå er fraktavtalen bindende'
       ]},
+      { type: 'quiz', id: 't6-q2', nivaa: 2, tittel: '3D-oppdrag: Konteinerhavna', vis: `<p style="margin:0 0 10px">Åpne havna i 3D og se på «Følg én konteiner» og «Hva står i veien?» før du svarer.</p><a class="btn yellow" href="../3d/konteinerhavn/">Åpne Konteinerhavna i 3D →</a>`,
+      sp: [
+        { q: "En konteiner på havna skal hentes, men to andre står oppå. Hvor mange løft må krana gjøre?", a: ["Ett", "To", "Tre", "Fire"], r: 2, f: "De to øverste må flyttes først. Så kan den riktige løftes på bilen." },
+        { q: "Hva kalles det når konteinere må flyttes bare fordi de står i veien?", a: ["Omstabling", "Samlasting", "Surring", "Crossdocking"], r: 0, f: "Omstabling tar tid og koster penger, men flytter ikke godset nærmere kunden." },
+        { q: "Hvorfor kan ikke kjølekonteinere stå hvor som helst på havna?", a: ["De er for tunge til å stables", "De må kobles til strøm for å holde temperaturen", "De kan bare løftes med truck", "De må alltid stå øverst"], r: 1, f: "Kjøleaggregatet trenger strøm. Derfor har havna egne plasser med strømuttak." },
+        { q: "Hva skjer hvis terminaltraktorene bruker for lang tid mellom kaia og lagerblokka?", a: ["Ingenting, kaikranen jobber videre", "Konteinerne settes tilbake på skipet", "Kaikranen må vente, og skipet blir liggende lenger", "Portalkranen kjører ut på kaia"], r: 2, f: "Leddene henger sammen. Det tregeste leddet bestemmer farten på hele kjeden." }
+      ] },
       { type:'check', id:'t6-chk1', nivaa:3, tittel:'Undersøkelsesplikt: kontroller før du signerer', instr:'En kunde leverer en sending som skal til Tyskland. Sammenlign CMR-fraktbrevet med det du ser. Kryss av punktene som krever handling (rette, spørre eller ta forbehold) før du signerer.', dok:'CMR-fraktbrev – kontroll ved mottak', meta:'Avsender: Bryne Mek AS · Mottaker: Weber GmbH, Hamburg', kolonner:['Kontrollpunkt','I fraktbrevet','Det du ser'], kryss:'Må følges opp', rader:[
         { c:['Antall kolli','4 kolli','4 kolli'], avvik:false, f:'Stemmer.' },
         { c:['Merking','Mottakers navn og adresse','Ett kolli mangler adresselapp'], avvik:true, f:'Alle kolli må være merket før de tas imot.' },

@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/elevflyt.css?v=lange-ord-1">
-<link rel="stylesheet" href="/transport-logistikk-lofteoperasjoner/3d/felles/3d.css?v=1">
+<link rel="stylesheet" href="/transport-logistikk-lofteoperasjoner/3d/felles/3d.css?v=2">
 <style>
 .ko{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
 .ko li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:38px;padding:0 6px;border-radius:7px;background:rgba(255,255,255,.16);font-weight:800;font-size:15px;line-height:1.05}
@@ -47,11 +47,13 @@
 <ol id="steg" aria-label="Hentingen, steg for steg" hidden></ol>
 <section class="block" id="etter" aria-labelledby="h-etter" hidden>
   <h2 id="h-etter">Forklar og lever forslaget</h2>
+  <p id="iFremdrift" role="status" hidden></p>
   <p><label for="begrunn">Hvorfor plasserte du konteinerne slik, og hva ville du gjort annerledes?</label></p>
   <textarea id="begrunn"></textarea>
+  <p id="tekstLagret">Skriver du her, blir teksten med når du leverer fremdriften i kapittel 1.</p>
   <div class="faner"><button class="btn primary" type="button" id="delRapport">Kopier rapport til Teams</button><button class="btn" type="button" id="delLenke">Kopier lenke til forslaget</button></div>
   <p id="kvitt" role="status"></p><textarea id="manuell" aria-label="Tekst du kan kopiere" readonly hidden></textarea>
-  <p>Lenka viser forslaget ditt i 3D for den som åpner den. Teksten du skriver, blir ikke lagret på siden.</p>
+  <p>Lenka viser forslaget ditt i 3D for den som åpner den.</p>
 </section>
 <section class="block" aria-labelledby="h-regler">
   <h2 id="h-regler">Reglene</h2>
@@ -86,6 +88,7 @@
 </main>
 <footer class="homeFooter"><span>TLLfluenseren.no · 3D-modellene er egenproduserte, laget med three.js (MIT-lisens)</span><a href="/spill/">Alle spillene</a></footer>
 </div>
-<script type="module" src="spill.js?v=1"></script>
+<script src="/transport-logistikk-lofteoperasjoner/felles/fremdrift.js?v=innlevering-1"></script>
+<script type="module" src="spill.js?v=2"></script>
 </body>
 </html>

@@ -115,3 +115,7 @@ Hver illustrasjon er `3d/<navn>/index.html` + én scenefil. `3d/felles/grunn.js`
 og `3d/felles/3d.css` har stilen. Scenen tegnes som en funksjon av tiden `t`, så spoling og steg virker av seg selv.
 Ny illustrasjon: lag scenen, legg kort i `3d/index.html` og bilde i `3d/bilder/`, og legg lenke i `filmLenker` i kapitlet,
 `assistent/sider.js`, `ressursbank/katalog.json` og `sitemap.xml`. `lager-terminal/` er eldre og bruker ikke fellesfilene.
+
+**I fremdriften:** en øvelse med eget resultat legges i kapitlets `data.js` som `{ type: 'spill3d', id, nivaa, tittel, url, intro, q, poeng }`.
+Siden kaller `lagreResultat(kap, id, prosent, boks)` og `lagreTekst(...)` fra `3d/felles/til-fremdrift.js`. Da kommer den med i
+fremdriftsrapporten, Elevfremdrift og kompetansemålsregnskapet uten endringer der. Modeller uten resultat får en vanlig `quiz` med lenke i `vis`.

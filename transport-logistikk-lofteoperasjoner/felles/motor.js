@@ -15,14 +15,14 @@ const ressursLenke = (u, tt) => /^\/(?!\/)/.test(u)
   : `<a href="${/^https?:/.test(u) ? u : NDLA + u}" target="_blank" rel="noopener">${esc(tt)}</a>`;
 const NIVA = {0:'Alle nivåer',1:'Nybegynner',2:'Trygg',3:'Ekspert'};
 const NIVA_KORT = {1:'Nybegynner',2:'Trygg',3:'Ekspert'};
-const TYPE = {flash:'Begrepskort',quiz:'Quiz',tf:'Sant eller usant',fill:'Fyll inn',match:'Koble sammen',order:'Rekkefølge',sort:'Sorter',calc:'Regneoppgaver',check:'Avvikskontroll',hotspot:'Bildeoppgave',case:'Case',reflect:'Skriveoppgave',sim:'Simulering',voks:'60 sekunder',bank:'Oppgaveliste'};
+const TYPE = {flash:'Begrepskort',quiz:'Quiz',tf:'Sant eller usant',fill:'Fyll inn',match:'Koble sammen',order:'Rekkefølge',sort:'Sorter',calc:'Regneoppgaver',check:'Avvikskontroll',hotspot:'Bildeoppgave',case:'Case',reflect:'Skriveoppgave',sim:'Simulering',voks:'60 sekunder',bank:'Oppgaveliste',spill3d:'3D-øvelse'};
 const FASER = [
   {id:'laer', nr:'01', ikon:'↗', navn:'Lær', tekst:'Få tak på det viktigste. Tydelige forklaringer, eksempler og fagstoff.'},
   {id:'ov',   nr:'02', ikon:'✓', navn:'Øv',  tekst:'Tren på det du skal mestre. Repetisjon og interaktive oppgaver.'},
   {id:'tenk', nr:'03', ikon:'?', navn:'Tenk', tekst:'Stopp opp og vurder. Situasjoner fra arbeidslivet som utfordrer faglig skjønn.'},
   {id:'voks', nr:'04', ikon:'+', navn:'Voks', tekst:'Korte perspektiver på ansvar, samarbeid, vaner og det å fungere godt i arbeidslivet.'}
 ];
-const FASE_AV_TYPE = {flash:'laer', quiz:'ov', tf:'ov', fill:'ov', match:'ov', order:'ov', sort:'ov', calc:'ov', hotspot:'ov', check:'tenk', case:'tenk', sim:'tenk', reflect:'tenk', voks:'voks', bank:'ov'};
+const FASE_AV_TYPE = {flash:'laer', quiz:'ov', tf:'ov', fill:'ov', match:'ov', order:'ov', sort:'ov', calc:'ov', hotspot:'ov', check:'tenk', case:'tenk', sim:'tenk', reflect:'tenk', voks:'voks', bank:'ov', spill3d:'tenk'};
 const faseAv = a => a.fase || FASE_AV_TYPE[a.type];
 const faseNavn = id => FASER.find(f => f.id === id).navn;
 const $ = s => document.querySelector(s);
@@ -494,6 +494,17 @@ function runReflect(st, a, done){
   };
 }
 
+/* 3D-øvelse på egen side (spill/ eller 3d/). Siden lagrer resultatet selv med 3d/felles/til-fremdrift.js,
+   under aktivitetens id, så det teller i fremdriften som andre aktiviteter. */
+function runSpill3d(st, a){
+  const b = ctx && ctx.store.best[a.id], l = ctx && ctx.store.log[a.id], tekst = ctx ? getText(a.id).trim() : '';
+  st.innerHTML = `<div class="panel" data-spill3d><p style="margin-top:0">${esc(a.intro)}</p>
+    ${b != null ? `<div class="fb" style="margin:12px 0"><b>Beste resultat: ${b} %</b>${l && l.n > 1 ? ' · ' + l.n + ' forsøk' : ''}. Det er lagret i fremdriften din.</div>` : '<p class="muted">Ikke gjort ennå. Resultatet lagres i fremdriften din når du er ferdig.</p>'}
+    ${tekst ? `<p class="small" style="white-space:pre-wrap;overflow-wrap:anywhere"><b>Du skrev:</b> ${esc(tekst)}</p>` : ''}
+    <div class="row" style="margin-top:12px"><a class="btn yellow" href="${esc(a.url)}">${b != null ? 'Prøv igjen i 3D →' : 'Start 3D-øvelsen →'}</a></div>
+    ${a.poeng ? `<p class="small muted" style="margin-bottom:0">${esc(a.poeng)}</p>` : ''}</div>`;
+}
+
 function runVoks(st, a, done){
   const all = a.tekst.join(' ');
   st.innerHTML = `<div class="row" style="margin-bottom:8px"><span class="ftag">Voks · 60 sekunder</span><span class="spacer"></span>${sayBtn(all)}</div>
@@ -704,7 +715,7 @@ function runBank(st, a, done, opt){
   tegn();
 }
 
-const RUN = {flash:runFlash, quiz:runQuiz, tf:runTF, fill:runFill, match:runMatch, order:runOrder, sort:runSort, check:runCheck, hotspot:runHotspot, calc:runCalc, case:runCase, reflect:runReflect, sim:runSim, voks:runVoks, bank:runBank};
+const RUN = {flash:runFlash, quiz:runQuiz, tf:runTF, fill:runFill, match:runMatch, order:runOrder, sort:runSort, check:runCheck, hotspot:runHotspot, calc:runCalc, case:runCase, reflect:runReflect, sim:runSim, voks:runVoks, bank:runBank, spill3d:runSpill3d};
 
 /* =================== INNLEVERING (felles) ===================
    Samme skjema og samme PDF-mal for fremdrift, kapittelprøve og exit ticket (avtalt med Jarle 10.12.2026).
@@ -776,6 +787,10 @@ function bootKapittel(){
   let store = TLL.lesLager(K.id);
   ctx = { kapId: K.id, store };
   const save = () => TLL.skrivLager(K.id, store);
+  /* 3D-øvelsene lagrer fra en annen side. Hent inn det nye, så det ikke blir overskrevet herfra. */
+  const friskOpp = () => { const ny = TLL.lesLager(K.id); Object.keys(store).forEach(k => delete store[k]); Object.assign(store, ny); if (!$('#stage') || document.querySelector('[data-spill3d]')) route(); };
+  addEventListener('storage', e => { if (e.key === 'tll-' + K.id && e.newValue) friskOpp(); });
+  addEventListener('pageshow', e => { if (e.persisted) friskOpp(); });
   const KN = esc(K.kortnavn || ('Kap ' + K.nr));
   const visible = a => !a.nivaa || store.lvl === 0 || a.nivaa === store.lvl;
   const aktiviteter = t => FASER.flatMap(f => t.aktiviteter.filter(a => visible(a) && faseAv(a) === f.id));

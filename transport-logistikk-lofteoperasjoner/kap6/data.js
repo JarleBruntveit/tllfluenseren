@@ -162,6 +162,10 @@ TLL.registrer({
         { q:'Hva er sammenhengen mellom friksjon og sikkerhet på et skråplan?', a:['Lite friksjon gjør at lasten lett glir eller ruller, så du må bremse eller sikre den','Mer friksjon gjør alltid alt farligere','Friksjon har ingenting å si','Friksjon gjør lasten lettere'], r:0, f:'Hjul og glatte flater gir lite friksjon.' },
         { q:'Hva bør styre valget av hjelpemiddel?', a:['Vekt, høydeforskjell, underlag og hva du har opplæring i','Hva som står nærmest','Hva kollegaen bruker','Hva som går raskest'], r:0, f:'Du skal bare bruke utstyr du har opplæring i.' }
       ]},
+      { type: 'spill3d', id: 't1-3d1', nivaa: 2, tittel: 'Last bilen i riktig rekkefølge', url: '/transport-logistikk-lofteoperasjoner/3d/lasterekkefolge/',
+        intro: 'Last åtte paller til tre butikker, kjør ruta i 3D og se hvor mange ekstra løft det blir. Bilen har bare dør bak.',
+        q: 'Forklar hvordan du tenkte da du bestemte rekkefølgen.',
+        poeng: 'Ingen ekstra løft gir 100 %, opptil fire gir 70 %, og flere gir 40 %. Det beste resultatet teller.' },
       { type:'reflect', id:'t1-r1', nivaa:2, tittel:'Kartlegg lastesituasjonene', q:'Se på en lasteplass på skolen, i praksis eller på et bilde. Beskriv hvilke lastesituasjoner som finnes der, og hvilke hjelpemidler som brukes.', punkter:[
         'Hvor lastes det i samme plan, mellom ulike plan og på skråplan?',
         'Hvilke hjelpemidler finnes?',
