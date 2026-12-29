@@ -16,6 +16,15 @@
 <meta property="og:url" content="https://tllfluenseren.no/">
 <meta property="og:type" content="website">
 <script data-goatcounter="https://tllfluenseren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.nyhetKort{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+.nyhetKort img{display:block;width:100%;height:100%;max-height:340px;object-fit:cover}
+.nyhetKort>div{display:flex;flex-direction:column;justify-content:center;padding:28px 34px}
+.nyhetKort h3{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
+.nyhetKort p{margin:0 0 18px}
+.nyhetKort span{margin-top:0}
+@media (max-width:700px){.nyhetKort{grid-template-columns:minmax(0,1fr)}.nyhetKort img{height:auto;aspect-ratio:16/9}.nyhetKort>div{padding:22px 24px 26px}}
+</style>
 </head>
 <body class="homePage"><a class="tll-skip" href="#tll-main">Hopp til innhold</a>
 <div class="wrap">
@@ -95,6 +104,7 @@
     <section class="platformSection" id="aktuelt">
       <div class="sectionIntro"><div><div class="kicker">Aktuelt nå</div><h2>Nytt på TLLfluenseren.</h2></div><p>Verktøy og prosjekter du kan bruke i undervisningen eller på egen hånd.</p></div>
       <div class="subjectGrid">
+        <a class="subjectCard nyhetKort" href="transport-logistikk-lofteoperasjoner/3d/"><img src="transport-logistikk-lofteoperasjoner/3d/bilder/konteinerhavn.jpg" alt="" width="960" height="540" loading="lazy"><div><h3>Logistikk i 3D</h3><p>Følg en konteiner gjennom havna og laksen fra merd til middag, last bilen i riktig rekkefølge, eller spill Havnesjefen og se om planen din holder. Resultatene blir med i fremdriften din.</p><span>Utforsk logistikk i 3D →</span></div></a>
         <a class="subjectCard" href="truck/kort/"><h3>Nye truckkort</h3><p>36 kort i sju deler – ett tema per kort med tegning, fire ting du må kunne og én regel å huske. Til gjennomgang i klassen og til å lese selv.</p><span>Åpne truckkortene →</span></a>
         <a class="subjectCard" href="challenge/"><h3>TLL Challenge</h3><p>Korte, praktiske utfordringer fra transport, logistikk og løfteoperasjoner. Se utfordringen og prøv selv – trygt.</p><span>Se utfordringene →</span></a>
         <a class="subjectCard" href="yff/den-gyldne-kost/"><h3>Den gyldne kost</h3><p>Historien om kosten som viser hva initiativ betyr – og som kan åpne døren til en læreplass.</p><span>Les historien →</span></a>
